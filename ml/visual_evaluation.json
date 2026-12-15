@@ -1,0 +1,161 @@
+{
+  "model": "CLIP ViT-B/32 INT8",
+  "protocol": "Index: one primary image per product. Queries: alternate photos only. No retraining.",
+  "catalog_size": 7,
+  "queries": 17,
+  "top1_accuracy": 0.8235294117647058,
+  "top3_recall": 0.8235294117647058,
+  "limitations": "Small, curated seven-product catalog; not evidence of performance on unseen products or authenticity.",
+  "results": [
+    {
+      "image": "images/car-2.jpg",
+      "expected": "mustang",
+      "ranking": [
+        "mustang"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "image": "images/car-3.jpg",
+      "expected": "mustang",
+      "ranking": [
+        "mustang"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "image": "images/car-4.jpg",
+      "expected": "mustang",
+      "ranking": [
+        "mustang"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "image": "images/watch-2.jpg",
+      "expected": "watch",
+      "ranking": [
+        "watch",
+        "patek"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "image": "images/watch-3.jpg",
+      "expected": "watch",
+      "ranking": [
+        "watch"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "image": "images/watch-4.jpg",
+      "expected": "watch",
+      "ranking": [
+        "patek"
+      ],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "image": "images/art-2.jpg",
+      "expected": "painting",
+      "ranking": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "image": "images/art-3.jpg",
+      "expected": "painting",
+      "ranking": [
+        "painting"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "image": "images/art-4.jpg",
+      "expected": "painting",
+      "ranking": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "image": "images/farsh-2.png",
+      "expected": "carpet",
+      "ranking": [
+        "carpet"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "image": "images/farsh-3.png",
+      "expected": "carpet",
+      "ranking": [
+        "carpet"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "image": "images/ostorlab-2.png",
+      "expected": "astrolabe",
+      "ranking": [
+        "astrolabe"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "image": "images/ostorlab-3.png",
+      "expected": "astrolabe",
+      "ranking": [
+        "astrolabe"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "image": "images/patek-2.png",
+      "expected": "patek",
+      "ranking": [
+        "patek"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "image": "images/patek-3.png",
+      "expected": "patek",
+      "ranking": [
+        "patek"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "image": "images/knife-2.png",
+      "expected": "dagger",
+      "ranking": [
+        "dagger"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "image": "images/knife-3.png",
+      "expected": "dagger",
+      "ranking": [
+        "dagger"
+      ],
+      "top1": true,
+      "top3": true
+    }
+  ]
+}

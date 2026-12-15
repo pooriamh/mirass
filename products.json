@@ -1,0 +1,475 @@
+{
+  "mustang": {
+    "id": "mustang",
+    "listing": {
+      "categories": [
+        "cars"
+      ],
+      "tag": "لات ۱۰۱ • خودرو",
+      "summary": "موتور V8 ویندزور 351، بازسازی شده با قطعات کاملاً اصل فورد موتور آمریکا.",
+      "remainingTime": "۰۴:۱۲:۴۵ باقی‌مانده",
+      "featured": {
+        "tag": "خودرو کلاسیک",
+        "summary": "موتور V8 مدل 351 Windsor اورجینال، یکی از ۳ نسخه موجود در خاورمیانه با کد رنگ مشکی فابریک.",
+        "footer": "کارشناس: استاد سپه‌کار"
+      }
+    },
+    "lotNumber": "لات شماره ۱۰۱ • اتومبیل کلاسیک",
+    "title": "فورد موستانگ مک ۱ (۱۹۶۹) - Ford Mustang Mach 1",
+    "primaryImg": "images/car-1.jpg",
+    "thumbnails": [
+      "images/car-2.jpg",
+      "images/car-3.jpg",
+      "images/car-4.jpg"
+    ],
+    "currentBid": 12400000000,
+    "basePrice": 10000000000,
+    "specs": [
+      {
+        "label": "موتور",
+        "value": "V8 مدل 351 Windsor فابریک"
+      },
+      {
+        "label": "گیربکس",
+        "value": "دستی ۴ سرعته Hurst اورجینال"
+      },
+      {
+        "label": "وضعیت بدنه",
+        "value": "بازسازی شده با قطعات NOS آمریکا"
+      },
+      {
+        "label": "قدمت",
+        "value": "۵۶ سال (تولید ۱۹۶۹ میلادی)"
+      }
+    ],
+    "expertNote": "نظر کارشناس (استاد سپه‌کار): این خودرو یکی از تنها ۳ نسخه مک ۱ شناسنامه‌دار موجود در خاورمیانه با این کد رنگ و هود اسکوپ فابریک است.",
+    "bids": [
+      {
+        "name": "کلکسیونر ۷۰۴",
+        "amount": 12400000000,
+        "time": "۱۰ دقیقه پیش"
+      },
+      {
+        "name": "گالری آرت‌مان",
+        "amount": 12100000000,
+        "time": "۲۵ دقیقه پیش"
+      },
+      {
+        "name": "سرمایه‌گذار ناشناس",
+        "amount": 11850000000,
+        "time": "۱ ساعت پیش"
+      }
+    ]
+  },
+  "watch": {
+    "id": "watch",
+    "listing": {
+      "categories": [
+        "horology"
+      ],
+      "tag": "لات ۱۰۲ • ساعت",
+      "summary": "بدنه طلای ۱۸ عیار، موومنت کوکی دستی ۱۹۵۵، بسیار تمیز و کلکسیونی با جعبه اورجینال.",
+      "remainingTime": "۰۱:۵۵:۱۸ باقی‌مانده",
+      "featured": {
+        "tag": "ساعت و هورولوژی",
+        "summary": "طلای ۱۸ عیار سوئیسی، موومنت دست‌ساز ژنو، با جعبه فابریک و دفترچه پلمپ شرکتی.",
+        "footer": "گارانتی ژنو بین‌الملل"
+      }
+    },
+    "lotNumber": "لات شماره ۱۰۲ • هورولوژی و ساعت لوکس",
+    "title": "ساعت واشرون کونستانتین توربیون (طلای ۱۸ عیار)",
+    "primaryImg": "images/watch-1.jpg",
+    "thumbnails": [
+      "images/watch-2.jpg",
+      "images/watch-3.jpg",
+      "images/watch-4.jpg"
+    ],
+    "currentBid": 3500000000,
+    "basePrice": 3200000000,
+    "specs": [
+      {
+        "label": "برند و مبدا",
+        "value": "Vacheron Constantin (سوئیس)"
+      },
+      {
+        "label": "جنس قاب",
+        "value": "طلای ۱۸ عیار رزگلد و استیل ۹۰۴L"
+      },
+      {
+        "label": "مکانیزم",
+        "value": "کوکی دستی توربیون کالیبر اختصاصی ۱۹۵۵"
+      },
+      {
+        "label": "متعلقات",
+        "value": "همراه با جعبه کلکسیونی و سند هولوگرام‌دار"
+      }
+    ],
+    "expertNote": "نظر کارشناس (استاد سپه‌کار): شماره سریال موتور با آرشیو رسمی کارخانه ژنو مطابقت داشته و سلامت بالانس‌ویل ۱۰۰٪ است.",
+    "bids": [
+      {
+        "name": "مجموعه‌دار ژنو ۴۱",
+        "amount": 3500000000,
+        "time": "۱۵ دقیقه پیش"
+      },
+      {
+        "name": "صندوق سرمایه‌گذاری تندیس",
+        "amount": 3400000000,
+        "time": "۴۰ دقیقه پیش"
+      }
+    ]
+  },
+  "painting": {
+    "id": "painting",
+    "listing": {
+      "categories": [
+        "art"
+      ],
+      "tag": "لات ۱۰۳ • نقاشی",
+      "summary": "رنگ روغن روی بوم، ابعاد ۱۲۰×۸۰ سانتی‌متر، منسوب به مکتب کمال‌الملک با تاییدیه موزه.",
+      "remainingTime": "۰۷:۴۰:۱۰ باقی‌مانده"
+    },
+    "lotNumber": "لات شماره ۱۰۳ • شاهکار نقاشی قاجار",
+    "title": "تابلو رنگ روغن شکارگاه قاجار (مکتب کمال‌الملک)",
+    "primaryImg": "images/art-1.jpg",
+    "thumbnails": [
+      "images/art-2.jpg",
+      "images/art-3.jpg",
+      "images/art-4.jpg"
+    ],
+    "currentBid": 5800000000,
+    "basePrice": 5000000000,
+    "specs": [
+      {
+        "label": "تکنیک اثر",
+        "value": "رنگ روغن روی کرباس دست‌ساز"
+      },
+      {
+        "label": "ابعاد تابلو",
+        "value": "۱۲۰ در ۸۰ سانتی‌متر"
+      },
+      {
+        "label": "قاب تاریخی",
+        "value": "چوب گردو با ورق طلای دست‌ساز صفوی-قاجاری"
+      },
+      {
+        "label": "قدمت",
+        "value": "حدود ۱۵۰ سال (اواخر سده سیزدهم هـ.ق)"
+      }
+    ],
+    "expertNote": "نظر کارشناس: امضای گوشه چپ و پاتینای رنگ‌ها مورد بررسی آزمایشگاهی طیف‌سنجی قرار گرفته و اصالت لایه‌های رنگ تایید شد.",
+    "bids": [
+      {
+        "name": "موزه خصوصی صبا",
+        "amount": 5800000000,
+        "time": "۵ دقیقه پیش"
+      },
+      {
+        "name": "کلکسیونر ۳۰۲",
+        "amount": 5600000000,
+        "time": "۱ ساعت پیش"
+      }
+    ]
+  },
+  "carpet": {
+    "id": "carpet",
+    "listing": {
+      "categories": [
+        "antiques"
+      ],
+      "tag": "لات ۱۰۴ • فرش نفیس",
+      "summary": "بافت استاد محتشم کاشان با تار و پود ابریشم طبیعی، رنگرزی گیاهی ۱۰۰ ساله بدون رنگ‌رفتگی.",
+      "remainingTime": "۰۳:۱۰:۰۰ باقی‌مانده"
+    },
+    "lotNumber": "لات شماره ۱۰۴ • دست‌بافته‌های ابریشمی",
+    "title": "قالیچه ابریشم کاشان (دوره قاجار - امضای محتشم)",
+    "primaryImg": "images/farsh-1.png",
+    "thumbnails": [
+      "images/farsh-2.png",
+      "images/farsh-3.png"
+    ],
+    "currentBid": 4100000000,
+    "basePrice": 3800000000,
+    "specs": [
+      {
+        "label": "بافت",
+        "value": "استاد محتشم کاشان (گره فارسی)"
+      },
+      {
+        "label": "جنس الیاف",
+        "value": "چله و خامه ۱۰۰٪ ابریشم خالص نطنز"
+      },
+      {
+        "label": "تراکم گره",
+        "value": "بیش از ۸۰ رج در هر ۶.۵ سانتی‌متر"
+      },
+      {
+        "label": "رنگرزی",
+        "value": "رنگزاهای طبیعی سنتی (روناس، قرمزدانه و اسپرک)"
+      }
+    ],
+    "expertNote": "این اثر بدون کوچک‌ترین پوسیدگی در گاوصندوق ابریشمی نگهداری شده و دارای پلاک ثبت ملی دست‌بافته‌های نفیس است.",
+    "bids": [
+      {
+        "name": "گالری فرش قالی‌آرا",
+        "amount": 4100000000,
+        "time": "۸ دقیقه پیش"
+      }
+    ]
+  },
+  "astrolabe": {
+    "id": "astrolabe",
+    "listing": {
+      "categories": [
+        "antiques"
+      ],
+      "tag": "لات ۱۰۵ • عتیقه نجومی",
+      "summary": "حکاکی نفیس برنجی با کالیبراسیون ۲۸ صورت فلکی، اثر استاد خلیل اصفهانی سال ۱۰۴۲ قمری.",
+      "remainingTime": "۰۲:۲۴:۵۰ باقی‌مانده",
+      "featured": {
+        "tag": "عتیقه‌جات صفوی",
+        "summary": "اثر استاد خلیل محمد اصفهانی، کالیبراسیون نجومی با خط ثلث زرکوب و صحت مدارک نجومی.",
+        "footer": "گواهی اصالت باستان‌شناسی"
+      }
+    },
+    "lotNumber": "لات شماره ۱۰۵ • ابزارآلات نجومی کهن",
+    "title": "اسطرلاب برنجی شاه‌عباسی صفوی (سده ۱۱ هجری)",
+    "primaryImg": "images/ostorlab-1.png",
+    "thumbnails": [
+      "images/ostorlab-2.png",
+      "images/ostorlab-3.png"
+    ],
+    "currentBid": 6200000000,
+    "basePrice": 5900000000,
+    "specs": [
+      {
+        "label": "سازنده",
+        "value": "استاد خلیل محمد اصفهانی"
+      },
+      {
+        "label": "آلیاژ",
+        "value": "برنج ریخته‌گری کهن با خط ثلث برجسته"
+      },
+      {
+        "label": "صفحات نجومی",
+        "value": "۵ صفحه منطبق با عرض جغرافیایی اصفهان، بغداد و قسطنطنیه"
+      },
+      {
+        "label": "تاریخ خلق",
+        "value": "سال ۱۰۴۲ هجری قمری"
+      }
+    ],
+    "expertNote": "کالیبراسیون دقیق اسطرلاب با مدارات مدرن فضایی تست گردیده و یکی از کامل‌ترین نمونه‌های نجوم اسلامی به شمار می‌رود.",
+    "bids": [
+      {
+        "name": "بنیاد مطالعات تاریخ و تمدن",
+        "amount": 6200000000,
+        "time": "۱۸ دقیقه پیش"
+      }
+    ]
+  },
+  "patek": {
+    "id": "patek",
+    "listing": {
+      "categories": [
+        "horology"
+      ],
+      "tag": "لات ۱۰۶ • هورولوژی سوپرلوکس",
+      "summary": "پلاتین ۹۵۰ با صفحه سبز زمردی، فاز ماه نجومی، همراه با تمام مدارک و تاییدیه رسمی ژنو.",
+      "remainingTime": "۰۵:۴۰:۰۰ باقی‌مانده"
+    },
+    "lotNumber": "لات شماره ۱۰۶ • هورولوژی سوپرلوکس",
+    "title": "پاتک فیلیپ گرند کامپلیکیشن پلاتین (Patek Philippe)",
+    "primaryImg": "images/patek-1.png",
+    "thumbnails": [
+      "images/patek-2.png",
+      "images/patek-3.png"
+    ],
+    "currentBid": 9700000000,
+    "basePrice": 9000000000,
+    "specs": [
+      {
+        "label": "فلز گرانبها",
+        "value": "پلاتین خالص ۹۵۰ با الماس ریز پنهان"
+      },
+      {
+        "label": "صفحه نمایش",
+        "value": "سبز زمردی سان‌برست با فاز ماه طلایی"
+      },
+      {
+        "label": "تقویم",
+        "value": "تقویم دائمی (Perpetual Calendar) بدون نیاز به تنظیم تا ۲۱۰۰"
+      },
+      {
+        "label": "ضمانت",
+        "value": "پلمپ کارخانه ژنو سوئیس"
+      }
+    ],
+    "expertNote": "از این ترکیب صفحه و بدنه در سال ساخت تنها ۱۲ نسخه در کل دنیا به دست مشتریان VIP پاتک فیلیپ رسیده است.",
+    "bids": [
+      {
+        "name": "کلکسیونر هورولوژی ۹۹",
+        "amount": 9700000000,
+        "time": "۳۵ دقیقه پیش"
+      }
+    ]
+  },
+  "dagger": {
+    "id": "dagger",
+    "listing": {
+      "categories": [
+        "art",
+        "antiques"
+      ],
+      "tag": "لات ۱۰۷ • اسلحه سرد سلطنتی",
+      "summary": "دسته عاج مرغوب با ترصیع زمرد و یاقوت طبیعی، غلاف زرکوب اختصاصی دربار ناصری.",
+      "remainingTime": "۰۸:۱۵:۰۰ باقی‌مانده"
+    },
+    "lotNumber": "لات شماره ۱۰۷ • عتیقه‌جات و تسلیحات دربار",
+    "title": "خنجر تشریفاتی قاجار با تیغه جوهردار دمشقی",
+    "primaryImg": "images/knife-1.png",
+    "thumbnails": [
+      "images/knife-2.png",
+      "images/knife-3.png"
+    ],
+    "currentBid": 2900000000,
+    "basePrice": 2600000000,
+    "specs": [
+      {
+        "label": "تیغه",
+        "value": "فولاد جوهردار دمشقی (Wootz Steel)"
+      },
+      {
+        "label": "دسته",
+        "value": "عاج والروس تراش‌خورده با ترصیع زمرد طبیعی"
+      },
+      {
+        "label": "غلاف",
+        "value": "چوب روکش مخمل سرمه‌ای با بست‌های طلاکوب"
+      },
+      {
+        "label": "کتیبه",
+        "value": "دارای شعر نستعلیق در ستایش شجاعت"
+      }
+    ],
+    "expertNote": "تیغه کاملاً صیقلی و نقش جوهر آن دست‌نخورده باقی مانده است. گواهی قدمت توسط آزمایش کربن ۱۴ تایید شده است.",
+    "bids": [
+      {
+        "name": "مجموعه‌دار تسلیحات باستانی",
+        "amount": 2900000000,
+        "time": "۵۰ دقیقه پیش"
+      }
+    ]
+  },
+  "coin-sample": {
+    "id": "coin-sample",
+    "imagePlaceholder": false,
+    "listing": {"categories": ["coins"], "tag": "لات ۱۰۸ • سکهٔ کلکسیونی", "summary": "سکهٔ نقرهٔ یادبود با طرح شیر و خورشید؛ قیمت پایهٔ تقریبی برای نمونهٔ سالم.", "remainingTime": ""},
+    "lotNumber": "نمونهٔ کاتالوگ • سکه، اسکناس و تمبر",
+    "title": "سکهٔ نقرهٔ یادبود شیر و خورشید",
+    "primaryImg": "images/catalog/coin-3.jpg",
+    "thumbnails": ["images/catalog/coin-2.jpg", "images/catalog/coin-4.jpg", "images/catalog/coin-1.jpg"],
+    "currentBid": 35000000,
+    "basePrice": 35000000,
+    "specs": [{"label": "طرح", "value": "شیر و خورشید؛ نمونهٔ نمایشی"}, {"label": "جنس", "value": "نقره؛ عیار نیازمند آزمون"}, {"label": "وضعیت", "value": "سالمِ کارکرده؛ نیازمند بررسی عکس و وزن"}],
+    "expertNote": "قیمت پایهٔ تقریبی این نمونه ۳۵ میلیون تومان است. سال ضرب، عیار و اصالت باید با دیدن خود سکه و بررسی تخصصی تأیید شوند.",
+    "bids": []
+  },
+  "book-sample": {
+    "id": "book-sample",
+    "imagePlaceholder": false,
+    "listing": {"categories": ["books"], "tag": "لات ۱۰۹ • کتاب و نسخهٔ چاپی", "summary": "دیوان حافظ با چاپ سنگی و جلد صحافی‌شده؛ قیمت پایهٔ تقریبی برای نمونهٔ سالم.", "remainingTime": ""},
+    "lotNumber": "نمونهٔ کاتالوگ • کتاب، نسخه خطی و اسناد",
+    "title": "دیوان حافظ با چاپ سنگی و جلد صحافی",
+    "primaryImg": "images/catalog/book-1.jpg",
+    "thumbnails": ["images/catalog/book-3.jpg", "images/catalog/book-2.jpg", "images/catalog/book-4.jpg"],
+    "currentBid": 65000000,
+    "basePrice": 65000000,
+    "specs": [{"label": "اثر", "value": "دیوان حافظ؛ چاپ سنگی، نمونهٔ نمایشی"}, {"label": "صحافی", "value": "جلد سخت با روکش چرمی"}, {"label": "وضعیت", "value": "کارکرده؛ سال چاپ و سلامت صفحات نیازمند بررسی"}],
+    "expertNote": "قیمت پایهٔ تقریبی این نمونه ۶۵ میلیون تومان است. دورهٔ چاپ، کامل‌بودن صفحات و وضعیت صحافی روی قیمت اثر زیادی دارند و باید حضوری بررسی شوند.",
+    "bids": []
+  },
+  "instrument-sample": {
+    "id": "instrument-sample",
+    "imagePlaceholder": false,
+    "listing": {"categories": ["instruments"], "tag": "لات ۱۱۰ • ساز ایرانی", "summary": "تار چوبی دست‌ساز همراه با جعبه؛ قیمت پایهٔ تقریبی برای نمونهٔ سالم.", "remainingTime": ""},
+    "lotNumber": "نمونهٔ کاتالوگ • ساز و تجهیزات موسیقی",
+    "title": "تار دست‌ساز با جعبهٔ نگهداری",
+    "primaryImg": "images/catalog/instrument-2.jpg",
+    "thumbnails": ["images/catalog/instrument-1.jpg", "images/catalog/instrument-3.jpg", "images/catalog/instrument-4.jpg"],
+    "currentBid": 85000000,
+    "basePrice": 85000000,
+    "specs": [{"label": "نوع ساز", "value": "تار ایرانی"}, {"label": "ساخت", "value": "کاسهٔ چوبی با دسته و پوست؛ سازنده نامشخص"}, {"label": "وضعیت", "value": "نیازمند کوک و بررسی سلامت کاسه، دسته و پرده‌ها"}],
+    "expertNote": "قیمت پایهٔ تقریبی این نمونه ۸۵ میلیون تومان است. سازنده، جنس دقیق چوب، سلامت صوتی و هرگونه تعمیر باید بررسی شود؛ این مبلغ ارزش‌گذاری رسمی نیست.",
+    "bids": []
+  },
+  "camera-sample": {
+    "id": "camera-sample",
+    "imagePlaceholder": false,
+    "listing": {"categories": ["cameras"], "tag": "لات ۱۱۱ • دوربین آنالوگ", "summary": "دوربین مکانیکی ۳۵ میلی‌متری با لنز استاندارد؛ قیمت پایهٔ تقریبی.", "remainingTime": ""},
+    "lotNumber": "نمونهٔ کاتالوگ • دوربین و تجهیزات عکاسی",
+    "title": "دوربین آنالوگ مکانیکی ۳۵ میلی‌متری",
+    "primaryImg": "images/catalog/camera-1.jpg",
+    "thumbnails": ["images/catalog/camera-3.jpg", "images/catalog/camera-2.jpg", "images/catalog/camera-4.jpg"],
+    "currentBid": 45000000,
+    "basePrice": 45000000,
+    "specs": [{"label": "نوع", "value": "دوربین مکانیکی ۳۵ میلی‌متری"}, {"label": "لنز", "value": "لنز استاندارد؛ مدل و فاصلهٔ کانونی نیازمند تطبیق"}, {"label": "وضعیت", "value": "کارکرد شاتر و سلامت اپتیک باید آزمایش شود"}],
+    "expertNote": "قیمت پایهٔ تقریبی این نمونه ۴۵ میلیون تومان است. برند، مدل، لنز همراه و سلامت شاتر و اپتیک تعیین‌کننده‌اند؛ پیش از فروش باید با عکس و آزمایش دستگاه تأیید شوند.",
+    "bids": []
+  },
+  "electronics-sample": {
+    "id": "electronics-sample",
+    "imagePlaceholder": false,
+    "listing": {"categories": ["electronics"], "tag": "لات ۱۱۲ • دستگاه صوتی کلکسیونی", "summary": "پخش‌کنندهٔ قابل‌حمل نوار کاست با هدفون؛ قیمت پایهٔ تقریبی برای نمونهٔ سالم.", "remainingTime": ""},
+    "lotNumber": "نمونهٔ کاتالوگ • الکترونیک و فناوری",
+    "title": "پخش‌کنندهٔ قابل‌حمل نوار کاست",
+    "primaryImg": "images/catalog/electronics-2.jpg",
+    "thumbnails": ["images/catalog/electronics-3.jpg", "images/catalog/electronics-1.jpg", "images/catalog/electronics-4.jpg"],
+    "currentBid": 28000000,
+    "basePrice": 28000000,
+    "specs": [{"label": "نوع دستگاه", "value": "پخش‌کنندهٔ قابل‌حمل نوار کاست"}, {"label": "اقلام همراه", "value": "هدفون و درپوش باتری؛ نیازمند تطبیق"}, {"label": "وضعیت", "value": "عملکرد موتور، صدا و محفظهٔ باتری آزمایش شود"}],
+    "expertNote": "قیمت پایهٔ تقریبی این نمونه ۲۸ میلیون تومان است. مدل، کامل‌بودن لوازم و عملکرد دستگاه باید بررسی شوند؛ برای دستگاه تعمیرنشده یا معیوب قیمت پایین‌تر خواهد بود.",
+    "bids": []
+  },
+  "furniture-sample": {
+    "id": "furniture-sample",
+    "imagePlaceholder": false,
+    "listing": {"categories": ["furniture"], "tag": "لات ۱۱۳ • مبلمان و دکوراسیون", "summary": "میز کنسول چوبی منبت‌کاری‌شده؛ قیمت پایهٔ تقریبی برای نمونهٔ سالم.", "remainingTime": ""},
+    "lotNumber": "نمونهٔ کاتالوگ • مبلمان و دکوراسیون",
+    "title": "میز کنسول چوبی با منبت‌کاری سنتی",
+    "primaryImg": "images/catalog/furniture-1.jpg",
+    "thumbnails": ["images/catalog/furniture-2.jpg", "images/catalog/furniture-3.jpg", "images/catalog/furniture-4.jpg"],
+    "currentBid": 130000000,
+    "basePrice": 130000000,
+    "specs": [{"label": "نوع", "value": "میز کنسول منبت‌کاری‌شده"}, {"label": "جنس", "value": "چوب؛ گونهٔ چوب و روکش نیازمند بررسی"}, {"label": "وضعیت", "value": "اتصالات، ترک‌ها، مرمت و ابعاد بررسی شوند"}],
+    "expertNote": "قیمت پایهٔ تقریبی این نمونه ۱۳۰ میلیون تومان است. قیمت به ابعاد، جنس چوب، کیفیت منبت و وضعیت مرمت وابسته است؛ قدمت یا سازنده‌ای برای این نمونه فرض نشده است.",
+    "bids": []
+  },
+  "ceramics-sample": {
+    "id": "ceramics-sample",
+    "imagePlaceholder": false,
+    "listing": {"categories": ["ceramics"], "tag": "لات ۱۱۴ • سفال و سرامیک", "summary": "کاسهٔ سرامیکی دست‌نقاش با لعاب رنگی؛ قیمت پایهٔ تقریبی برای نمونهٔ سالم.", "remainingTime": ""},
+    "lotNumber": "نمونهٔ کاتالوگ • سفال، چینی و شیشه",
+    "title": "کاسهٔ سرامیکی دست‌نقاش با لعاب رنگی",
+    "primaryImg": "images/catalog/ceramics-2.jpg",
+    "thumbnails": ["images/catalog/ceramics-4.jpg", "images/catalog/ceramics-3.jpg", "images/catalog/ceramics-1.jpg"],
+    "currentBid": 28000000,
+    "basePrice": 28000000,
+    "specs": [{"label": "نوع", "value": "کاسهٔ تزئینی سرامیکی"}, {"label": "لعاب و تزئین", "value": "لعاب رنگی با نقاشی دستی؛ نیازمند بررسی"}, {"label": "وضعیت", "value": "لب‌پریدگی، ترک مویی و سلامت لعاب بررسی شوند"}],
+    "expertNote": "قیمت پایهٔ تقریبی این نمونه ۲۸ میلیون تومان است. سازنده، دوره، تکنیک ساخت و نبود ترک یا مرمت باید بررسی شوند؛ از ظاهر به‌تنهایی نمی‌توان قدمت یا اصالت را تأیید کرد.",
+    "bids": []
+  },
+  "collectible-sample": {
+    "id": "collectible-sample",
+    "imagePlaceholder": false,
+    "listing": {"categories": ["collectibles"], "tag": "لات ۱۱۵ • یادگاری کلکسیونی", "summary": "خودروی اسباب‌بازی فلزی کوکی با جعبه؛ قیمت پایهٔ تقریبی برای نمونهٔ سالم.", "remainingTime": ""},
+    "lotNumber": "نمونهٔ کاتالوگ • یادگاری و کلکسیونی",
+    "title": "خودروی اسباب‌بازی فلزی کوکی",
+    "primaryImg": "images/catalog/collectible-1.jpg",
+    "thumbnails": ["images/catalog/collectible-4.jpg", "images/catalog/collectible-3.jpg", "images/catalog/collectible-2.jpg"],
+    "currentBid": 22000000,
+    "basePrice": 22000000,
+    "specs": [{"label": "نوع", "value": "خودروی اسباب‌بازی فلزی کوکی"}, {"label": "اقلام همراه", "value": "جعبهٔ نگهداری؛ اصالت جعبه نیازمند تطبیق"}, {"label": "وضعیت", "value": "موتور کوکی، رنگ و قطعات متحرک بررسی شوند"}],
+    "expertNote": "قیمت پایهٔ تقریبی این نمونه ۲۲ میلیون تومان است. سازنده، سال تولید، اصالت جعبه و سلامت موتور کوکی بر قیمت اثر دارند؛ این مشخصات نمونهٔ اولیه‌اند و باید با کالای واقعی تطبیق داده شوند.",
+    "bids": []
+  }
+}

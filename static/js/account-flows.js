@@ -1,0 +1,225 @@
+// Phone verification and recovery share a server-bound, expiring challenge.
+let phoneChallenge = null;
+let phonePurpose = 'reset';
+let phoneBusy = false;
+let phoneTimer = null;
+let phoneExpiry = 0;
+let resendAt = 0;
+
+function phoneError(message = '') {
+  const element = document.getElementById('phoneAuthError');
+  element.textContent = message;
+  element.classList.toggle('hidden', !message);
+}
+
+function showPhoneStep(step) {
+  for (const [id, value] of [['phoneRequestForm', 'request'], ['phoneCodeForm', 'code'], ['resetPasswordForm', 'reset']]) {
+    document.getElementById(id).classList.toggle('hidden', value !== step);
+  }
+  phoneError();
+}
+
+function openPhoneFlow(purpose) {
+  if (phoneBusy) return;
+  phonePurpose = purpose;
+  phoneChallenge = null;
+  clearInterval(phoneTimer);
+  showPhoneStep('request');
+  document.getElementById('phoneAuthTitle').textContent = purpose === 'phone' ? 'تأیید شماره موبایل' : 'بازیابی رمز عبور';
+  document.getElementById('phoneAuthSubtitle').textContent = purpose === 'phone'
+    ? 'شمارهٔ جدید را وارد کنید تا با کد تأیید به حسابتان متصل شود.' : 'شمارهٔ تأییدشدهٔ حساب خود را وارد کنید.';
+  document.getElementById('phoneAuthSubtitle').removeAttribute('dir');
+  document.getElementById('phoneAuthNotice').classList.add('hidden');
+  document.getElementById('recoveryPhone').value = purpose === 'phone' ? currentProfile?.phone || '' : '';
+  showPage('phoneAuth');
+  document.getElementById('recoveryPhone').focus();
+}
+
+function updateOtpTimer() {
+  const seconds = Math.max(0, Math.ceil((resendAt - Date.now()) / 1000));
+  document.getElementById('resendCodeButton').disabled = seconds > 0 || phoneBusy;
+  document.getElementById('resendCodeButton').textContent = seconds
+    ? `ارسال مجدد کد تا ${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}` : 'ارسال مجدد کد';
+  document.getElementById('verifyCodeButton').disabled = phoneBusy;
+}
+
+function showOtpChallenge(data) {
+  phoneChallenge = data.challenge_id;
+  phonePurpose = data.purpose;
+  showPhoneStep('code');
+  document.getElementById('phoneAuthTitle').textContent = 'تأیید شماره موبایل';
+  document.getElementById('phoneAuthSubtitle').textContent = data.phone;
+  document.getElementById('phoneAuthSubtitle').dir = 'ltr';
+  document.querySelectorAll('[data-otp-digit]').forEach(input => input.value = '');
+  resendAt = Date.now() + data.resend_in * 1000;
+  clearInterval(phoneTimer);
+  updateOtpTimer();
+  phoneTimer = setInterval(updateOtpTimer, 1000);
+  showPage('phoneAuth');
+  document.querySelector('[data-otp-digit]').focus();
+}
+
+async function withPhoneBusy(buttonId, action) {
+  if (phoneBusy) return;
+  phoneBusy = true;
+  const button = document.getElementById(buttonId);
+  button.disabled = true;
+  phoneError();
+  try {
+    await authReady;
+    if (!csrfToken) await refreshAccount();
+    await action();
+  } catch (error) { phoneError(error.message); }
+  finally {
+    phoneBusy = false;
+    button.disabled = false;
+    if (phoneChallenge && !document.getElementById('phoneCodeForm').classList.contains('hidden')) updateOtpTimer();
+  }
+}
+
+async function requestPhoneCode(event) {
+  event?.preventDefault();
+  await withPhoneBusy('requestCodeButton', async () => {
+    const data = await accountRequest('otp/request', 'POST', {
+      purpose: phonePurpose, phone: document.getElementById('recoveryPhone').value
+    });
+    showOtpChallenge(data);
+  });
+}
+
+async function resendPhoneCode() {
+  await withPhoneBusy('resendCodeButton', async () => {
+    const data = await accountRequest('otp/resend', 'POST', { challenge_id: phoneChallenge });
+    showOtpChallenge(data);
+  });
+}
+
+async function verifyPhoneCode(event) {
+  event?.preventDefault();
+  await withPhoneBusy('verifyCodeButton', async () => {
+    const code = [...document.querySelectorAll('[data-otp-digit]')].map(input => input.value).join('');
+    if (!/^\d{6}$/.test(code)) throw new Error('کد ۶ رقمی را کامل وارد کنید.');
+    const data = await accountRequest('otp/verify', 'POST', { challenge_id: phoneChallenge, code });
+    clearInterval(phoneTimer);
+    if (data.reset_ready) {
+      showPhoneStep('reset');
+      document.getElementById('phoneAuthTitle').textContent = 'رمز عبور جدید';
+      document.getElementById('resetPassword').value = '';
+      document.getElementById('resetConfirm').value = '';
+      document.getElementById('resetPassword').focus();
+    } else {
+      phoneChallenge = null;
+      applyAccount(data.user);
+      cancelProfileEdit();
+      showPage('profile');
+    }
+  });
+}
+
+async function submitPasswordReset(event) {
+  event?.preventDefault();
+  await withPhoneBusy('resetPasswordButton', async () => {
+    const data = await accountRequest('password/reset', 'POST', {
+      challenge_id: phoneChallenge,
+      password: document.getElementById('resetPassword').value,
+      confirmation: document.getElementById('resetConfirm').value
+    });
+    phoneChallenge = null;
+    applyAccount(null);
+    setAuthMode(false);
+    document.getElementById('password').value = '';
+    document.getElementById('resetPasswordForm').reset();
+    showPage('login');
+    const notice = document.getElementById('loginError');
+    notice.textContent = data.message;
+    notice.classList.remove('hidden');
+  });
+}
+
+function leavePhoneFlow() {
+  if (phoneBusy) return;
+  clearInterval(phoneTimer);
+  phoneChallenge = null;
+  document.querySelectorAll('[data-otp-digit]').forEach(input => input.value = '');
+  document.getElementById('resetPasswordForm').reset();
+  showPage(currentProfile ? 'profile' : 'login');
+}
+
+// Normalize Persian/Arabic digits and reject text in phone and OTP fields.
+document.addEventListener('beforeinput', event => {
+  if (!event.target.matches('[data-digits-only], [data-otp-digit]') || !event.data) return;
+  if (/\D/.test(normalizePriceDigits(event.data))) {
+    event.preventDefault();
+    event.target.setCustomValidity('فقط عدد وارد کنید.');
+    event.target.reportValidity();
+  }
+});
+document.addEventListener('input', event => {
+  const input = event.target;
+  if (!input.matches('[data-digits-only], [data-otp-digit]')) return;
+  input.setCustomValidity('');
+  const digits = normalizePriceDigits(input.value).replace(/\D/g, '');
+  if (input.matches('[data-digits-only]')) {
+    input.value = digits.slice(0, 11);
+    return;
+  }
+  const inputs = [...document.querySelectorAll('[data-otp-digit]')];
+  const start = inputs.indexOf(input);
+  if (digits.length > 1) {
+    [...digits.slice(0, 6 - start)].forEach((digit, index) => inputs[start + index].value = digit);
+    inputs[Math.min(5, start + digits.length)].focus();
+  } else {
+    input.value = digits;
+    if (digits && start < 5) inputs[start + 1].focus();
+  }
+});
+document.addEventListener('paste', event => {
+  if (!event.target.matches('[data-otp-digit]')) return;
+  event.preventDefault();
+  const digits = normalizePriceDigits(event.clipboardData.getData('text')).replace(/\D/g, '').slice(0, 6);
+  const inputs = [...document.querySelectorAll('[data-otp-digit]')];
+  const start = digits.length === 6 ? 0 : inputs.indexOf(event.target);
+  [...digits.slice(0, 6 - start)].forEach((digit, index) => { inputs[start + index].value = digit; inputs[start + index].setCustomValidity(''); });
+  inputs[Math.min(5, start + digits.length)].focus();
+});
+document.addEventListener('keydown', event => {
+  if (event.target.matches('[data-otp-digit]')) {
+    const inputs = [...document.querySelectorAll('[data-otp-digit]')];
+    const index = inputs.indexOf(event.target);
+    if (event.key === 'Backspace' && !event.target.value && index > 0) inputs[index - 1].focus();
+    if (event.key === 'ArrowLeft' && index > 0) { event.preventDefault(); inputs[index - 1].focus(); }
+    if (event.key === 'ArrowRight' && index < 5) { event.preventDefault(); inputs[index + 1].focus(); }
+  }
+  if (event.key === 'Enter' && event.target.matches('#registerPhone, #registerName, #registerConfirm')) {
+    event.preventDefault(); handleLogin();
+  }
+});
+
+let avatarBusy = false;
+async function uploadProfileAvatar(input) {
+  const file = input.files[0];
+  if (!file || avatarBusy) return;
+  const status = document.getElementById('avatarStatus');
+  if (file.size > 3 * 1024 * 1024) { status.textContent = 'عکس باید حداکثر ۳ مگابایت باشد.'; input.value = ''; return; }
+  avatarBusy = true;
+  input.disabled = true;
+  status.textContent = 'در حال ذخیرهٔ عکس…';
+  try {
+    const body = new FormData(); body.append('image', file);
+    const data = await accountRequest('avatar', 'POST', body);
+    applyAccount(data.user);
+    status.textContent = 'عکس پروفایل ذخیره شد.';
+  } catch (error) { status.textContent = error.message; }
+  finally { avatarBusy = false; input.disabled = false; input.value = ''; }
+}
+
+async function removeProfileAvatar() {
+  if (avatarBusy) return;
+  avatarBusy = true;
+  try {
+    const data = await accountRequest('avatar', 'DELETE');
+    applyAccount(data.user);
+    document.getElementById('avatarStatus').textContent = 'عکس پروفایل حذف شد.';
+  } catch (error) { document.getElementById('avatarStatus').textContent = error.message; }
+  finally { avatarBusy = false; }
+}

@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "data_source": "synthetic",
+  "rows": 10000,
+  "metrics": {
+    "item": {
+      "log_ratio_mae": 0.029751475972026185,
+      "r2": 0.9639604374323066
+    },
+    "demand": {
+      "log_ratio_mae": 0.023804007693343326,
+      "r2": 0.9753595313991993
+    }
+  },
+  "limitations": "Simulation only. Text/category-specific attributes require real comparable-sale data and expert review."
+}

@@ -1,0 +1,1075 @@
+<!DOCTYPE html><html lang="fa" dir="rtl" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عمارت مزایده میراث | Mirass Luxury Auction</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="/js/tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200;300;400;500;600;700;800;900&amp;family=Cinzel:wght@500;700;900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="bg-dark-surface text-dark-on-surface antialiased min-h-[1024px] flex flex-col selection:bg-gold selection:text-black subtle-mesh relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Ambient Dynamic Gold Dust Particle Field Canvas -->
+  <canvas id="goldDustCanvas" class="fixed inset-0 pointer-events-none z-[1] opacity-75"></canvas>
+
+  <!-- ========================================================================= -->
+  <!-- 4-SECOND BESPOKE INTRO ANIMATION (LOGO DRAW & SMOOTH DISAPPEARANCE) -->
+  <!-- ========================================================================= -->
+  <div id="splashIntro">
+    <div class="relative flex flex-col items-center justify-center p-8">
+      
+      <!-- Animate a reveal of the original artwork to preserve its exact silhouette and gold texture. -->
+      <div class="splash-emblem">
+        <svg viewBox="0 0 422 422" class="splash-logo" role="img" aria-labelledby="splashLogoTitle">
+          <title id="splashLogoTitle">نشان میراث</title>
+          <defs>
+            <mask id="splashLogoReveal" maskUnits="userSpaceOnUse" x="0" y="0" width="422" height="422" style="mask-type: luminance">
+              <rect width="422" height="422" fill="black"></rect>
+              <polygon class="logo-crown" points="214,13 250,49 214,85 179,49" fill="white"></polygon>
+              <g fill="none" stroke="white" stroke-width="18" stroke-linejoin="round" stroke-linecap="round">
+                <path class="logo-trace logo-trace-center" pathLength="1" d="M214 49 L214 374"></path>
+                <path class="logo-trace logo-trace-inner" pathLength="1" d="M207 55 L140 192 L214 369"></path>
+                <path class="logo-trace logo-trace-inner" pathLength="1" d="M222 55 L289 192 L214 369"></path>
+                <path class="logo-trace logo-trace-outer" pathLength="1" d="M200 57 L58 205 L214 369"></path>
+                <path class="logo-trace logo-trace-outer" pathLength="1" d="M229 57 L369 205 L214 369"></path>
+                <path class="logo-trace logo-trace-wings" pathLength="1" d="M140 192 L58 205 L40 226 L157 342"></path>
+                <path class="logo-trace logo-trace-wings" pathLength="1" d="M289 192 L369 205 L389 226 L274 342"></path>
+              </g>
+              <rect class="logo-complete" width="422" height="422" fill="white"></rect>
+            </mask>
+          </defs>
+          <image href="/images/logo.jpg" width="422" height="422" mask="url(#splashLogoReveal)"></image>
+        </svg>
+        <span class="splash-shimmer" aria-hidden="true"></span>
+      </div>
+
+      <!-- Typography reveal beneath the morphing emblem -->
+      <div class="splash-text text-center mt-6 space-y-1">
+        <h1 class="font-latin text-3xl md:text-4xl font-black tracking-[0.4em] text-white">
+          M I R A S S
+        </h1>
+        <p class="text-xs text-gold/80 tracking-[0.3em] font-light">
+          عمارت مزایده میراث
+        </p>
+      </div>
+
+      <!-- Skip Button for quick testing -->
+      <button onclick="dismissSplash()" class="absolute -bottom-12 text-[11px] text-neutral-500 hover:text-gold transition font-mono tracking-wider">
+        [ عبور از پیش‌نمایش ]
+      </button>
+    </div>
+  </div>
+
+  <!-- Primary Clean Application Header -->
+  <header class="sticky top-0 z-40 bg-neutral-surface/95 backdrop-blur-xl border-b border-gold/20 shadow-2xl transition-all">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      
+      <!-- Right: Pure Minimal Burger Menu -->
+      <div class="flex items-center">
+        <button onclick="toggleMenu()" aria-label="فهرست اصلی" class="group flex items-center justify-center w-12 h-12 rounded-2xl bg-neutral-card hover:bg-neutral-card/80 border border-gold/30 hover:border-gold transition-all duration-200 shadow-md">
+          <div class="flex flex-col gap-1.5 w-6 items-end">
+            <span class="h-0.5 w-full bg-gold rounded transition-transform group-hover:scale-x-95"></span>
+            <span class="h-0.5 w-4/5 bg-gold rounded transition-all group-hover:w-full"></span>
+            <span class="h-0.5 w-full bg-gold rounded transition-transform group-hover:scale-x-95"></span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Center: Pure Written Logo (MIRASS - Slim, Sharp & Golden) -->
+      <div class="text-center flex-1">
+        <a href="#" onclick="showPage(&#39;home&#39;); return false;" class="inline-block group py-1">
+          <span class="font-[&#39;Cinzel&#39;] font-normal text-2xl md:text-3xl tracking-[0.45em] bg-gradient-to-r from-[#FFF4CE] via-[#D4AF37] to-[#AA8010] bg-clip-text text-transparent drop-shadow-[0_2px_10px_rgba(212,175,55,0.35)] group-hover:tracking-[0.52em] transition-all duration-300">
+            MIRASS
+          </span>
+        </a>
+      </div>
+
+      <!-- Left: Profile Icon -->
+      <div class="flex items-center">
+        <button id="accountButton" onclick="showPage(&#39;login&#39;)" aria-label="ورود به حساب کاربری" class="w-12 h-12 rounded-2xl bg-neutral-card hover:bg-gold hover:text-black border border-gold/30 text-gold flex items-center justify-center text-lg transition-all duration-300 shadow-md" title="ورود به حساب کاربری">
+          <i class="fa-regular fa-user"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Side Navigation Drawer -->
+  <aside id="sideMenu" class="fixed top-0 right-0 h-full w-88 max-w-[85vw] bg-neutral-surface/98 backdrop-blur-2xl border-l border-gold/30 z-[70] p-8 flex flex-col justify-between shadow-2xl">
+    <div>
+      <div class="flex items-center justify-between pb-6 border-b border-neutral-border">
+        <div class="flex items-center gap-3">
+          <img src="images/logo.jpg" class="w-8 h-8 rounded-full border border-gold/50" alt="Emblem" data-stitch-original-src="ec911adda61c5159===../../uploads/logo-4775e6.jpg">
+          <div>
+            <h3 class="text-sm font-bold text-white">فهرست جامع عمارت میراث</h3>
+            <span class="text-[10px] text-neutral-400 font-latin">LUXURY CATALOG &amp; SALON</span>
+          </div>
+        </div>
+        <button onclick="toggleMenu()" class="w-9 h-9 rounded-full bg-neutral-card hover:bg-gold hover:text-black text-neutral-400 flex items-center justify-center transition" aria-label="بستن">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <nav class="space-y-2 mt-8">
+        <a href="#" onclick="showPage(&#39;home&#39;); return false;" class="flex items-center justify-between p-3.5 rounded-xl hover:bg-neutral-card text-neutral-200 hover:text-gold transition group">
+          <div class="flex items-center gap-3.5">
+            <i class="fa-solid fa-landmark text-gold/70 group-hover:text-gold w-5 text-center"></i>
+            <span class="font-medium text-sm">صفحه اصلی و بیانیه</span>
+          </div>
+          <i class="fa-solid fa-chevron-left text-xs text-neutral-600 group-hover:text-gold transition"></i>
+        </a>
+        <a href="#" onclick="showPage(&#39;auctions&#39;); return false;" class="flex items-center justify-between p-3.5 rounded-xl hover:bg-neutral-card text-neutral-200 hover:text-gold transition group">
+          <div class="flex items-center gap-3.5">
+            <i class="fa-solid fa-gavel text-gold/70 group-hover:text-gold w-5 text-center"></i>
+            <span class="font-medium text-sm">تالار اصلی مزایده (۷ اثر برگزیده)</span>
+          </div>
+          <span class="bg-emerald/20 text-emerald text-[10px] px-2 py-0.5 rounded-full font-bold">زنده</span>
+        </a>
+        <a href="#" onclick="showPage(&#39;seller&#39;); return false;" class="flex items-center justify-between p-3.5 rounded-xl hover:bg-neutral-card text-neutral-200 hover:text-gold transition group">
+          <div class="flex items-center gap-3.5">
+            <i class="fa-solid fa-file-shield text-gold/70 group-hover:text-gold w-5 text-center"></i>
+            <span class="font-medium text-sm">پنل ارسال کالا و اعتبارسنجی هوشمند</span>
+          </div>
+          <span class="bg-gold/20 text-gold text-[10px] px-2 py-0.5 rounded-full font-bold">AI</span>
+        </a>
+        <a href="#" onclick="showPage(&#39;shipping&#39;); return false;" class="flex items-center justify-between p-3.5 rounded-xl hover:bg-neutral-card text-neutral-200 hover:text-gold transition group">
+          <div class="flex items-center gap-3.5">
+            <i class="fa-solid fa-box-archive text-gold/70 group-hover:text-gold w-5 text-center"></i>
+            <span class="font-medium text-sm">رهگیری ایمن و پوشش بیمه‌ای</span>
+          </div>
+          <i class="fa-solid fa-chevron-left text-xs text-neutral-600 group-hover:text-gold transition"></i>
+        </a>
+        <a href="#" onclick="showPage(&#39;about&#39;); return false;" class="flex items-center justify-between p-3.5 rounded-xl hover:bg-neutral-card text-neutral-200 hover:text-gold transition group">
+          <div class="flex items-center gap-3.5">
+            <i class="fa-solid fa-user-shield text-gold/70 group-hover:text-gold w-5 text-center"></i>
+            <span class="font-medium text-sm">درباره ما و شورای کارشناسی</span>
+          </div>
+          <i class="fa-solid fa-chevron-left text-xs text-neutral-600 group-hover:text-gold transition"></i>
+        </a>
+        <a href="#" onclick="showPage(&#39;feedback&#39;); return false;" class="flex items-center justify-between p-3.5 rounded-xl hover:bg-neutral-card text-neutral-200 hover:text-gold transition group">
+          <div class="flex items-center gap-3.5">
+            <i class="fa-solid fa-envelope-open-text text-gold/70 group-hover:text-gold w-5 text-center"></i>
+            <span class="font-medium text-sm">دفتر ارتباطات و پیشنهادات</span>
+          </div>
+          <i class="fa-solid fa-chevron-left text-xs text-neutral-600 group-hover:text-gold transition"></i>
+        </a>
+      </nav>
+    </div>
+
+  </aside>
+  <div id="overlay" onclick="toggleMenu()" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden z-[65] transition-opacity"></div>
+
+  <!-- MAIN VIEWPORT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8">
+
+    <!-- ========================================================================= -->
+    <!-- VIEW 1: HOME & HERO EXPERIENCE -->
+    <!-- ========================================================================= -->
+    <section id="home" class="page-view active">
+      
+      <!-- Majestic Hero Banner -->
+      <div class="relative rounded-3xl overflow-hidden border border-gold/30 bg-neutral-card/90 shadow-[0_20px_60px_rgba(0,0,0,0.8)] p-8 md:p-16 mb-16">
+        <!-- Background Ambient Accents -->
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-emerald/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl mx-auto text-center">
+          <div class="inline-flex items-center gap-3 bg-black/60 border border-gold/30 px-5 py-2 rounded-full mb-8 shadow-inner">
+            <span class="w-2.5 h-2.5 rounded-full bg-gold animate-ping"></span>
+            <span class="text-xs font-bold text-gold font-latin tracking-widest uppercase">The Heritage Curators Edition</span>
+          </div>
+
+          <h2 class="text-4xl md:text-6xl font-black text-white leading-tight mb-6 tracking-tight">
+            میراث؛ <span class="gold-gradient-text">شکوه ماندگار</span>
+          </h2>
+          
+          <p class="text-lg md:text-xl text-neutral-300 font-light leading-relaxed mb-10 text-pretty">
+            «صاحب داستانی شو که زمان آن را ساخته است.»
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <button onclick="showPage(&#39;auctions&#39;)" class="bg-gradient-to-r from-gold to-yellow-600 text-black px-10 py-4 rounded-full font-headline font-bold text-base shadow-[0_4px_25px_rgba(212,175,55,0.35)] hover:scale-105 active:scale-95 transition-all flex items-center gap-3">
+              <i class="fa-solid fa-layer-group"></i>
+              <span>مشاهده لات‌های فعال فصل</span>
+            </button>
+            <button onclick="showPage(&#39;seller&#39;)" class="border border-gold/50 text-gold hover:bg-gold/10 px-8 py-4 rounded-full font-headline font-semibold text-base transition-all flex items-center gap-2">
+              <span class="assessment-search-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i><svg class="assessment-search-sparkle" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0 10 6 16 8 10 10 8 16 6 10 0 8 6 6Z"/></svg></span>
+              <span>کارشناسی محصول</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Featured Highlights Bar -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-12 border-t border-white/10 text-center">
+          <div class="space-y-1">
+            <span class="font-latin text-2xl md:text-3xl font-black text-gold">۱۰۰٪</span>
+            <p class="text-xs text-neutral-400">تضمین کارشناسی موزه ملی</p>
+          </div>
+          <div class="space-y-1">
+            <span id="productCountSummary" class="font-latin text-2xl md:text-3xl font-black text-emerald">در حال بارگذاری</span>
+            <p class="text-xs text-neutral-400">مزایده زنده هم‌اکنون فعال</p>
+          </div>
+          <div class="space-y-1">
+            <span class="font-latin text-2xl md:text-3xl font-black text-gold">۵۶ سال</span>
+            <p class="text-xs text-neutral-400">میانگین قدمت تاریخی آثار</p>
+          </div>
+          <div class="space-y-1">
+            <span class="font-latin text-2xl md:text-3xl font-black text-neutral-200">VIP</span>
+            <p class="text-xs text-neutral-400">اسکورت و بیمه کامل مرسولات</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured lots are rendered from the product catalog API. -->
+      <div class="mb-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+          <div>
+            <span class="text-xs font-bold text-gold tracking-widest uppercase block mb-1">شاهکارهای منتخب در حال رقابت</span>
+            <h3 class="text-2xl md:text-3xl font-black text-white">لات‌های طلایی مزایده جاری</h3>
+          </div>
+          <button onclick="showPage('auctions')" class="text-xs text-gold hover:underline flex items-center gap-2 self-start md:self-auto font-bold">
+            مشاهده همه آیتم‌های کاتالوگ <i class="fa-solid fa-arrow-left"></i>
+          </button>
+        </div>
+        <div id="featuredProductsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <p class="col-span-full text-center text-neutral-400">در حال بارگذاری کاتالوگ...</p>
+        </div>
+      </div>
+
+      <!-- Trust Badges, Headquarters, and VIP Concierge Section (Symmetric, Even Layout) -->
+      <div class="bg-neutral-card/60 border border-gold/20 rounded-3xl p-8 md:p-12 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center md:text-right">
+          
+          <!-- Column 1: Headquarters -->
+          <div class="space-y-3 flex flex-col items-center md:items-start">
+            <div class="flex items-center gap-3 text-gold">
+              <i class="fa-solid fa-building-columns text-xl"></i>
+              <h4 class="font-bold text-white text-base">دفتر مرکزی عمارت میراث</h4>
+            </div>
+            <p class="text-neutral-400 text-xs leading-relaxed max-w-xs">
+              تهران، الهیه، خیابان فرشته، پلاک ۱۱۰، عمارت اختصاصی میراث<br>
+              خط مستقیم مجموعه‌داران: <span class="text-gold font-mono font-bold">۰۲۱-۸۸۸۸۴۴۴۴</span>
+            </p>
+          </div>
+
+          <!-- Column 2: Trust Certifications (Evenly Centered with Balanced Spacing) -->
+          <div class="space-y-4 text-center border-y md:border-y-0 md:border-x border-neutral-border py-6 md:py-0 md:px-8">
+            <h4 class="font-bold text-white text-sm">نشان‌های اعتماد و اصالت رسمی کشور</h4>
+            <div class="flex justify-center items-center gap-6 pt-1">
+              <div class="bg-black/40 p-2.5 rounded-2xl border border-white/10 hover:border-gold/50 transition duration-300 w-16 h-16 flex items-center justify-center shadow-lg">
+                <img src="images/trust1.png" class="max-h-12 max-w-full object-contain" alt="eNAMAD" data-stitch-original-src="fcf53223ca65c5a3===../../uploads/trust1-f3ba8d.png">
+              </div>
+              <div class="bg-black/40 p-2.5 rounded-2xl border border-white/10 hover:border-gold/50 transition duration-300 w-16 h-16 flex items-center justify-center shadow-lg">
+                <img src="images/trust2.png" class="max-h-12 max-w-full object-contain" alt="Samandehi" data-stitch-original-src="498f0455ac22e8eb===../../uploads/trust2-fc5be9.png">
+              </div>
+              <div class="bg-black/40 p-2.5 rounded-2xl border border-white/10 hover:border-gold/50 transition duration-300 w-16 h-16 flex items-center justify-center shadow-lg">
+                <img src="images/trust3.png" class="max-h-12 max-w-full object-contain" alt="E-Commerce Union" data-stitch-original-src="dfce6291a1c9b743===../../uploads/trust3-53ef59.png">
+              </div>
+            </div>
+            <p class="text-[11px] text-neutral-400">عضو اتحادیه کسب‌وکارهای مجازی و ستاد ساماندهی رسانه‌های دیجیتال</p>
+          </div>
+
+          <!-- Column 3: VIP Concierge (Evenly Aligned) -->
+          <div class="space-y-3 flex flex-col items-center md:items-end md:text-left">
+            <div class="flex items-center gap-3 text-gold">
+              <i class="fa-solid fa-headset text-xl"></i>
+              <h4 class="font-bold text-white text-base">میز مشاوره VIP و حراج محرمانه</h4>
+            </div>
+            <p class="text-neutral-400 text-xs leading-relaxed max-w-xs md:text-left">
+              کارشناسان تراز اول عمارت میراث به صورت ۲۴ ساعته آماده ارزیابی کلکسیون‌ها و ارائه مشاوره‌های فوق‌تخصصی خرید هستند.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- VIEW 2: FULL AUCTION CATALOG (ALL 7 CURATED ITEMS) -->
+    <!-- ========================================================================= -->
+    <section id="auctions" class="page-view">
+      
+      <!-- Catalog heading -->
+      <div class="mb-8 text-center max-w-2xl mx-auto">
+        <span class="inline-block text-xs font-bold text-gold tracking-widest uppercase mb-2">کاتالوگ فعال فصل بهار و تابستان</span>
+        <h2 class="text-3xl md:text-4xl font-black text-white mb-4">تالار اصلی مزایده عمارت</h2>
+        <p class="text-sm text-neutral-400">تمامی آثار دارای گواهینامه متالوژی، سند تاریخی و تاییدیه رسمی شورای کارشناسان میراث می‌باشند.</p>
+
+      </div>
+
+      <div class="catalog-toolbar" aria-label="فیلتر و مرتب‌سازی کاتالوگ">
+        <label class="catalog-control"><span>دسته‌بندی</span>
+          <select id="catalogCategorySelect" onchange="filterCatalog(this.value)" aria-label="دسته‌بندی محصولات">
+            <option id="allCatalogFilter" value="all">همه آثار</option>
+          </select>
+        </label>
+        <label class="catalog-control"><span>مرتب‌سازی</span>
+          <select id="catalogSortSelect" onchange="sortCatalog(this.value)" aria-label="مرتب‌سازی محصولات">
+            <option value="default">پیش‌فرض</option>
+            <option value="price-asc">قیمت: کم به زیاد</option>
+            <option value="price-desc">قیمت: زیاد به کم</option>
+            <option value="title">نام کالا</option>
+          </select>
+        </label>
+        <p id="catalogFilterStatus" role="status" aria-live="polite" class="catalog-count"></p>
+      </div>
+
+      <!-- Catalog cards are rendered from the product catalog API. -->
+      <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <p class="col-span-full text-center text-neutral-400">در حال بارگذاری کاتالوگ...</p>
+            </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- VIEW 3: PRODUCT DETAIL (MULTI-IMAGE GALLERY & PROVENANCE DOSSIER) -->
+    <!-- ========================================================================= -->
+    <section id="productDetail" class="page-view">
+      <div class="bg-neutral-card/90 border border-gold/30 rounded-3xl p-8 md:p-12 shadow-2xl">
+        <div class="flex items-center justify-between mb-8 pb-4 border-b border-neutral-border">
+          <button onclick="showPage(&#39;auctions&#39;)" class="text-gold hover:text-gold-light font-bold flex items-center gap-2 text-sm transition">
+            <i class="fa-solid fa-arrow-right"></i> بازگشت به تالار کاتالوگ
+          </button>
+          <span class="text-xs text-neutral-400 font-mono" id="detailLotNumber">شناسنامه کارشناسی رسمی • عمارت میراث</span>
+        </div>
+        
+        <div id="productContent">
+          <!-- Dynamically injected with rich galleries and provenance details -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- VIEW 4: LIVE BIDDING ARENA (DYNAMIC PARTICIPATION & REAL-TIME LEDGER) -->
+    <!-- ========================================================================= -->
+    <section id="biddingPage" class="page-view">
+      <div class="max-w-4xl mx-auto bg-neutral-card border border-gold/40 rounded-3xl p-8 md:p-12 shadow-2xl">
+        
+        <div class="flex items-center justify-between mb-6 pb-4 border-b border-neutral-border">
+          <button onclick="showPage(&#39;productDetail&#39;)" class="text-gold hover:text-gold-light font-bold flex items-center gap-2 text-sm transition">
+            <i class="fa-solid fa-arrow-right"></i> بازگشت به شناسنامه کالا
+          </button>
+          <span class="bg-emerald/15 text-emerald border border-emerald/30 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald animate-ping"></span> رقابت زنده در جریان
+          </span>
+        </div>
+
+         <div class="text-center mb-8">
+           <span class="text-xs font-bold text-neutral-400 block mb-1">شما در حال پیشنهاد روی این لات هستید:</span>
+           <h2 id="biddingItemTitle" class="text-3xl font-black text-white text-balance">لاتی انتخاب نشده است</h2>
+           <div class="inline-flex items-center gap-3 mt-4 bg-black/40 border border-gold/25 rounded-full px-4 py-2 text-xs">
+             <span class="text-neutral-400">زمان باقی‌مانده:</span>
+             <strong id="auctionCountdown" class="text-gold font-mono" aria-live="polite">—</strong>
+           </div>
+         </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
+          
+          <!-- Bid History Feed -->
+          <div class="bg-black/50 p-6 rounded-2xl border border-white/10 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-neutral-border">
+              <h3 class="text-sm font-bold text-gold flex items-center gap-2">
+                <i class="fa-solid fa-clock-rotate-left"></i> آخرین پیشنهادهای ثبت‌شده
+              </h3>
+              <span class="text-[11px] text-neutral-500 font-mono">به‌روزرسانی خودکار</span>
+            </div>
+            
+            <div id="bidHistory" class="space-y-3 max-h-[340px] overflow-y-auto pr-1">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Bidding Action Console -->
+          <div class="space-y-6">
+            <div class="bg-gradient-to-br from-gold/10 to-transparent p-6 rounded-2xl border border-gold/30">
+              <span class="text-neutral-400 text-xs block mb-1">بالاترین قیمت رقابتی فعلی:</span>
+               <div id="currentMaxBidDisplay" class="text-3xl md:text-4xl font-black text-emerald font-mono tracking-tight">
+                 ۱۲,۴۰۰,۰۰۰,۰۰۰ تومان
+               </div>
+               <div class="mt-3 flex items-center justify-between text-[11px] text-neutral-400 pt-3 border-t border-gold/15">
+                 <span>حداقل پیشنهاد بعدی:</span>
+                 <span id="minimumBidDisplay" class="text-gold font-bold">—</span>
+               </div>
+            </div>
+
+            <!-- Quick Add Increments -->
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="addQuickBid(100000000)" class="bg-neutral-surface hover:bg-gold/10 border border-neutral-border hover:border-gold text-neutral-300 hover:text-gold py-2 rounded-xl text-xs font-bold transition">
+                + ۱۰۰ میلیون
+              </button>
+              <button onclick="addQuickBid(250000000)" class="bg-neutral-surface hover:bg-gold/10 border border-neutral-border hover:border-gold text-neutral-300 hover:text-gold py-2 rounded-xl text-xs font-bold transition">
+                + ۲۵۰ میلیون
+              </button>
+              <button onclick="addQuickBid(500000000)" class="bg-neutral-surface hover:bg-gold/10 border border-neutral-border hover:border-gold text-neutral-300 hover:text-gold py-2 rounded-xl text-xs font-bold transition">
+                + ۵۰۰ میلیون
+              </button>
+            </div>
+
+            <div>
+              <label for="userBidInput" class="text-xs text-neutral-300 font-medium block mb-2">مبلغ پیشنهادی جدید شما (تومان):</label>
+              <div class="relative">
+                <input id="userBidInput" type="text" inputmode="numeric" data-price-input dir="ltr" style="text-align: right" placeholder="مثال: ۱۲,۵۰۰,۰۰۰,۰۰۰" class="w-full bg-neutral-surface border border-gold/40 focus:border-gold focus:ring-1 focus:ring-gold rounded-xl px-4 py-3.5 text-gold font-bold font-mono text-lg outline-none transition placeholder:text-neutral-600">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-xs text-neutral-500 font-bold">تومان</span>
+              </div>
+              <p id="bidError" class="text-ruby text-xs mt-2 hidden flex items-center gap-1.5">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                 <span>مبلغ پیشنهادی باید حداقل یک گام از بالاترین پیشنهاد فعلی بیشتر باشد.</span>
+              </p>
+            </div>
+
+            <button id="submitBidButton" onclick="submitNewBid()" class="w-full bg-gradient-to-r from-gold to-yellow-600 text-black py-4 rounded-xl font-headline font-black text-lg shadow-[0_4px_25px_rgba(212,175,55,0.3)] hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-gavel"></i>
+              <span>ثبت قطعی پیشنهاد در سامانه</span>
+            </button>
+            <p id="bidSuccess" class="hidden bg-emerald/10 border border-emerald/30 text-emerald rounded-xl p-3 text-xs text-center" role="status" aria-live="polite"></p>
+
+            <!-- Legal Commitment Card -->
+            <div class="bg-neutral-surface p-4 rounded-xl border border-white/5 flex gap-3 text-xs text-neutral-400 leading-relaxed">
+              <i class="fa-solid fa-shield-halved text-gold text-base mt-0.5"></i>
+              <p>با تایید پیشنهاد، کد تراکنش شما در شبکه رسمی میراث مهر زمان خورده و تعهد حقوقی جهت تملک لات ثبت می‌گردد.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- VIEW 5: SELLER SUBMISSION & AI PRICE / FRAUD PREDICTOR -->
+    <!-- ========================================================================= -->
+    <section id="seller" class="page-view">
+      <div class="max-w-4xl mx-auto bg-neutral-card/90 border border-gold/30 rounded-3xl p-8 md:p-12 shadow-2xl">
+        
+        <div class="mb-8 pb-6 border-b border-neutral-border text-center md:text-right">
+          <span class="text-xs font-bold text-gold tracking-widest uppercase block mb-1">کارشناسی میراث</span>
+          <h2 class="text-3xl font-black text-white flex items-center gap-3 justify-center md:justify-start">
+            <i class="fa-solid fa-file-shield text-gold"></i>
+            <span>بررسی و ارزش‌گذاری اثر</span>
+          </h2>
+          <p class="text-xs text-neutral-400 mt-2">
+            اطلاعات کالا و عکس‌ها را وارد کنید تا تخمین قیمت و نمونه‌های مشابه را یکجا ببینید.
+          </p>
+        </div>
+
+        <h3 class="assessment-heading">۱. اطلاعات اصلی</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          
+          <div class="space-y-5">
+            <div>
+              <label class="text-xs text-neutral-300 block mb-2 font-medium">عنوان کامل کالا / اثر</label>
+              <input type="text" id="itemName" placeholder="مثلاً: ساعت رولکس ساب‌مارینر طلای ۱۹۷۵" class="w-full bg-neutral-surface border border-neutral-border focus:border-gold rounded-xl p-3.5 text-sm text-white outline-none transition">
+            </div>
+
+            <div>
+              <label class="text-xs text-neutral-300 block mb-2 font-medium">دسته‌بندی تخصصی اثر</label>
+              <select id="itemCategory" class="w-full bg-neutral-surface border border-neutral-border focus:border-gold rounded-xl p-3.5 text-sm text-white outline-none transition">
+                <option value="cars">خودرو و وسایل نقلیه</option>
+                <option value="horology">ساعت</option>
+                <option value="art">نقاشی و آثار هنری</option>
+                <option value="antiques">عتیقه و اشیای تاریخی</option>
+                <option value="jewelry">جواهرات و سنگ‌های قیمتی</option>
+                <option value="carpets">فرش و منسوجات</option>
+                <option value="coins">سکه، اسکناس و تمبر</option>
+                <option value="books">کتاب، نسخه خطی و اسناد</option>
+                <option value="instruments">ساز و تجهیزات موسیقی</option>
+                <option value="cameras">دوربین و تجهیزات عکاسی</option>
+                <option value="electronics">الکترونیک و فناوری</option>
+                <option value="furniture">مبلمان و دکوراسیون</option>
+                <option value="ceramics">سفال، چینی و شیشه</option>
+                <option value="collectibles">یادگاری و کلکسیونی</option>
+                <option value="fashion">پوشاک، کیف و اکسسوری</option>
+                <option value="equipment">ابزار و تجهیزات تخصصی</option>
+                <option value="other">سایر کالاها</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="text-xs text-neutral-300 block mb-2 font-medium">قیمت پایه پیشنهادی مالک (تومان)</label>
+              <input type="text" inputmode="numeric" data-price-input dir="ltr" style="text-align: right" id="itemPrice" placeholder="مثلاً: ۴,۵۰۰,۰۰۰,۰۰۰" class="w-full bg-neutral-surface border border-neutral-border focus:border-gold rounded-xl p-3.5 text-sm text-gold font-mono font-bold outline-none transition">
+            </div>
+          </div>
+
+          <div class="space-y-5">
+            <div>
+              <label class="text-xs text-neutral-300 block mb-2 font-medium">قدمت تخمینی یا سال ساخت (سال)</label>
+              <input type="number" id="itemAge" placeholder="مثلاً: ۵۰" class="w-full bg-neutral-surface border border-neutral-border focus:border-gold rounded-xl p-3.5 text-sm text-white outline-none transition">
+            </div>
+
+            <div>
+              <label class="text-xs text-neutral-300 block mb-2 font-medium">شناسنامه، سوابق مرمت و مستندات تاریخی</label>
+              <textarea id="itemDesc" placeholder="توضیحات درباره فابریک بودن قطعات، سند موزه، امضای هنرمند..." class="w-full bg-neutral-surface border border-neutral-border focus:border-gold rounded-xl p-3.5 text-sm text-white outline-none transition h-32"></textarea>
+            </div>
+          </div>
+
+          <div class="col-span-1 md:col-span-2 assessment-section">
+            <h3 class="assessment-heading">۲. جزئیات تکمیلی <span>اختیاری</span></h3>
+            <p class="assessment-hint">برای تخمین دقیق‌تر، بخش‌های مرتبط را باز کنید. قیمت‌ها به تومان هستند.</p>
+            <details class="assessment-details"><summary>مشخصات تخصصی کالا</summary><div id="categorySpecFields" class="assessment-fields"></div></details>
+            <div id="advancedValuationFields" class="space-y-3"></div>
+          </div>
+
+          <div class="col-span-1 md:col-span-2 assessment-section">
+            <h3 class="assessment-heading">۳. عکس‌های اثر <span>اختیاری</span></h3>
+            <label for="visualImage" class="visual-dropzone" id="visualDropzone">
+              <i class="fa-solid fa-camera-retro text-2xl text-gold"></i>
+              <strong>عکس‌ها را بکشید یا انتخاب کنید</strong>
+              <span>تا ۵ عکس JPEG، PNG یا WebP؛ هر عکس حداکثر ۵ مگابایت</span>
+              <input id="visualImage" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+            </label>
+            <div id="visualPreviews" class="assessment-previews"></div>
+            <p id="visualStatus" role="status" aria-live="polite"></p>
+            <p class="assessment-hint">عکس‌ها روی همین سرور مقایسه و ذخیره نمی‌شوند. شباهت تصویری، اصالت یا ارزش اثر را تأیید نمی‌کند و در تخمین عددی قیمت استفاده نمی‌شود.</p>
+          </div>
+
+          <!-- AI Evaluation Display Box -->
+          <div id="aiResultBox" class="col-span-1 md:col-span-2 hidden p-6 rounded-2xl border border-gold/30 bg-gold/5 space-y-3">
+            <div class="flex items-center gap-2 text-gold font-bold text-sm">
+              <i class="fa-solid fa-microchip"></i>
+              <span>نتیجهٔ ارزش‌گذاری</span>
+            </div>
+            <div id="aiPriceSuggestion" class="text-sm leading-relaxed text-neutral-200"></div>
+            <div id="aiFraudWarning" class="text-xs"></div>
+            <div id="visualResults" aria-live="polite"></div>
+          </div>
+
+          <!-- Submission Actions -->
+          <div class="col-span-1 md:col-span-2 flex flex-col sm:flex-row gap-4">
+            <button id="assessmentButton" onclick="analyzeAssessment()" class="flex-1 bg-gold text-black hover:bg-gold-light py-3.5 rounded-xl font-bold transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>بررسی اطلاعات و عکس‌ها</span>
+            </button>
+          </div>
+
+          <div class="col-span-1 md:col-span-2 assessment-import">
+            <button type="button" class="import-button" aria-label="بارگذاری اطلاعات از فایل JSON" onclick="document.getElementById('valuationFile').click()"><span class="import-plus" aria-hidden="true">+</span><span class="import-caption">بارگذاری اطلاعات</span></button>
+            <input id="valuationFile" type="file" accept=".json,application/json" hidden onchange="importValuationFile(this)">
+            <a href="/samples/valuation-watch.json" download class="text-xs text-neutral-400 hover:text-gold">دریافت فایل نمونه</a>
+            <p id="valuationImportStatus" role="status" class="assessment-hint"></p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- VIEW 6: EXPERT & USER VIP PROFILE (WITH FULL EDIT CAPABILITY) -->
+    <!-- ========================================================================= -->
+    <section id="profile" class="page-view">
+      <div class="max-w-4xl mx-auto bg-neutral-card/90 border border-gold/40 rounded-3xl p-8 md:p-12 shadow-2xl relative">
+        
+        <!-- Profile Header with Edit Mode Toggle -->
+        <div class="flex flex-col md:flex-row items-center gap-8 mb-8 pb-8 border-b border-neutral-border">
+          <div class="relative group">
+            <div class="profile-avatar w-36 h-36 md:w-44 md:h-44 rounded-2xl border-2 border-gold bg-gold/10 flex items-center justify-center text-gold text-5xl">
+              <i id="avatarPlaceholder" class="fa-solid fa-user" aria-hidden="true"></i>
+              <img id="profileAvatar" class="hidden w-full h-full object-cover rounded-2xl" alt="عکس پروفایل شما">
+            </div>
+            <span id="profileRole" class="relative inline-block -mt-3 bg-gold text-black text-xs font-black px-3 py-1 rounded-lg">کاربر</span>
+            <div class="avatar-actions">
+              <label for="avatarUpload" class="cursor-pointer text-xs text-gold">انتخاب عکس</label>
+              <input id="avatarUpload" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" onchange="uploadProfileAvatar(this)">
+              <button id="removeAvatar" class="hidden text-xs text-neutral-400" onclick="removeProfileAvatar()">حذف عکس</button>
+            </div>
+            <p id="avatarStatus" class="text-xs text-neutral-400 mt-2" role="status">JPEG، PNG یا WebP؛ حداکثر ۳ مگابایت</p>
+          </div>
+
+          <div class="text-center md:text-right space-y-2 flex-1">
+            <div class="flex flex-wrap items-center justify-center md:justify-between gap-3">
+              <div class="inline-flex items-center gap-2 bg-gold/10 text-gold border border-gold/20 px-3 py-0.5 rounded-full text-xs font-bold">
+                <span id="profileRoleDetail">نوع حساب: کاربر</span>
+              </div>
+              <!-- Edit Info Button -->
+              <button id="toggleEditProfileBtn" onclick="toggleProfileEditMode()" class="bg-neutral-surface hover:bg-gold hover:text-black border border-gold/40 text-gold px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 shadow">
+                <i class="fa-solid fa-pen-to-square"></i>
+                <span id="editBtnLabel">ویرایش مشخصات</span>
+              </button>
+            </div>
+
+            <h2 id="displayProfName" class="text-3xl md:text-4xl font-black text-white">—</h2>
+            <p id="displayProfTitle" class="text-sm text-neutral-300">—</p>
+            <p id="displayProfBio" class="text-xs text-neutral-500 max-w-xl">
+              —
+            </p>
+          </div>
+        </div>
+
+        <!-- Feedback Alert when Profile is Saved -->
+        <div id="profileSavedAlert" class="hidden mb-6 p-4 rounded-xl bg-emerald/15 border border-emerald/40 text-emerald text-xs flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-circle-check text-base"></i>
+            <span>تغییرات پروفایل ذخیره شد.</span>
+          </div>
+          <span class="text-[10px] text-neutral-400 font-mono">ذخیره شد</span>
+        </div>
+
+        <!-- READ-ONLY INFORMATION CARDS -->
+        <div id="profileViewDetails" class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+          <div class="bg-black/50 p-5 rounded-2xl border border-white/5 space-y-1">
+            <span class="text-xs text-neutral-500 block">شماره تماس:</span>
+            <span id="displayProfPhone" class="text-base font-bold text-white font-mono">—</span>
+          </div>
+          <div class="bg-black/50 p-5 rounded-2xl border border-white/5 space-y-1">
+            <span class="text-xs text-neutral-500 block">نشانی:</span>
+            <span id="displayProfAddress" class="text-base font-bold text-white">—</span>
+          </div>
+          <div class="bg-black/50 p-5 rounded-2xl border border-white/5 space-y-1">
+            <span class="text-xs text-neutral-500 block">شناسه حساب:</span>
+            <span id="displayProfCode" class="text-base font-bold text-gold font-mono tracking-widest">—</span>
+          </div>
+          <div class="bg-black/50 p-5 rounded-2xl border border-white/5 space-y-1">
+            <span class="text-xs text-neutral-500 block">حوزه‌های علاقه و تخصص:</span>
+            <span id="displayProfSpecialty" class="text-base font-bold text-white">—</span>
+          </div>
+        </div>
+
+        <!-- EDIT FORM (SHOWN WHEN EDIT BUTTON IS CLICKED) -->
+        <div id="profileEditForm" class="hidden space-y-5 bg-black/40 p-6 md:p-8 rounded-2xl border border-gold/30">
+          <h3 class="text-base font-bold text-gold flex items-center gap-2">
+            <i class="fa-solid fa-user-pen"></i> ویرایش و به‌روزرسانی اطلاعات حساب
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label class="text-xs text-neutral-300 block mb-1.5 font-medium">نام و نام خانوادگی</label>
+              <input id="editProfName" type="text" class="w-full bg-neutral-surface border border-neutral-border focus:border-gold rounded-xl p-3 text-sm text-white outline-none">
+            </div>
+            <div>
+              <label class="text-xs text-neutral-300 block mb-1.5 font-medium">عنوان تخصصی و سمت</label>
+              <input id="editProfTitle" type="text" class="w-full bg-neutral-surface border border-neutral-border focus:border-gold rounded-xl p-3 text-sm text-white outline-none">
+            </div>
+            <div>
+              <label class="text-xs text-neutral-300 block mb-1.5 font-medium">شماره تماس مستقیم</label>
+              <input id="editProfPhone" type="text" readonly dir="ltr" placeholder="مثال: ۰۹۱۲۳۴۵۶۷۸۹" class="w-full bg-neutral-surface border border-neutral-border rounded-xl p-3 text-sm text-white font-mono outline-none">
+              <button type="button" onclick="openPhoneFlow('phone')" class="text-xs text-gold mt-2">تأیید یا تغییر شماره موبایل</button>
+            </div>
+            <div>
+              <label class="text-xs text-neutral-300 block mb-1.5 font-medium">حوزه‌های علاقه و تخصص</label>
+              <input id="editProfSpecialty" type="text" class="w-full bg-neutral-surface border border-neutral-border focus:border-gold rounded-xl p-3 text-sm text-white outline-none">
+            </div>
+          </div>
+          <div>
+            <label class="text-xs text-neutral-300 block mb-1.5 font-medium">نشانی دفتر و کارتابل</label>
+            <input id="editProfAddress" type="text" class="w-full bg-neutral-surface border border-neutral-border focus:border-gold rounded-xl p-3 text-sm text-white outline-none">
+          </div>
+          <div>
+            <label class="text-xs text-neutral-300 block mb-1.5 font-medium">بیوگرافی و شرح سوابق</label>
+            <textarea id="editProfBio" class="w-full bg-neutral-surface border border-neutral-border focus:border-gold rounded-xl p-3 text-sm text-white outline-none h-24 resize-none leading-relaxed"></textarea>
+          </div>
+
+          <div class="flex items-center justify-end gap-3 pt-3 border-t border-neutral-border">
+            <button onclick="cancelProfileEdit()" class="px-5 py-2.5 rounded-xl border border-neutral-border text-neutral-400 hover:text-white text-xs font-semibold transition">
+              انصراف
+            </button>
+            <button id="saveProfileButton" onclick="saveProfileChanges()" class="bg-gold hover:bg-gold-light text-black px-6 py-2.5 rounded-xl font-bold text-xs shadow-lg transition flex items-center gap-2">
+              <i class="fa-solid fa-check"></i>
+              ذخیره تغییرات مشخصات
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-neutral-border flex justify-between items-center">
+          <span class="text-xs text-emerald font-semibold flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald"></span> حساب کاربری فعال
+          </span>
+          <div class="flex items-center gap-3">
+            <button onclick="logoutAccount()" class="bg-neutral-surface hover:bg-neutral-border border border-neutral-border text-neutral-300 hover:text-white px-4 py-2.5 rounded-xl font-bold text-xs transition flex items-center gap-1.5" title="خروج از حساب">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i>
+              <span>خروج از حساب</span>
+            </button>
+            <button onclick="showPage(&#39;auctions&#39;)" class="bg-neutral-surface hover:bg-gold hover:text-black border border-gold/30 text-gold px-6 py-2.5 rounded-xl font-bold text-xs transition">
+              مشاهده مزایده‌ها
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- VIEW 7: ABOUT THE FOUNDERS (POURIA MOHAMMADI) -->
+    <!-- ========================================================================= -->
+    <section id="about" class="page-view">
+      <div class="max-w-5xl mx-auto bg-neutral-card/90 border border-gold/30 rounded-3xl p-8 md:p-12 shadow-2xl">
+        <div class="flex flex-col md:flex-row gap-10 items-center">
+          
+          <div class="relative shrink-0">
+            <div class="w-64 h-80 rounded-2xl overflow-hidden border-2 border-gold shadow-[0_0_30px_rgba(212,175,55,0.25)]">
+              <img src="images/news1.jpg" class="w-full h-full object-cover" alt="Pouria Mohammadi" data-stitch-original-src="3194d51ca76b0b0b===../../uploads/pouria_photo-540077.jpg">
+            </div>
+            <div class="absolute -bottom-4 -right-4 bg-gradient-to-r from-gold to-yellow-600 text-black px-4 py-2 rounded-xl text-xs font-black shadow-xl">
+              موسس عمارت میراث
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <span class="text-xs font-bold text-gold tracking-widest uppercase">رسالت و راهبری عمارت میراث</span>
+            <h2 class="text-3xl md:text-4xl font-black text-white">پوریا محمدی</h2>
+            <p class="text-sm md:text-base text-neutral-300 font-light leading-relaxed text-pretty">
+              پوریا محمدی، دانش‌آموخته مدیریت عالی هنر از میلان ایتالیا، با ۲۰ سال سابقه گالری‌داری بین‌المللی در فلورانس، پاریس و دبی، عمارت میراث را با هدف استانداردسازی مزایده‌های لوکس در ایران پایه‌گذاری کرد.
+            </p>
+            <p class="text-xs md:text-sm text-neutral-400 leading-relaxed">
+              او معتقد است: «هر اثر کهن و نادر یک هویت مستقل تاریخی است؛ وظیفه ما ایجاد شفاف‌ترین پل ارتباطی میان تاریخ خلق اثر و مجموعه‌دار بعدی آن با بالاترین استاندارد حفاظت و احترام است.»
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-neutral-border text-xs">
+              <div class="bg-neutral-surface p-3.5 rounded-xl border border-white/5">
+                <span class="text-neutral-500 block mb-1">دفتر مدیریت و ملاقات‌های VIP:</span>
+                <span class="text-white font-bold">زعفرانیه، مجتمع رویال، واحد ۷۰۱</span>
+              </div>
+              <div class="bg-neutral-surface p-3.5 rounded-xl border border-white/5">
+                <span class="text-neutral-500 block mb-1">تلفن هماهنگی اختصاصی:</span>
+                <span class="text-gold font-mono font-bold">۰۲۱-۲۲۰۰۳۳۰۰</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- VIEW 8: SHIPPING, LOGISTICS & ESCROW TRACKING -->
+    <!-- ========================================================================= -->
+    <section id="shipping" class="page-view">
+      <div class="max-w-xl mx-auto bg-neutral-card/90 border border-gold/30 rounded-3xl p-8 md:p-10 shadow-2xl">
+        <div class="text-center mb-8">
+          <div class="w-14 h-14 rounded-full bg-gold/10 border border-gold/30 text-gold flex items-center justify-center mx-auto mb-3 text-2xl">
+            <i class="fa-solid fa-truck-shield"></i>
+          </div>
+          <h2 class="text-2xl font-bold text-white mb-1">رهگیری امن مرسولات و امانات</h2>
+          <p class="text-xs text-neutral-400">پیگیری موقعیت زنده محموله‌های دارای پوشش بیمه نوین و اسکورت امنیتی</p>
+        </div>
+
+        <div class="space-y-5">
+          <div>
+            <label class="text-xs text-neutral-300 block mb-2 font-medium">شماره پیگیری ۱۰ رقمی محموله</label>
+            <input id="trackId" type="text" placeholder="مثال: ۹۸۷۶۵۴۳۲۱۰" value="۹۸۷۶۵۴۳۲۱۰" class="w-full bg-neutral-surface border border-neutral-border focus:border-gold rounded-xl p-3.5 text-sm text-gold font-mono font-bold outline-none transition">
+          </div>
+
+          <div>
+            <label class="text-xs text-neutral-300 block mb-2 font-medium">شناسه اثر (SKU / Lot ID)</label>
+            <input type="text" placeholder="مثال: LOT-MUSTANG-69" value="LOT-MUSTANG-69" class="w-full bg-neutral-surface border border-neutral-border focus:border-gold rounded-xl p-3.5 text-sm text-white font-mono outline-none transition">
+          </div>
+
+          <button onclick="simulateTracking()" class="w-full bg-gold hover:bg-gold-light text-black py-3.5 rounded-xl font-bold text-sm transition shadow-lg">
+            استعلام موقعیت و تاییدیه کارشناسی خروج
+          </button>
+
+          <!-- Tracking Status Card -->
+          <div id="trackRes" class="mt-6 p-6 bg-emerald/10 border border-emerald/30 rounded-2xl space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-emerald font-bold text-sm flex items-center gap-2">
+                <i class="fa-solid fa-circle-check"></i> مرحله ۴ از ۵: بسته‌بندی ضدضربه و آماده‌سازی اسکورت
+              </span>
+              <span class="text-[10px] text-neutral-400 font-mono">آخرین چک: ۱۰ دقیقه پیش</span>
+            </div>
+            <p class="text-xs text-neutral-300 leading-relaxed">
+              کالای شما تحت پوشش بیمه ممتاز قرار گرفته، پلمپ طلایی عمارت میراث نصب گردیده و تحویل تیم لجستیک محافظت‌شده شد.
+            </p>
+            <div class="pt-2 flex items-center justify-between text-[11px] text-neutral-400 border-t border-emerald/20">
+              <span>مسیر: خزانه مرکزی الهیه ← مقصد مجموعه‌دار</span>
+              <span class="text-gold font-bold">بیمه‌نامه معتبر</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- VIEW 9: LOGIN & AUTH PANEL -->
+    <!-- ========================================================================= -->
+    <section id="login" class="page-view">
+      <div class="max-w-md mx-auto bg-neutral-card/90 border border-gold/30 rounded-3xl p-8 md:p-10 shadow-2xl">
+        <div class="text-center mb-8">
+          <div class="relative inline-block mb-4">
+            <div class="w-24 h-24 md:w-28 md:h-28 rounded-full p-1 bg-gradient-to-tr from-gold via-yellow-500 to-amber-700 shadow-[0_0_30px_rgba(212,175,55,0.4)]">
+              <img src="images/logo.jpg" class="w-full h-full object-cover rounded-full bg-black shadow-inner" alt="Mirass Logo" data-stitch-original-src="ec911adda61c5159===../../uploads/logo-4775e6.jpg">
+            </div>
+            <div class="absolute -inset-1.5 rounded-full border border-gold/40 animate-pulse pointer-events-none"></div>
+          </div>
+          <h2 class="text-2xl md:text-3xl font-black text-white mb-1">حساب کاربری میراث</h2>
+          <div class="auth-tabs" aria-label="ورود و ثبت‌نام">
+            <button id="loginTab" type="button" class="selected" aria-pressed="true" onclick="setAuthMode(false)">ورود</button>
+            <button id="registerTab" type="button" aria-pressed="false" onclick="setAuthMode(true)">ثبت‌نام</button>
+          </div>
+        </div>
+
+         <div id="loginError" role="alert" class="hidden bg-ruby/15 border border-ruby/30 text-ruby p-3 rounded-xl mb-5 text-xs text-center flex items-center justify-center gap-2">
+           <i class="fa-solid fa-triangle-exclamation"></i>
+           <span id="loginErrorMessage">نام کاربری یا رمز عبور اشتباه است.</span>
+         </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="text-xs text-neutral-400 block mb-1.5">نام کاربری</label>
+            <input id="username" type="text" autocomplete="username" maxlength="32" dir="ltr" placeholder="مثال: pouria_01" class="w-full bg-neutral-surface border border-neutral-border focus:border-gold rounded-xl p-3.5 text-sm text-white outline-none transition">
+          </div>
+
+          <div id="registerNameField" class="hidden">
+            <label for="registerName" class="text-xs text-neutral-400 block mb-1.5">نام و نام خانوادگی</label>
+            <input id="registerName" type="text" autocomplete="name" maxlength="100" placeholder="پوریا محمدی" class="w-full bg-neutral-surface border border-neutral-border focus:border-gold rounded-xl p-3.5 text-sm text-white outline-none transition">
+            <label for="registerPhone" class="text-xs text-neutral-400 block mt-4 mb-1.5">شماره موبایل</label>
+            <input id="registerPhone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="11" data-digits-only dir="ltr" placeholder="۰۹۱۲۳۴۵۶۷۸۹" class="phone-number-input w-full bg-neutral-surface border border-neutral-border focus:border-gold rounded-xl p-3.5 text-sm text-white font-mono outline-none transition">
+          </div>
+
+           <div>
+             <label class="text-xs text-neutral-400 block mb-1.5">رمز عبور</label>
+             <div class="relative">
+               <input id="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" dir="ltr" placeholder="حداقل ۸ کاراکتر" class="w-full bg-neutral-surface border border-neutral-border focus:border-gold rounded-xl p-3.5 pl-12 text-sm text-white outline-none transition">
+               <button type="button" data-password-toggle data-target="password" aria-label="نمایش رمز عبور" class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-gold transition" aria-pressed="false">
+                 <i class="fa-regular fa-eye" aria-hidden="true"></i>
+               </button>
+             </div>
+           </div>
+
+           <div id="registerConfirmField" class="hidden">
+             <label for="registerConfirm" class="text-xs text-neutral-400 block mb-1.5">تکرار رمز عبور</label>
+             <div class="relative">
+               <input id="registerConfirm" type="password" autocomplete="new-password" maxlength="128" dir="ltr" placeholder="رمز عبور را دوباره وارد کنید" class="w-full bg-neutral-surface border border-neutral-border focus:border-gold rounded-xl p-3.5 pl-12 text-sm text-white outline-none transition">
+               <button type="button" data-password-toggle data-target="registerConfirm" aria-label="نمایش تکرار رمز عبور" class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-gold transition" aria-pressed="false">
+                 <i class="fa-regular fa-eye" aria-hidden="true"></i>
+               </button>
+             </div>
+           </div>
+          <button id="authSubmit" onclick="handleLogin()" class="w-full bg-gold hover:bg-gold-light text-black py-3.5 rounded-xl font-bold text-sm transition shadow-lg mt-2">
+            ورود
+          </button>
+
+          <div class="text-center pt-4">
+            <button id="forgotPassword" onclick="openPhoneFlow('reset')" class="auth-link text-xs text-gold/80 hover:text-gold">
+              بازیابی رمز عبور
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- PHONE VERIFICATION AND PASSWORD RECOVERY -->
+    <!-- ========================================================================= -->
+    <section id="phoneAuth" class="page-view">
+      <div class="phone-auth-card">
+        <div class="phone-auth-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
+        <h2 id="phoneAuthTitle">بازیابی رمز عبور</h2>
+        <p id="phoneAuthSubtitle">شمارهٔ تأییدشدهٔ حساب خود را وارد کنید.</p>
+        <p id="phoneAuthError" class="auth-error hidden" role="alert"></p>
+        <form id="phoneRequestForm" onsubmit="requestPhoneCode(event)">
+          <label for="recoveryPhone">شماره موبایل</label>
+          <input id="recoveryPhone" class="phone-number-input" type="tel" inputmode="numeric" autocomplete="tel-national" data-digits-only maxlength="11" dir="ltr" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required>
+          <button id="requestCodeButton" class="phone-primary" type="submit">دریافت کد تأیید</button>
+        </form>
+        <form id="phoneCodeForm" class="hidden" onsubmit="verifyPhoneCode(event)">
+          <label id="otpLabel">کد تأیید</label>
+          <div id="otpDigits" class="otp-digits" dir="ltr" role="group" aria-labelledby="otpLabel">
+            <input type="text" inputmode="numeric" autocomplete="one-time-code" data-otp-digit maxlength="6" aria-label="رقم اول کد" required>
+            <input type="text" inputmode="numeric" autocomplete="off" data-otp-digit maxlength="1" aria-label="رقم دوم کد" required>
+            <input type="text" inputmode="numeric" autocomplete="off" data-otp-digit maxlength="1" aria-label="رقم سوم کد" required>
+            <input type="text" inputmode="numeric" autocomplete="off" data-otp-digit maxlength="1" aria-label="رقم چهارم کد" required>
+            <input type="text" inputmode="numeric" autocomplete="off" data-otp-digit maxlength="1" aria-label="رقم پنجم کد" required>
+            <input type="text" inputmode="numeric" autocomplete="off" data-otp-digit maxlength="1" aria-label="رقم ششم کد" required>
+          </div>
+          <button id="resendCodeButton" type="button" class="otp-resend" onclick="resendPhoneCode()" disabled>ارسال مجدد کد</button>
+          <button id="verifyCodeButton" class="phone-primary" type="submit">تأیید و ادامه</button>
+        </form>
+        <form id="resetPasswordForm" class="hidden" onsubmit="submitPasswordReset(event)">
+            <label for="resetPassword">رمز عبور جدید</label>
+           <div class="relative">
+             <input id="resetPassword" type="password" autocomplete="new-password" dir="ltr" minlength="8" maxlength="128" placeholder="حداقل ۸ نویسه" class="w-full pl-12" required>
+             <button type="button" data-password-toggle data-target="resetPassword" aria-label="نمایش رمز عبور جدید" class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-gold transition" aria-pressed="false"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
+           </div>
+            <label for="resetConfirm">تکرار رمز عبور جدید</label>
+           <div class="relative">
+             <input id="resetConfirm" type="password" autocomplete="new-password" dir="ltr" minlength="8" maxlength="128" placeholder="رمز جدید را دوباره وارد کنید" class="w-full pl-12" required>
+             <button type="button" data-password-toggle data-target="resetConfirm" aria-label="نمایش تکرار رمز عبور جدید" class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-gold transition" aria-pressed="false"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
+           </div>
+          <button id="resetPasswordButton" class="phone-primary" type="submit">ذخیرهٔ رمز عبور جدید</button>
+        </form>
+        <button type="button" class="phone-back" onclick="leavePhoneFlow()">بازگشت و اصلاح اطلاعات ←</button>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- VIEW 10: FEEDBACK & VIP CONCIERGE -->
+    <!-- ========================================================================= -->
+    <section id="feedback" class="page-view">
+      <div class="max-w-2xl mx-auto bg-neutral-card/90 border border-gold/30 rounded-3xl p-8 md:p-12 shadow-2xl">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-black text-white mb-2">تالار ارتباط مستقیم و پیشنهادات</h2>
+          <p class="text-xs text-neutral-400">پیام‌های ارسال‌شده مستقیماً در کارتابل پوریا محمدی و هیئت نظارت بررسی می‌گردد.</p>
+        </div>
+
+        <div class="space-y-4" id="feedbackForm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="fbName" class="text-xs text-neutral-400 block mb-1.5">نام و نام خانوادگی (فقط حروف و کاراکتر متنی)</label>
+              <input id="fbName" type="text" placeholder="نام شریف شما" class="w-full bg-neutral-surface border border-neutral-border focus:border-gold rounded-xl p-3.5 text-sm text-white outline-none transition">
+              <span id="fbNameErr" class="text-ruby text-[11px] mt-1 hidden block flex items-center gap-1"><i class="fa-solid fa-circle-exclamation text-[10px]"></i> نام فقط باید شامل حروف فارسی یا انگلیسی باشد و ارقام مجاز نیست.</span>
+            </div>
+            <div>
+              <label for="fbPhone" class="text-xs text-neutral-400 block mb-1.5">شماره تماس (فقط ارقام مجاز است)</label>
+              <input id="fbPhone" type="text" placeholder="۰۹۱۲۳۴۵۶۷۸۹" class="w-full bg-neutral-surface border border-neutral-border focus:border-gold rounded-xl p-3.5 text-sm text-white outline-none transition font-mono">
+              <span id="fbPhoneErr" class="text-ruby text-[11px] mt-1 hidden block flex items-center gap-1"><i class="fa-solid fa-circle-exclamation text-[10px]"></i> شماره تماس فقط باید شامل اعداد و ارقام انگلیسی یا فارسی باشد.</span>
+            </div>
+          </div>
+
+          <div>
+            <label for="fbEmail" class="text-xs text-neutral-400 block mb-1.5">ایمیل معتبر جهت دریافت پاسخ رسمی</label>
+            <input id="fbEmail" type="email" placeholder="collector@heritage.com" class="w-full bg-neutral-surface border border-neutral-border focus:border-gold rounded-xl p-3.5 text-sm text-white outline-none transition font-mono">
+            <span id="fbEmailErr" class="text-ruby text-[11px] mt-1 hidden block flex items-center gap-1"><i class="fa-solid fa-circle-exclamation text-[10px]"></i> لطفاً فرمت ایمیل را صحیح وارد بفرمایید.</span>
+          </div>
+
+          <div>
+            <label for="fbMessage" class="text-xs text-neutral-400 block mb-1.5">شرح پیام یا پیشنهاد مزایده</label>
+            <textarea id="fbMessage" placeholder="پیام خود را وارد کنید ..." class="w-full bg-neutral-surface border border-neutral-border focus:border-gold rounded-xl p-3.5 text-sm text-white outline-none transition h-32"></textarea>
+            <span id="fbMsgErr" class="text-ruby text-[11px] mt-1 hidden block flex items-center gap-1"><i class="fa-solid fa-circle-exclamation text-[10px]"></i> متن پیام نمی‌تواند خالی باشد.</span>
+          </div>
+
+          <!-- Live Feedback Banner -->
+          <div id="fbSuccessBanner" class="hidden p-4 rounded-xl bg-emerald/15 border border-emerald/40 text-emerald text-xs leading-relaxed flex items-center gap-3">
+            <i class="fa-solid fa-circle-check text-lg shrink-0"></i>
+            <span>پیام شما با موفقیت ارسال شد. کارشناسان عمارت میراث به زودی با شما تماس خواهند گرفت.</span>
+          </div>
+
+          <button onclick="submitFeedbackForm()" class="w-full bg-gold hover:bg-gold-light text-black py-4 rounded-xl font-bold text-sm transition shadow-lg">
+            ارسال پیام به دبیرخانه
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- FLOATING AI ASSISTANT CONCIERGE (DOCKED LOWER & RIGHT NEXT TO CHAT TRIGGER) -->
+  <!-- ========================================================================= -->
+  <button id="aiBtn" aria-label="دستیار هوشمند میراث" class="fixed left-6 bottom-6 w-13 h-13 md:w-14 md:h-14 rounded-full bg-gradient-to-tr from-gold to-yellow-600 text-black flex items-center justify-center text-xl shadow-[0_0_25px_rgba(212,175,55,0.45)] hover:scale-110 active:scale-95 transition-all z-50">
+    <i class="fa-solid fa-robot"></i>
+  </button>
+
+  <div id="aiBox" class="fixed left-[84px] bottom-6 w-80 max-w-[calc(100vw-6.5rem)] bg-neutral-surface/98 backdrop-blur-2xl border border-gold/40 rounded-2xl shadow-2xl z-50 overflow-hidden hidden flex-col transition-all origin-bottom-left">
+    <!-- AI Header -->
+    <div class="bg-gradient-to-r from-gold to-yellow-600 text-black px-3.5 py-2.5 flex items-center justify-between font-bold text-xs">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-gem text-[11px]"></i>
+        <span>دستیار هوشمند عمارت میراث</span>
+      </div>
+      <button id="closeAI" class="text-black/80 hover:text-black text-sm p-1">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- AI Messages Thread (Slightly more compact) -->
+    <div id="aiChat" class="h-56 overflow-y-auto p-3.5 space-y-2.5 text-xs">
+      <div class="bg-neutral-card border border-white/10 p-2.5 rounded-xl leading-relaxed text-neutral-300">
+        درود بر شما مجموعه‌دار گرامی. من مشاور مجازی میراث هستم. می‌توانید درباره قدمت آثار، ثبت پیشنهاد یا تخمین قیمت هر لات از من بپرسید.
+      </div>
+    </div>
+
+    <!-- AI Textarea Input with Perfectly Aligned Send Button -->
+    <div class="p-3 border-t border-neutral-border bg-neutral-card/60">
+      <div class="relative flex items-center">
+        <textarea id="aiPrompt" placeholder="سوالی درباره اصالت یا قیمت لات‌ها دارید؟" class="w-full bg-neutral-surface border border-neutral-border rounded-xl p-2.5 pl-11 text-xs text-white outline-none focus:border-gold resize-none h-14 leading-normal"></textarea>
+        <button id="askAI" aria-label="ارسال پیام" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-gold hover:bg-gold-light text-black flex items-center justify-center shadow transition-transform active:scale-90">
+          <i class="fa-solid fa-paper-plane text-xs"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Application Footer (Balanced 3-Section with Prominent Center Logo) -->
+  <footer class="border-t border-gold/20 bg-black/90 mt-20 py-16 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
+      
+      <!-- Right: Heritage Brand Statement -->
+      <div class="text-center md:text-right space-y-1.5 md:flex-1">
+        <h3 class="text-base font-bold text-white tracking-wide">عمارت مزایده میراث</h3>
+        <p class="text-xs text-neutral-400 leading-relaxed max-w-sm">
+          میزبان امن شاهکارهای تاریخی، هنری و کلکسیونی ایران و جهان با ضمانت حسن اجرای معامله و اسناد محضری.
+        </p>
+        <span class="text-[11px] text-gold/80 block pt-1 font-mono">دفتر الهیه: ۰۲۱-۸۸۸۸۴۴۴۴</span>
+      </div>
+
+      <!-- Center: Prominent Beautiful Logo Graphic with Gold Halo -->
+      <div class="flex flex-col items-center justify-center md:flex-1 text-center">
+        <div class="relative group cursor-pointer" onclick="replaySplashIntro()" title="مشاهده مجدد انیمیشن لوگو میراث">
+          <div class="w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-gold via-yellow-500 to-amber-700 shadow-[0_0_35px_rgba(212,175,55,0.45)] group-hover:scale-108 transition-all duration-500">
+            <img src="images/logo.jpg" class="w-full h-full object-cover rounded-full bg-black shadow-inner" alt="Mirass Royal Crest" data-stitch-original-src="ec911adda61c5159===../../uploads/logo-4775e6.jpg">
+          </div>
+          <div class="absolute -inset-2 rounded-full border border-gold/30 animate-pulse pointer-events-none"></div>
+        </div>
+        <span class="font-latin text-sm font-black tracking-[0.35em] text-white mt-4 block">M I R A S S</span>
+        <span class="text-[10px] text-neutral-500 font-latin tracking-widest uppercase">ESTABLISHED 2025 • TEHRAN</span>
+      </div>
+
+      <!-- Left: Social Links and Global Accreditations -->
+      <div class="text-center md:text-left space-y-3 md:flex-1 flex flex-col items-center md:items-end">
+        <span class="text-xs text-neutral-400 block">شبکه‌های رسمی تالار مزایده:</span>
+        <div class="flex items-center gap-4 text-neutral-300 text-lg">
+          <a href="#" aria-label="اینستاگرام" class="w-10 h-10 rounded-xl bg-neutral-card hover:bg-gold hover:text-black border border-white/10 flex items-center justify-center transition-all shadow"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="لینکدین" class="w-10 h-10 rounded-xl bg-neutral-card hover:bg-gold hover:text-black border border-white/10 flex items-center justify-center transition-all shadow"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="#" aria-label="تلگرام" class="w-10 h-10 rounded-xl bg-neutral-card hover:bg-gold hover:text-black border border-white/10 flex items-center justify-center transition-all shadow"><i class="fa-brands fa-telegram"></i></a>
+        </div>
+        <p class="text-[10px] text-neutral-500 font-latin tracking-widest pt-2">
+          MIRASS AUCTION HOUSE © 2026 | ALL RIGHTS RESERVED
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ========================================================================= -->
+  <!-- 80% DISPLAY GALLERY LIGHTBOX MODAL (WITH DARK SHADOW BACKDROP) -->
+  <!-- ========================================================================= -->
+  <div id="imageLightboxModal" onclick="handleLightboxBackdropClick(event)" class="fixed inset-0 z-[100] bg-black/85 backdrop-blur-md hidden items-center justify-center p-4 md:p-8 transition-all duration-300">
+    
+    <!-- 80% Screen Display Box with Deep Shadow and Gold Border -->
+    <div id="lightboxCard" class="relative w-[80vw] h-[819px] max-w-[80vw] max-h-[819px] bg-neutral-card/95 border border-gold/40 rounded-3xl shadow-[0_30px_90px_rgba(0,0,0,0.95)] flex flex-col justify-between p-4 md:p-6 overflow-hidden" data-stitch-vh="h-[819px]===h-[80vh]|||max-h-[819px]===max-h-[80vh]">
+      
+      <!-- Top Bar: Title & Close Button -->
+      <div class="flex items-center justify-between pb-3 border-b border-white/10 z-10">
+        <div class="flex items-center gap-3">
+          <span class="text-xs text-gold font-bold font-latin" id="lightboxLotTag">LOT PREVIEW</span>
+          <h4 class="text-sm md:text-base font-bold text-white truncate max-w-md" id="lightboxTitle">نمایش تصویر اثر</h4>
+        </div>
+        <button onclick="closeLightbox()" aria-label="بستن" class="w-10 h-10 rounded-full bg-neutral-surface hover:bg-gold hover:text-black border border-white/10 text-white flex items-center justify-center transition shadow-lg">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Center: Main 80% Featured Image with Next/Prev Arrow Navigation -->
+      <div class="relative flex-1 flex items-center justify-center my-3 overflow-hidden">
+        <!-- Next Image Button (RTL Prev) -->
+        <button onclick="navigateLightbox(-1)" aria-label="تصویر بعدی" class="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/75 hover:bg-gold hover:text-black border border-gold/40 text-gold flex items-center justify-center text-lg transition shadow-2xl z-20">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <img id="lightboxMainImg" src class="max-w-full max-h-full object-contain rounded-2xl shadow-2xl transition-all duration-300" alt="Full view">
+
+        <!-- Previous Image Button (RTL Next) -->
+        <button onclick="navigateLightbox(1)" aria-label="تصویر قبلی" class="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/75 hover:bg-gold hover:text-black border border-gold/40 text-gold flex items-center justify-center text-lg transition shadow-2xl z-20">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+      </div>
+
+      <!-- Bottom: Gallery Thumbnails Strip to Explore Other Pictures -->
+      <div class="pt-3 border-t border-white/10 z-10 flex items-center justify-between gap-4">
+        <div id="lightboxThumbs" class="flex items-center gap-3 overflow-x-auto py-1 max-w-full">
+          <!-- Dynamically populated thumbnails -->
+        </div>
+        <span class="text-xs text-gold/80 font-mono shrink-0 mr-3 hidden sm:inline" id="lightboxCounter">۱ از ۳</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- JAVASCRIPT APPLICATION CORE LOGIC -->
+  <!-- ========================================================================= -->
+  <script src="/js/app.js"></script>
+  <script src="/js/account-flows.js"></script>
+  <script src="/js/visual-search.js"></script>
+
+
+</body></html>

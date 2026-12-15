@@ -1,0 +1,10 @@
+flask
+flask-cors
+requests
+pandas
+numpy
+scikit-learn
+joblib
+python-dotenv
+Pillow>=10.4
+onnxruntime>=1.20
