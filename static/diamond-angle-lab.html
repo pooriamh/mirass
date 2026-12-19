@@ -44,14 +44,14 @@ select{width:100%;padding:11px 12px;border:1px solid #80632f88;border-radius:10p
 <body>
 <header><div class="brand">MIRASS</div><div class="tag">DIAMOND ANGLE & ROTATION LAB</div></header>
 <main>
-<section class="intro"><h1>آزمایشگاه زاویه و محور چرخش الماس</h1><p>الماس را با ماوس بچرخان تا نمای دلخواهت را پیدا کنی؛ سپس زاویه، محور و سرعت چرخش را تنظیم و خروجی را برای اعمال روی سایت کپی کن.</p></section>
+<section class="intro"><h1>آزمایشگاه زاویه و محور چرخش الماس</h1><p>الماس را تنظیم کن و پس از رسیدن به حالت دلخواه، با دکمه ذخیره، تنظیمات را مستقیماً برای صفحه اصلی ثبت کن.</p></section>
 <div class="layout">
 <section class="stage">
  <div class="stage-top"><span>پیش‌نمایش زنده الماس</span><span id="loadState">در حال بارگذاری مدل…</span></div>
  <div id="viewport"><div class="hint">برای تغییر زاویه دید، الماس را با ماوس بکش</div></div>
 </section>
 <aside class="panel">
- <h2>تنظیمات چرخش</h2><p class="sub">تنظیمات این صفحه آزمایشی است و سایت اصلی را تغییر نمی‌دهد.</p>
+ <h2>تنظیمات چرخش</h2><p class="sub">با ذخیره تنظیمات، صفحه اصلی همین مرورگر از مقادیر جدید استفاده می‌کند.</p>
  <div class="group">
   <div class="group-title">۱. زاویه اولیه خود الماس <span>درجه</span></div>
   <div class="range-row"><div><label for="rx">چرخش حول محور X</label><input id="rx" type="range" min="-180" max="180" value="0"></div><output class="value" id="rxv">0°</output></div>
@@ -69,7 +69,7 @@ select{width:100%;padding:11px 12px;border:1px solid #80632f88;border-radius:10p
   <div class="group-title">۳. کنترل پیش‌نمایش</div>
   <div class="actions"><button class="action primary" id="toggle">توقف چرخش</button><button class="action" id="reset">بازنشانی زاویه</button><button class="action" id="front">نمای روبه‌رو</button><button class="action" id="copy">کپی تنظیمات نهایی</button><button class="action primary" id="saveApply" style="grid-column:1/-1">ذخیره و اعمال روی سایت</button></div>
  </div>
- <div class="status">نکته: کشیدن با ماوس فقط زاویه دوربین را برای بررسی تغییر می‌دهد. اسلایدرهای X/Y/Z جهت قرارگیری خود مدل را تعیین می‌کنند. هنگام خروجی گرفتن، زاویه مدل و محور چرخش جداگانه ثبت می‌شوند.</div>
+ <div class="status">نکته: کشیدن با ماوس فقط زاویه دوربین را تغییر می‌دهد. اسلایدرها جهت قرارگیری مدل را تعیین می‌کنند. پس از ذخیره، صفحه اصلی MIRASS تنظیمات مدل، چرخش و دوربین را از همین مرورگر می‌خواند.</div>
  <pre id="config"></pre>
 </aside>
 </div>
