@@ -143,6 +143,8 @@ def issue_challenge(phone, purpose, payload=None, user_id=None, previous=None):
 def start_registration(data):
     try:
         username, password = credentials(data)
+        if re.search(r'[^A-Za-z0-9!@#$%^&*()_+\-=.?]', password):
+            raise ValueError('رمز عبور فقط می‌تواند شامل حروف انگلیسی، اعداد و نمادهای انگلیسی باشد.')
         if data.get('confirmation') != password:
             raise ValueError('رمز عبور و تکرار آن یکسان نیستند.')
         phone = normalize_phone(data.get('phone'))
@@ -173,8 +175,9 @@ def request_otp():
             return jsonify(error='این شماره به حساب دیگری متصل است.'), 409
         return issue_challenge(phone, 'phone', user_id=user['id'])
     user = db().execute('SELECT id FROM users WHERE verified_phone=?', (phone,)).fetchone()
-    # Same response and delivery path for registered and unknown numbers.
-    return issue_challenge(phone, 'reset', user_id=user['id'] if user else None)
+    if not user:
+        return jsonify(error='این شماره موبایل در سامانه ثبت نشده است.'), 404
+    return issue_challenge(phone, 'reset', user_id=user['id'])
 
 
 def bound_challenge(data):
