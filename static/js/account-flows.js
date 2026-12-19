@@ -176,7 +176,7 @@ async function submitPasswordReset(event) {
   event?.preventDefault();
   const password = document.getElementById('resetPassword').value;
   const confirmation = document.getElementById('resetConfirm').value;
-  if (/[^\x21-\x7E]/.test(password) || /[^\x21-\x7E]/.test(confirmation)) {
+  if (/[^A-Za-z0-9!@#$%^&*()_+\-=.?]/.test(password) || /[^A-Za-z0-9!@#$%^&*()_+\-=.?]/.test(confirmation)) {
     updatePasswordFeedback();
     return;
   }
@@ -195,7 +195,7 @@ async function submitPasswordReset(event) {
     updatePasswordFeedback();
     showPage('login');
     const notice = document.getElementById('loginError');
-    document.getElementById('loginErrorMessage').textContent = data.message;
+    document.getElementById('loginErrorMessage').textContent = 'رمز عبور تغییر کرد؛ با رمز جدید وارد شوید.';
     document.getElementById('loginNoticeIcon').className = 'fa-solid fa-circle-check';
     notice.classList.add('is-success');
     notice.classList.remove('hidden');
@@ -299,7 +299,7 @@ function updatePasswordFeedback() {
     const input = document.getElementById(inputId);
     const feedback = document.getElementById(feedbackId);
     if (!input || !feedback) continue;
-    const invalid = /[^\\x21-\\x7E]/.test(input.value);
+    const invalid = /[^A-Za-z0-9!@#$%^&*()_+\-=.?]/.test(input.value);
     feedback.classList.toggle('hidden', !invalid);
     input.setAttribute('aria-invalid', String(invalid));
   }
