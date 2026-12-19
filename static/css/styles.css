@@ -1057,3 +1057,88 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (prefers-reduced-motion:reduce) {
   .brand-diamond-float,.brand-diamond,.diamond-highlight,.diamond-spark { animation:none !important; }
 }
+
+
+/* Reference-matched gemstone finish: transparent amber crystal and molten-gold reflections */
+.brand-diamond-float {
+  width:clamp(300px,39vw,430px);
+  height:clamp(350px,46vw,490px);
+  perspective:1600px;
+  filter:drop-shadow(0 26px 24px rgba(0,0,0,.62))
+         drop-shadow(0 0 24px rgba(232,178,48,.42))
+         drop-shadow(0 0 78px rgba(212,154,25,.22));
+}
+.brand-diamond-float::before {
+  content:""; position:absolute; z-index:0;
+  width:118%; height:24%; left:-9%; bottom:1%;
+  border-radius:50%;
+  transform:rotateX(68deg);
+  background:
+    radial-gradient(ellipse at 50% 50%,rgba(255,244,185,.72) 0 3%,rgba(218,151,28,.55) 14%,rgba(111,65,8,.35) 39%,transparent 70%),
+    conic-gradient(from 15deg,transparent 0 8%,rgba(255,218,112,.78) 12%,rgba(105,60,8,.35) 18%,transparent 25% 39%,rgba(255,235,158,.62) 45%,transparent 52% 70%,rgba(206,139,20,.62) 78%,transparent 86%);
+  filter:blur(7px);
+  box-shadow:0 0 28px rgba(228,166,35,.28);
+  animation:mirass-gold-ripple 5.5s ease-in-out infinite;
+}
+.brand-diamond-float::after {
+  content:""; position:absolute; z-index:0;
+  width:92%; height:13%; left:4%; bottom:3%;
+  border:2px solid rgba(255,220,123,.32);
+  border-top-color:rgba(255,246,202,.72);
+  border-radius:50%;
+  transform:rotateX(70deg);
+  filter:blur(2px);
+  box-shadow:0 0 20px rgba(255,190,52,.35),inset 0 0 18px rgba(255,206,93,.22);
+}
+.brand-diamond {
+  z-index:2;
+  background:
+    radial-gradient(ellipse at 50% 43%,rgba(255,255,235,.98) 0 1.2%,rgba(255,224,142,.52) 2.5%,transparent 16%),
+    conic-gradient(from 18deg at 50% 38%,
+      #fff4ca 0deg,#9a6518 19deg,#ffe6a1 38deg,#68420d 58deg,
+      #fff8dc 78deg,#bd8524 101deg,#fff0b5 125deg,#70480d 148deg,
+      #ffedb0 174deg,#8e5c13 198deg,#fff4d0 220deg,#a16b1b 245deg,
+      #fff0b0 270deg,#68420d 294deg,#fff6d8 322deg,#9a6518 344deg,#fff4ca 360deg),
+    linear-gradient(155deg,rgba(255,255,238,.92),rgba(213,157,48,.22) 28%,rgba(49,30,7,.6) 58%,rgba(255,222,133,.78));
+  box-shadow:inset 0 0 34px rgba(255,255,235,.44),inset 0 -28px 42px rgba(47,27,5,.42);
+}
+.brand-diamond::before {
+  clip-path:polygon(50% 0,100% 25%,82% 100%,18% 100%,0 25%);
+  background:
+    conic-gradient(from 0deg at 50% 38%,
+      rgba(255,255,239,.95),rgba(255,255,255,.08) 12%,rgba(82,49,7,.48) 22%,
+      rgba(255,239,180,.92) 31%,rgba(91,56,8,.25) 43%,
+      rgba(255,255,231,.95) 52%,rgba(105,65,9,.4) 63%,
+      rgba(255,233,163,.9) 74%,rgba(72,43,5,.25) 85%,rgba(255,255,239,.95));
+  opacity:.9;
+}
+.brand-diamond::after {
+  clip-path:polygon(0 25%,50% 37%,100% 25%,82% 100%,18% 100%);
+  background:
+    linear-gradient(90deg,rgba(255,250,220,.72),rgba(83,48,5,.22) 19%,rgba(255,239,177,.78) 36%,rgba(72,42,4,.32) 50%,rgba(255,246,207,.8) 66%,rgba(91,54,6,.22) 82%,rgba(255,250,220,.65)),
+    linear-gradient(180deg,rgba(255,255,242,.5),rgba(67,39,4,.42));
+  mix-blend-mode:screen; opacity:.82;
+}
+.diamond-highlight {
+  inset:3% 7% 9%;
+  background:
+    linear-gradient(112deg,transparent 22%,rgba(255,255,240,.12) 36%,rgba(255,255,255,.96) 43%,rgba(255,238,176,.3) 47%,transparent 58%),
+    linear-gradient(28deg,transparent 45%,rgba(255,255,230,.38) 49%,transparent 53%);
+  filter:blur(1.5px);
+}
+.diamond-spark-one { top:6%; left:49%; width:17px; height:17px; }
+.diamond-spark-two { top:31%; right:4%; }
+@keyframes mirass-gold-ripple {
+  0%,100% { transform:rotateX(68deg) scale(.94); opacity:.72; }
+  50% { transform:rotateX(68deg) scale(1.04); opacity:1; }
+}
+@keyframes mirass-diamond-spin {
+  0%,100% { transform:rotateY(-27deg) rotateX(8deg) rotateZ(-2deg); filter:brightness(1) contrast(1.08); }
+  50% { transform:rotateY(27deg) rotateX(-7deg) rotateZ(2deg); filter:brightness(1.24) contrast(1.12); }
+}
+@media (max-width:700px) {
+  .brand-diamond-float { width:clamp(270px,76vw,350px); height:clamp(320px,91vw,410px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .brand-diamond-float::before { animation:none !important; }
+}
