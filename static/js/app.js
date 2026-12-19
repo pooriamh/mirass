@@ -816,7 +816,7 @@
       if (user?.avatar_url) avatar.src = user.avatar_url;
       else avatar.removeAttribute('src');
       document.getElementById('avatarPlaceholder').classList.toggle('hidden', !!user?.avatar_url);
-      document.getElementById('removeAvatar').classList.toggle('hidden', !user?.avatar_url);
+      document.getElementById('removeAvatar').classList.toggle('hidden', !user?.avatar_url || !avatarBox?.classList.contains('is-editing'));
       document.getElementById('displayProfPhone').textContent = user?.phone ? user.phone + (user.phone_verified ? ' • تأییدشده' : ' • تأیید نشده') : '—';
       const status = document.getElementById('userStatusText');
       if (status) status.textContent = user ? 'پروفایل ' + user.name : 'ورود به حساب کاربری';
