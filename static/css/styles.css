@@ -485,3 +485,21 @@
   }
 }
 
+
+
+/* Profile avatar controls and immutable phone display */
+.profile-avatar { isolation: isolate; }
+.avatar-edit-trigger {
+  position: absolute; inset-inline-end: 10px; bottom: 10px; z-index: 3;
+  display: flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border: 1px solid #f3d778;
+  border-radius: 50%; color: #111; background: linear-gradient(135deg,#f3d778,#d4af37);
+  box-shadow: 0 4px 16px #0009; cursor: pointer; transition: transform .2s, filter .2s;
+}
+.avatar-edit-trigger:hover { transform: scale(1.08); filter: brightness(1.08); }
+.avatar-remove-trigger {
+  position: absolute; inset-inline-start: 10px; bottom: 10px; z-index: 3;
+  width: 34px; height: 34px; border: 1px solid #ffffff50; border-radius: 50%;
+  color: #fff; background: #991b1bdb; cursor: pointer;
+}
+.profile-phone-display { cursor: default !important; pointer-events: none; user-select: text; }
