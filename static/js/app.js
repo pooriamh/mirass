@@ -883,7 +883,7 @@
         cancelProfileEdit();
         showPage('profile');
       } catch (failure) {
-        error.textContent = failure.message;
+        document.getElementById('loginErrorMessage').textContent = failure.message || 'ورود یا ثبت‌نام انجام نشد؛ دوباره تلاش کنید.';
         error.classList.remove('is-success');
         document.getElementById('loginNoticeIcon').className = 'fa-solid fa-triangle-exclamation';
         error.classList.remove('hidden');
@@ -1582,7 +1582,7 @@
         if (['#profile', '#login'].includes(window.location.hash)) showPage(currentProfile ? 'profile' : 'login', true);
       }).catch(() => {
         const error = document.getElementById('loginError');
-        error.textContent = 'اتصال به حساب‌ها برقرار نشد؛ سرور را بررسی و دوباره تلاش کنید.';
+        document.getElementById('loginErrorMessage').textContent = 'اتصال به حساب‌ها برقرار نشد؛ سرور را بررسی و دوباره تلاش کنید.';
         error.classList.remove('is-success');
         document.getElementById('loginNoticeIcon').className = 'fa-solid fa-triangle-exclamation';
         error.classList.remove('hidden');
