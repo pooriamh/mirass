@@ -503,3 +503,5 @@
   color: #fff; background: #991b1bdb; cursor: pointer;
 }
 .profile-phone-display { cursor: default !important; pointer-events: none; user-select: text; }
+
+#avatarStatus { line-height: 1.8; }
