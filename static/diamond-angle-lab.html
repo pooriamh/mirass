@@ -67,7 +67,7 @@ select{width:100%;padding:11px 12px;border:1px solid #80632f88;border-radius:10p
  </div>
  <div class="group">
   <div class="group-title">۳. کنترل پیش‌نمایش</div>
-  <div class="actions"><button class="action primary" id="toggle">توقف چرخش</button><button class="action" id="reset">بازنشانی زاویه</button><button class="action" id="front">نمای روبه‌رو</button><button class="action" id="copy">کپی تنظیمات نهایی</button></div>
+  <div class="actions"><button class="action primary" id="toggle">توقف چرخش</button><button class="action" id="reset">بازنشانی زاویه</button><button class="action" id="front">نمای روبه‌رو</button><button class="action" id="copy">کپی تنظیمات نهایی</button><button class="action primary" id="saveApply" style="grid-column:1/-1">ذخیره و اعمال روی سایت</button></div>
  </div>
  <div class="status">نکته: کشیدن با ماوس فقط زاویه دوربین را برای بررسی تغییر می‌دهد. اسلایدرهای X/Y/Z جهت قرارگیری خود مدل را تعیین می‌کنند. هنگام خروجی گرفتن، زاویه مدل و محور چرخش جداگانه ثبت می‌شوند.</div>
  <pre id="config"></pre>
@@ -112,6 +112,7 @@ document.getElementById('toggle').addEventListener('click',e=>{running=!running;
 document.getElementById('reset').addEventListener('click',()=>{ids.forEach(k=>document.getElementById('r'+k).value=0);updateOrientation();camera.position.set(0,.65,4.7);controls.target.set(0,0,0);controls.update()});
 document.getElementById('front').addEventListener('click',()=>{camera.position.set(0,.15,4.7);controls.target.set(0,0,0);controls.update()});
 function getConfig(){return {modelRotationDegrees:{x:Number(document.getElementById('rx').value),y:Number(document.getElementById('ry').value),z:Number(document.getElementById('rz').value)},spin:{axis,speedDegreesPerSecond:speed,direction:direction===1?'positive':'negative'},camera:{position:{x:+camera.position.x.toFixed(3),y:+camera.position.y.toFixed(3),z:+camera.position.z.toFixed(3)},target:{x:+controls.target.x.toFixed(3),y:+controls.target.y.toFixed(3),z:+controls.target.z.toFixed(3)}}}}
+document.getElementById('saveApply').addEventListener('click',()=>{const config=getConfig();localStorage.setItem('mirassDiamondSetup',JSON.stringify(config));const b=document.getElementById('saveApply');b.textContent='ذخیره شد و روی سایت اعمال می‌شود ✓';setTimeout(()=>b.textContent='ذخیره و اعمال روی سایت',2200)});
 document.getElementById('copy').addEventListener('click',async()=>{const txt=JSON.stringify(getConfig(),null,2);const out=document.getElementById('config');out.textContent=txt;out.style.display='block';try{await navigator.clipboard.writeText(txt);document.getElementById('copy').textContent='کپی شد ✓'}catch{document.getElementById('copy').textContent='خروجی نمایش داده شد'}});
 let last=0;function animate(t){requestAnimationFrame(animate);const dt=Math.min((t-last)/1000,.05)||0;last=t;if(model&&running&&speed){pivot.rotation[axis]+=THREE.MathUtils.degToRad(speed*direction*dt)}controls.update();renderer.render(scene,camera)}requestAnimationFrame(animate);
 </script>
