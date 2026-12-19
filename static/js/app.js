@@ -1269,12 +1269,70 @@
       if (editBtnLabel) editBtnLabel.innerText = "ویرایش مشخصات";
     }
 
+    let profileUsernameCheckTimer = null;
+    let profileUsernameCheckSequence = 0;
+    async function checkProfileUsernameAvailability(input) {
+      const feedback = document.getElementById('profileUsernameFeedback');
+      const value = input.value.trim();
+      const sequence = ++profileUsernameCheckSequence;
+      window.clearTimeout(profileUsernameCheckTimer);
+      input.classList.remove('border-red-500', 'border-gold');
+      feedback.textContent = '';
+      feedback.className = 'text-[11px] mt-1.5 min-h-4';
+
+      if (!value) {
+        feedback.textContent = 'نام کاربری را وارد کنید.';
+        feedback.classList.add('text-red-400');
+        input.classList.add('border-red-500');
+        return false;
+      }
+      if (!/^[A-Za-z0-9_]{3,32}$/.test(value)) {
+        feedback.textContent = 'فقط ۳ تا ۳۲ حرف انگلیسی، عدد و زیرخط مجاز است.';
+        feedback.classList.add('text-red-400');
+        input.classList.add('border-red-500');
+        return false;
+      }
+
+      feedback.textContent = 'در حال بررسی نام کاربری…';
+      feedback.classList.add('text-neutral-400');
+      return new Promise(resolve => {
+        profileUsernameCheckTimer = window.setTimeout(async () => {
+          try {
+            const result = await accountRequest('username-availability?username=' + encodeURIComponent(value.toLowerCase()));
+            if (sequence !== profileUsernameCheckSequence || input.value.trim() !== value) return resolve(false);
+            if (result.available) {
+              feedback.textContent = '✓ این نام کاربری قابل استفاده است.';
+              feedback.classList.remove('text-neutral-400');
+              feedback.classList.add('text-gold');
+              input.classList.add('border-gold');
+              resolve(true);
+            } else {
+              feedback.textContent = 'این نام کاربری قبلاً انتخاب شده است.';
+              feedback.classList.remove('text-neutral-400');
+              feedback.classList.add('text-red-400');
+              input.classList.add('border-red-500');
+              resolve(false);
+            }
+          } catch (error) {
+            if (sequence === profileUsernameCheckSequence) {
+              feedback.textContent = 'بررسی نام کاربری انجام نشد؛ اتصال را بررسی کنید.';
+              feedback.classList.remove('text-neutral-400');
+              feedback.classList.add('text-red-400');
+              input.classList.add('border-red-500');
+            }
+            resolve(false);
+          }
+        }, 350);
+      });
+    }
+
     async function saveProfileChanges() {
       const username = document.getElementById('editProfUsername').value.trim();
       const nameVal = document.getElementById('editProfName').value.trim();
-      if (!/^[A-Za-z0-9_]{3,32}$/.test(username)) {
-        alert('نام کاربری باید ۳ تا ۳۲ نویسه و فقط شامل حروف انگلیسی، اعداد یا زیرخط باشد.');
-        document.getElementById('editProfUsername').focus();
+      const usernameInput = document.getElementById('editProfUsername');
+      const usernameIsAvailable = await checkProfileUsernameAvailability(usernameInput);
+      if (!usernameIsAvailable) {
+        usernameInput.focus();
         return;
       }
       if (!nameVal) {
