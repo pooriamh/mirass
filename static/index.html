@@ -893,14 +893,14 @@
         <form id="resetPasswordForm" class="hidden" onsubmit="submitPasswordReset(event)">
             <label for="resetPassword">رمز عبور جدید</label>
            <div class="relative">
-             <input id="resetPassword" type="password" autocomplete="new-password" dir="ltr" minlength="8" maxlength="128" placeholder="حداقل ۸ نویسه" class="w-full pl-12" required>
-             <button type="button" data-password-toggle data-target="resetPassword" aria-label="نمایش رمز عبور جدید" class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-gold transition" aria-pressed="false"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
+             <input id="resetPassword" type="password" autocomplete="new-password" dir="ltr" minlength="8" maxlength="128" placeholder="حداقل ۸ نویسه" class="w-full" required>
+             <button type="button" data-password-toggle data-target="resetPassword" aria-label="نمایش رمز عبور جدید" class="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-gold transition" aria-pressed="false"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
            </div>
            <p id="resetPasswordFeedback" class="password-feedback hidden" role="alert">فقط حروف انگلیسی، اعداد و نمادهای انگلیسی مجاز هستند.</p>
             <label for="resetConfirm">تکرار رمز عبور جدید</label>
            <div class="relative">
-             <input id="resetConfirm" type="password" autocomplete="new-password" dir="ltr" minlength="8" maxlength="128" placeholder="رمز جدید را دوباره وارد کنید" class="w-full pl-12" required>
-             <button type="button" data-password-toggle data-target="resetConfirm" aria-label="نمایش تکرار رمز عبور جدید" class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-gold transition" aria-pressed="false"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
+             <input id="resetConfirm" type="password" autocomplete="new-password" dir="ltr" minlength="8" maxlength="128" placeholder="رمز جدید را دوباره وارد کنید" class="w-full" required>
+             <button type="button" data-password-toggle data-target="resetConfirm" aria-label="نمایش تکرار رمز عبور جدید" class="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-gold transition" aria-pressed="false"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
            </div>
            <p id="resetConfirmFeedback" class="password-feedback hidden" role="alert">فقط حروف انگلیسی، اعداد و نمادهای انگلیسی مجاز هستند.</p>
           <button id="resetPasswordButton" class="phone-primary" type="submit">ذخیرهٔ رمز عبور جدید</button>
