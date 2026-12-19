@@ -197,7 +197,7 @@
               src="/models/MIRASS_Champagne_Gold.glb"
               alt="الماس کریستالی طلایی MIRASS"
               autoplay
-              orientation="4deg 7deg -2deg"
+              orientation="2deg -1deg -1deg"
               camera-orbit="-9.9deg 166.6deg 4.703m"
               camera-target="0m 0m 0m"
               disable-zoom
@@ -227,21 +227,21 @@
                 viewer?.addEventListener('load', applyGoldFinish);
                 if (viewer?.loaded) applyGoldFinish();
 
-                // Keep the camera fixed and rotate the model around its Z axis.
+                // Keep the camera fixed and rotate the model around its vertical Y axis.
                 if (viewer) {
-                  const baseX = 4;
-                  const baseY = 7;
-                  const baseZ = -2;
-                  const degreesPerSecond = 10;
+                  const baseX = 2;
+                  const baseY = -1;
+                  const baseZ = -1;
+                  const degreesPerSecond = 7;
                   let previousTime = 0;
-                  let currentZ = baseZ;
+                  let currentY = baseY;
 
                   const spinDiamond = (time) => {
                     if (!previousTime) previousTime = time;
                     const deltaSeconds = Math.min((time - previousTime) / 1000, 0.05);
                     previousTime = time;
-                    currentZ = (currentZ + degreesPerSecond * deltaSeconds) % 360;
-                    viewer.orientation = `${baseX}deg ${baseY}deg ${currentZ}deg`;
+                    currentY = (currentY + degreesPerSecond * deltaSeconds) % 360;
+                    viewer.orientation = `${baseX}deg ${currentY}deg ${baseZ}deg`;
                     requestAnimationFrame(spinDiamond);
                   };
 
