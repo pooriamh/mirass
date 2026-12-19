@@ -343,6 +343,20 @@ const USERNAME_ALLOWED_PATTERN = /^[A-Za-z0-9_]*$/;
 const AUTH_TEXT_INPUTS = '#username';
 const AUTH_PASSWORD_INPUTS = '#password, #registerConfirm, #resetPassword, #resetConfirm';
 
+function showAuthInputFeedback(input) {
+  if (input.id === 'username') {
+    const feedback = document.getElementById('usernameFeedback');
+    feedback?.classList.remove('hidden');
+    input.setAttribute('aria-invalid', 'true');
+    return;
+  }
+  const feedbackId = input.id === 'resetPassword' ? 'resetPasswordFeedback'
+    : input.id === 'resetConfirm' ? 'resetConfirmFeedback'
+    : input.id === 'registerConfirm' ? 'registerConfirmFeedback' : 'registerPasswordFeedback';
+  document.getElementById(feedbackId)?.classList.remove('hidden');
+  input.setAttribute('aria-invalid', 'true');
+}
+
 function updateUsernameFeedback() {
   const input = document.getElementById('username');
   const feedback = document.getElementById('usernameFeedback');
@@ -360,9 +374,7 @@ document.addEventListener('beforeinput', event => {
   const allowed = input.matches(AUTH_TEXT_INPUTS) ? /^[A-Za-z0-9_]+$/ : /^[A-Za-z0-9!@#$%^&*()_+\\-=.?]+$/;
   if (!allowed.test(event.data)) {
     event.preventDefault();
-    if (input.matches(AUTH_TEXT_INPUTS)) updateUsernameFeedback();
-    else if (input.id.startsWith('reset')) updatePasswordFeedback();
-    else updateRegistrationPasswordFeedback();
+    showAuthInputFeedback(input);
   }
 });
 
@@ -373,9 +385,7 @@ document.addEventListener('paste', event => {
   const allowed = input.matches(AUTH_TEXT_INPUTS) ? /^[A-Za-z0-9_]*$/ : /^[A-Za-z0-9!@#$%^&*()_+\\-=.?]*$/;
   if (!allowed.test(pasted)) {
     event.preventDefault();
-    if (input.matches(AUTH_TEXT_INPUTS)) updateUsernameFeedback();
-    else if (input.id.startsWith('reset')) updatePasswordFeedback();
-    else updateRegistrationPasswordFeedback();
+    showAuthInputFeedback(input);
   }
 });
 
