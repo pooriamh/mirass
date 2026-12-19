@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 </head>
 <body class="bg-dark-surface text-dark-on-surface antialiased min-h-[1024px] flex flex-col selection:bg-gold selection:text-black subtle-mesh relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
@@ -189,54 +190,26 @@
               <span><i class="fa-solid fa-gem"></i> انتخاب آگاهانه</span>
             </div>
           </div>
-          <div class="mirass-brand-visual" aria-label="الماس تراش‌خورده شفاف با جلوه سه‌بعدی" role="img">
-            <div class="brand-architecture">
-              <div class="brand-diamond-float">
-                <svg class="diamond-crystal" viewBox="0 0 520 470" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="diamond-table" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0" stop-color="#fff" stop-opacity=".98"/>
-                      <stop offset=".38" stop-color="#dff5ff" stop-opacity=".88"/>
-                      <stop offset=".7" stop-color="#fff0bd" stop-opacity=".82"/>
-                      <stop offset="1" stop-color="#9a681e" stop-opacity=".8"/>
-                    </linearGradient>
-                    <linearGradient id="diamond-left" x1="0" y1="0" x2="1" y2="1">
-                      <stop stop-color="#fff" stop-opacity=".95"/><stop offset=".48" stop-color="#9db9c2" stop-opacity=".52"/><stop offset="1" stop-color="#593b16" stop-opacity=".92"/>
-                    </linearGradient>
-                    <linearGradient id="diamond-right" x1="1" y1="0" x2="0" y2="1">
-                      <stop stop-color="#fff7d8" stop-opacity=".96"/><stop offset=".42" stop-color="#b98736" stop-opacity=".56"/><stop offset="1" stop-color="#24190d" stop-opacity=".96"/>
-                    </linearGradient>
-                    <linearGradient id="diamond-pavilion" x1="0" y1="0" x2="1" y2="1">
-                      <stop stop-color="#fff" stop-opacity=".9"/><stop offset=".28" stop-color="#e7c77d" stop-opacity=".48"/><stop offset=".58" stop-color="#4c351c" stop-opacity=".88"/><stop offset="1" stop-color="#fff1c5" stop-opacity=".78"/>
-                    </linearGradient>
-                    <filter id="diamond-glow" x="-50%" y="-50%" width="200%" height="200%">
-                      <feGaussianBlur stdDeviation="8"/>
-                    </filter>
-                  </defs>
-                  <path d="M92 116 L428 116 L500 188 L260 452 L20 188 Z" fill="#e9b94e" opacity=".18" filter="url(#diamond-glow)"/>
-                  <path d="M92 116 L428 116 L500 188 L20 188 Z" fill="url(#diamond-table)" stroke="#fff9df" stroke-opacity=".8" stroke-width="2"/>
-                  <path d="M92 116 L260 128 L20 188 Z" fill="url(#diamond-left)"/>
-                  <path d="M92 116 L180 188 L260 128 Z" fill="#f7fbff" fill-opacity=".92"/>
-                  <path d="M180 188 L260 128 L340 188 Z" fill="#fff" fill-opacity=".58"/>
-                  <path d="M260 128 L428 116 L340 188 Z" fill="#fff3c9" fill-opacity=".78"/>
-                  <path d="M428 116 L500 188 L340 188 Z" fill="url(#diamond-right)"/>
-                  <path d="M20 188 L180 188 L260 452 Z" fill="url(#diamond-left)"/>
-                  <path d="M180 188 L260 128 L260 452 Z" fill="#e7f2ef" fill-opacity=".42"/>
-                  <path d="M260 128 L340 188 L260 452 Z" fill="url(#diamond-pavilion)"/>
-                  <path d="M340 188 L500 188 L260 452 Z" fill="url(#diamond-right)"/>
-                  <path d="M20 188 L180 188 L260 452 Z" fill="#fff" fill-opacity=".14"/>
-                  <path d="M180 188 L260 188 L260 452 Z" fill="#fff8d8" fill-opacity=".2"/>
-                  <path d="M260 188 L340 188 L260 452 Z" fill="#1d1710" fill-opacity=".24"/>
-                  <path d="M20 188 L180 188 L260 128 L340 188 L500 188" fill="none" stroke="#fff" stroke-opacity=".92" stroke-width="3"/>
-                  <path d="M92 116 L260 128 L428 116" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="3"/>
-                  <path d="M180 188 L260 452 L340 188 M260 128 L260 188" fill="none" stroke="#fff" stroke-opacity=".48" stroke-width="2"/>
-                  <path d="M42 180 L126 132 L190 145" fill="none" stroke="#fff" stroke-opacity=".95" stroke-width="5" stroke-linecap="round"/>
-                  <path d="M355 133 L418 123 L475 176" fill="none" stroke="#fff4c9" stroke-opacity=".85" stroke-width="4" stroke-linecap="round"/>
-                </svg>
-                <span class="diamond-spark diamond-spark-one"></span>
-                <span class="diamond-spark diamond-spark-two"></span>
-              </div>
-            </div>
+          <div class="mirass-brand-visual" aria-label="الماس سه‌بعدی طلایی میراث" role="img">
+            <model-viewer
+              class="mirass-diamond-model"
+              src="/models/MIRASS_Champagne_Gold.glb"
+              alt="الماس کریستالی طلایی MIRASS"
+              autoplay
+              animation-name="*"
+              auto-rotate
+              rotation-per-second="18deg"
+              camera-controls
+              disable-zoom
+              interaction-prompt="none"
+              shadow-intensity="1.1"
+              exposure="1.15"
+              environment-image="neutral"
+              tone-mapping="aces"
+              style="--poster-color: transparent;">
+            </model-viewer>
+            <span class="diamond-model-glint diamond-model-glint-one"></span>
+            <span class="diamond-model-glint diamond-model-glint-two"></span>
           </div>
         </div>
         <div class="mirass-hero-bottom">
