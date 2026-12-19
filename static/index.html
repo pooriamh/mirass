@@ -563,17 +563,15 @@
         <!-- Profile Header with Edit Mode Toggle -->
         <div class="flex flex-col md:flex-row items-center gap-8 mb-8 pb-8 border-b border-neutral-border">
           <div class="relative group">
-            <div class="profile-avatar w-36 h-36 md:w-44 md:h-44 rounded-2xl border-2 border-gold bg-gold/10 flex items-center justify-center text-gold text-5xl">
+            <div class="profile-avatar relative w-36 h-36 md:w-44 md:h-44 rounded-2xl border-2 border-gold bg-gold/10 flex items-center justify-center text-gold text-5xl">
               <i id="avatarPlaceholder" class="fa-solid fa-user" aria-hidden="true"></i>
               <img id="profileAvatar" class="hidden w-full h-full object-cover rounded-2xl" alt="عکس پروفایل شما">
-            </div>
-            <span id="profileRole" class="relative inline-block -mt-3 bg-gold text-black text-xs font-black px-3 py-1 rounded-lg">کاربر</span>
-            <div class="avatar-actions">
-              <label for="avatarUpload" class="cursor-pointer text-xs text-gold">انتخاب عکس</label>
+              <label for="avatarUpload" class="avatar-edit-trigger" title="تغییر عکس پروفایل" aria-label="تغییر عکس پروفایل">
+                <i class="fa-solid fa-pen"></i>
+              </label>
               <input id="avatarUpload" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" onchange="uploadProfileAvatar(this)">
-              <button id="removeAvatar" class="hidden text-xs text-neutral-400" onclick="removeProfileAvatar()">حذف عکس</button>
+              <button id="removeAvatar" class="avatar-remove-trigger hidden" onclick="removeProfileAvatar()" title="حذف عکس پروفایل" aria-label="حذف عکس پروفایل"><i class="fa-solid fa-trash"></i></button>
             </div>
-            <p id="avatarStatus" class="text-xs text-neutral-400 mt-2" role="status">JPEG، PNG یا WebP؛ حداکثر ۳ مگابایت</p>
           </div>
 
           <div class="text-center md:text-right space-y-2 flex-1">
@@ -612,6 +610,10 @@
             <span id="displayProfPhone" class="text-base font-bold text-white font-mono">—</span>
           </div>
           <div class="bg-black/50 p-5 rounded-2xl border border-white/5 space-y-1">
+            <span class="text-xs text-neutral-500 block">نام کاربری:</span>
+            <span id="displayProfUsername" class="text-base font-bold text-white font-mono" dir="ltr">—</span>
+          </div>
+          <div class="bg-black/50 p-5 rounded-2xl border border-white/5 space-y-1">
             <span class="text-xs text-neutral-500 block">نشانی:</span>
             <span id="displayProfAddress" class="text-base font-bold text-white">—</span>
           </div>
@@ -632,6 +634,11 @@
           </h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div>
+              <label class="text-xs text-neutral-300 block mb-1.5 font-medium">نام کاربری</label>
+              <input id="editProfUsername" type="text" maxlength="32" autocomplete="username" dir="ltr" spellcheck="false" class="w-full bg-neutral-surface border border-neutral-border focus:border-gold rounded-xl p-3 text-sm text-white outline-none">
+              <p class="text-[11px] text-neutral-500 mt-1">۳ تا ۳۲ نویسه؛ فقط حروف انگلیسی، اعداد و زیرخط</p>
+            </div>
+            <div>
               <label class="text-xs text-neutral-300 block mb-1.5 font-medium">نام و نام خانوادگی</label>
               <input id="editProfName" type="text" class="w-full bg-neutral-surface border border-neutral-border focus:border-gold rounded-xl p-3 text-sm text-white outline-none">
             </div>
@@ -640,9 +647,8 @@
               <input id="editProfTitle" type="text" class="w-full bg-neutral-surface border border-neutral-border focus:border-gold rounded-xl p-3 text-sm text-white outline-none">
             </div>
             <div>
-              <label class="text-xs text-neutral-300 block mb-1.5 font-medium">شماره تماس مستقیم</label>
-              <input id="editProfPhone" type="text" readonly dir="ltr" placeholder="مثال: ۰۹۱۲۳۴۵۶۷۸۹" class="w-full bg-neutral-surface border border-neutral-border rounded-xl p-3 text-sm text-white font-mono outline-none">
-              <button type="button" onclick="openPhoneFlow('phone')" class="text-xs text-gold mt-2">تأیید یا تغییر شماره موبایل</button>
+              <label class="text-xs text-neutral-300 block mb-1.5 font-medium">شماره تماس (غیرقابل ویرایش)</label>
+              <div id="editProfPhone" dir="ltr" aria-readonly="true" class="profile-phone-display w-full bg-neutral-surface/60 border border-neutral-border/60 rounded-xl p-3 text-sm text-neutral-400 font-mono select-text">—</div>
             </div>
             <div>
               <label class="text-xs text-neutral-300 block mb-1.5 font-medium">حوزه‌های علاقه و تخصص</label>
