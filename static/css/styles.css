@@ -258,10 +258,14 @@
 /* Password reset field spacing and feedback */
 #resetPassword, #resetConfirm {
   box-sizing: border-box;
-  padding-left: 58px !important;
-  padding-right: 14px !important;
+  padding-left: 14px !important;
+  padding-right: 58px !important;
   text-align: left;
   direction: ltr;
+}
+#resetPasswordForm [data-password-toggle] {
+  right: 12px;
+  left: auto;
 }
 #resetPasswordForm [data-password-toggle] {
   z-index: 2;
