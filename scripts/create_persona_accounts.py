@@ -6,7 +6,6 @@ Run from the project root:
 Passwords are prompted locally and are never written to this script or printed.
 """
 import getpass
-import re
 import sqlite3
 from io import BytesIO
 from pathlib import Path
@@ -73,7 +72,7 @@ def ask_password(username):
         if not 8 <= len(password) <= 128:
             print("رمز عبور باید بین ۸ تا ۱۲۸ نویسه باشد.")
             continue
-        if re.search(r"[^A-Za-z0-9!@#$%^&*()_+\\-=.?]", password):
+        if any(not (char.isascii() and (char.isalnum() or char in "!@#$%^&*()_+-=.?")) for char in password):
             print("فقط از حروف انگلیسی، اعداد و نمادهای مجاز انگلیسی استفاده کن.")
             continue
         return generate_password_hash(password)
