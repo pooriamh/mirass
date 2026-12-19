@@ -1583,6 +1583,8 @@
       }).catch(() => {
         const error = document.getElementById('loginError');
         error.textContent = 'اتصال به حساب‌ها برقرار نشد؛ سرور را بررسی و دوباره تلاش کنید.';
+        error.classList.remove('is-success');
+        document.getElementById('loginNoticeIcon').className = 'fa-solid fa-triangle-exclamation';
         error.classList.remove('hidden');
       });
       setupStrictInputValidation();
