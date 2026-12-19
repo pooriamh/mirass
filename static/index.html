@@ -227,21 +227,21 @@
                 viewer?.addEventListener('load', applyGoldFinish);
                 if (viewer?.loaded) applyGoldFinish();
 
-                // Keep the camera fixed and rotate the model around its vertical Y axis.
+                // Keep the camera fixed and rotate the model around its Z axis.
                 if (viewer) {
                   const baseX = 2;
                   const baseY = -1;
                   const baseZ = -1;
                   const degreesPerSecond = 7;
                   let previousTime = 0;
-                  let currentY = baseY;
+                  let currentZ = baseZ;
 
                   const spinDiamond = (time) => {
                     if (!previousTime) previousTime = time;
                     const deltaSeconds = Math.min((time - previousTime) / 1000, 0.05);
                     previousTime = time;
-                    currentY = (currentY + degreesPerSecond * deltaSeconds) % 360;
-                    viewer.orientation = `${baseX}deg ${currentY}deg ${baseZ}deg`;
+                    currentZ = (currentZ + degreesPerSecond * deltaSeconds) % 360;
+                    viewer.orientation = `${baseX}deg ${baseY}deg ${currentZ}deg`;
                     requestAnimationFrame(spinDiamond);
                   };
 
