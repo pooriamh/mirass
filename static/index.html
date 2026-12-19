@@ -123,6 +123,13 @@
           </div>
           <i class="fa-solid fa-chevron-left text-xs text-neutral-600 group-hover:text-gold transition"></i>
         </a>
+        <a href="#" onclick="showPage('diamondStudio'); return false;" class="flex items-center justify-between p-3.5 rounded-xl hover:bg-neutral-card text-neutral-200 hover:text-gold transition group">
+          <div class="flex items-center gap-3.5">
+            <i class="fa-solid fa-gem text-gold/70 group-hover:text-gold w-5 text-center"></i>
+            <span class="font-medium text-sm">استودیوی طراحی الماس</span>
+          </div>
+          <span class="bg-gold/20 text-gold text-[10px] px-2 py-0.5 rounded-full font-bold">LIVE</span>
+        </a>
         <a href="#" onclick="showPage(&#39;auctions&#39;); return false;" class="flex items-center justify-between p-3.5 rounded-xl hover:bg-neutral-card text-neutral-200 hover:text-gold transition group">
           <div class="flex items-center gap-3.5">
             <i class="fa-solid fa-gavel text-gold/70 group-hover:text-gold w-5 text-center"></i>
@@ -1009,6 +1016,86 @@
       </div>
     </section>
 
+
+    <!-- ========================================================================= -->
+    <!-- LIVE DIAMOND MATERIAL STUDIO -->
+    <!-- ========================================================================= -->
+    <section id="diamondStudio" class="page-view">
+      <style>
+        #diamondStudio .studio-shell{background:linear-gradient(145deg,rgba(24,22,18,.98),rgba(8,8,8,.98));border:1px solid rgba(212,175,55,.28);border-radius:26px;padding:clamp(18px,3vw,34px);box-shadow:0 24px 80px rgba(0,0,0,.35)}
+        #diamondStudio .studio-stage{min-height:440px;background:radial-gradient(ellipse at 50% 48%,rgba(212,175,55,.13),transparent 58%),#080808;border:1px solid rgba(212,175,55,.2);border-radius:22px;overflow:hidden;position:relative}
+        #diamondStudio model-viewer{width:100%;height:440px;background:transparent;--poster-color:transparent;filter:drop-shadow(0 18px 24px rgba(0,0,0,.5))}
+        #diamondStudio .studio-control{background:rgba(255,255,255,.035);border:1px solid rgba(212,175,55,.16);border-radius:16px;padding:15px}
+        #diamondStudio input[type=range]{width:100%;accent-color:#D4AF37;cursor:pointer}
+        #diamondStudio input[type=color]{width:54px;height:44px;border:1px solid rgba(212,175,55,.4);border-radius:10px;background:transparent;padding:3px;cursor:pointer}
+        #diamondStudio .studio-action{border:1px solid rgba(212,175,55,.45);border-radius:12px;padding:11px 16px;font-weight:700;transition:.2s}
+        #diamondStudio .studio-action.primary{background:linear-gradient(120deg,#E7C66B,#B78B2D);color:#17120a}
+        #diamondStudio .studio-action:not(.primary){color:#E6C875;background:rgba(212,175,55,.06)}
+        #diamondStudio .studio-action:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,175,55,.15)}
+        #diamondStudio .studio-value{font-variant-numeric:tabular-nums;color:#E6C875}
+        @media(max-width:700px){#diamondStudio .studio-stage,#diamondStudio model-viewer{min-height:320px;height:320px}}
+      </style>
+      <div class="studio-shell">
+        <div class="flex flex-wrap items-start justify-between gap-4 mb-7">
+          <div>
+            <span class="text-[11px] tracking-[.28em] text-gold font-bold">MIRASS MATERIAL LAB</span>
+            <h2 class="text-2xl md:text-3xl font-black text-white mt-2">استودیوی زنده طراحی الماس</h2>
+            <p class="text-sm text-neutral-400 mt-2 leading-7">رنگ و پرداخت مدل واقعی سه‌بعدی را تغییر بده و نتیجه را همان لحظه ببین.</p>
+          </div>
+          <span class="text-xs text-emerald-300 border border-emerald-400/30 bg-emerald-400/10 rounded-full px-3 py-2"><i class="fa-solid fa-circle text-[7px] ml-1"></i> پیش‌نمایش زنده</span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(300px,.8fr)] gap-5">
+          <div class="studio-stage flex items-center justify-center">
+            <model-viewer id="studioDiamond" src="/models/MIRASS_Champagne_Gold.glb" alt="مدل سه‌بعدی الماس میراث در استودیوی طراحی" camera-controls auto-rotate rotation-per-second="12deg" interaction-prompt="none" shadow-intensity="1.6" exposure="2.05" environment-image="neutral" tone-mapping="commerce"></model-viewer>
+            <div class="absolute bottom-4 right-4 text-[10px] tracking-widest text-gold/60 pointer-events-none">360° · REAL-TIME MATERIAL</div>
+          </div>
+          <div class="flex flex-col gap-3">
+            <div class="studio-control">
+              <label for="studioColor" class="block text-sm font-bold text-white mb-3">رنگ متریال <span id="studioHex" class="studio-value font-mono float-left">#9C762F</span></label>
+              <div class="flex items-center gap-3">
+                <input id="studioColor" type="color" value="#9C762F" aria-label="انتخاب رنگ الماس">
+                <div class="flex-1 flex flex-wrap gap-2">
+                  <button type="button" class="w-7 h-7 rounded-full border border-white/30" style="background:#9C762F" data-studio-color="#9C762F" aria-label="طلایی عتیقه"></button>
+                  <button type="button" class="w-7 h-7 rounded-full border border-white/30" style="background:#D4AF37" data-studio-color="#D4AF37" aria-label="طلایی کلاسیک"></button>
+                  <button type="button" class="w-7 h-7 rounded-full border border-white/30" style="background:#C6A15B" data-studio-color="#C6A15B" aria-label="شامپاینی"></button>
+                  <button type="button" class="w-7 h-7 rounded-full border border-white/30" style="background:#B8860B" data-studio-color="#B8860B" aria-label="طلایی متالیک"></button>
+                  <button type="button" class="w-7 h-7 rounded-full border border-white/30" style="background:#B76E55" data-studio-color="#B76E55" aria-label="رزگلد"></button>
+                </div>
+              </div>
+            </div>
+            <div class="studio-control">
+              <div class="flex justify-between text-sm mb-2"><label for="studioExposure" class="text-white">روشنایی</label><output id="studioExposureValue" class="studio-value">2.05</output></div>
+              <input id="studioExposure" type="range" min="0.5" max="3" step="0.05" value="2.05">
+            </div>
+            <div class="studio-control">
+              <div class="flex justify-between text-sm mb-2"><label for="studioGlow" class="text-white">درخشش و هاله نور</label><output id="studioGlowValue" class="studio-value">67%</output></div>
+              <input id="studioGlow" type="range" min="0" max="100" step="1" value="67">
+            </div>
+            <div class="studio-control">
+              <div class="flex justify-between text-sm mb-2"><label for="studioMetal" class="text-white">فلزی بودن</label><output id="studioMetalValue" class="studio-value">91%</output></div>
+              <input id="studioMetal" type="range" min="0" max="100" step="1" value="91">
+            </div>
+            <div class="studio-control">
+              <div class="flex justify-between text-sm mb-2"><label for="studioRough" class="text-white">زبری سطح</label><output id="studioRoughValue" class="studio-value">16%</output></div>
+              <input id="studioRough" type="range" min="0" max="100" step="1" value="16">
+            </div>
+            <div class="studio-control">
+              <div class="flex justify-between text-sm mb-2"><label for="studioSpeed" class="text-white">سرعت چرخش</label><output id="studioSpeedValue" class="studio-value">12°/s</output></div>
+              <input id="studioSpeed" type="range" min="0" max="36" step="1" value="12">
+              <label class="flex items-center gap-2 text-xs text-neutral-400 mt-3"><input id="studioRotate" type="checkbox" checked class="rounded border-gold/40 bg-black text-gold focus:ring-gold"> چرخش خودکار</label>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 mt-5">
+          <p id="studioStatus" class="text-xs text-neutral-400">تغییرات فقط در پیش‌نمایش هستند تا زمانی که «اعمال روی صفحه اصلی» را بزنی.</p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="studioReset" class="studio-action">بازنشانی</button>
+            <button type="button" id="studioApply" class="studio-action primary"><i class="fa-solid fa-check ml-1"></i> اعمال روی صفحه اصلی</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ========================================================================= -->
@@ -1140,6 +1227,78 @@
   <script src="/js/app.js"></script>
   <script src="/js/account-flows.js"></script>
   <script src="/js/visual-search.js"></script>
+  <script>
+    // Live MIRASS diamond material studio
+    (() => {
+      const $ = id => document.getElementById(id);
+      const viewer = $('studioDiamond');
+      if (!viewer) return;
+      const defaults = {color:'#9C762F', exposure:2.05, glow:67, metal:91, rough:16, speed:12, rotate:true};
+      const readSettings = () => ({
+        color:$('studioColor').value,
+        exposure:Number($('studioExposure').value),
+        glow:Number($('studioGlow').value),
+        metal:Number($('studioMetal').value),
+        rough:Number($('studioRough').value),
+        speed:Number($('studioSpeed').value),
+        rotate:$('studioRotate').checked
+      });
+      const paint = (target, cfg) => {
+        if (!target?.model?.materials?.length) return;
+        const material = target.model.materials[0];
+        material.setAlphaMode('OPAQUE');
+        const pbr = material.pbrMetallicRoughness;
+        pbr.setBaseColorFactor(cfg.color);
+        pbr.setMetallicFactor(cfg.metal / 100);
+        pbr.setRoughnessFactor(Math.max(.02, cfg.rough / 100));
+      };
+      const update = () => {
+        const c = readSettings();
+        $('studioHex').textContent = c.color.toUpperCase();
+        $('studioExposureValue').textContent = c.exposure.toFixed(2);
+        $('studioGlowValue').textContent = c.glow + '%';
+        $('studioMetalValue').textContent = c.metal + '%';
+        $('studioRoughValue').textContent = c.rough + '%';
+        $('studioSpeedValue').textContent = c.speed + '°/s';
+        viewer.exposure = c.exposure;
+        viewer.setAttribute('rotation-per-second', c.speed + 'deg');
+        if (c.rotate) viewer.setAttribute('auto-rotate','');
+        else viewer.removeAttribute('auto-rotate');
+        viewer.style.filter = 'brightness(1.08) saturate(1.65) drop-shadow(0 18px 24px rgba(0,0,0,.55)) drop-shadow(0 0 ' + (c.glow*.55) + 'px rgba(235,184,68,' + (c.glow/180) + '))';
+        paint(viewer,c);
+      };
+      const applyValues = cfg => {
+        $('studioColor').value=cfg.color;
+        $('studioExposure').value=cfg.exposure;
+        $('studioGlow').value=cfg.glow;
+        $('studioMetal').value=cfg.metal;
+        $('studioRough').value=cfg.rough;
+        $('studioSpeed').value=cfg.speed;
+        $('studioRotate').checked=cfg.rotate;
+        update();
+      };
+      ['studioColor','studioExposure','studioGlow','studioMetal','studioRough','studioSpeed','studioRotate'].forEach(id => $(id).addEventListener('input',update));
+      document.querySelectorAll('[data-studio-color]').forEach(btn => btn.addEventListener('click',()=>{$('studioColor').value=btn.dataset.studioColor;update();}));
+      viewer.addEventListener('load',update);
+      $('studioReset').addEventListener('click',()=>{applyValues(defaults);$('studioStatus').textContent='تنظیمات به حالت اولیه برگشت.';});
+      $('studioApply').addEventListener('click',()=>{
+        const cfg=readSettings();
+        try { localStorage.setItem('mirassDiamondFinish',JSON.stringify(cfg)); } catch(e) {}
+        const homeViewer=document.querySelector('.mirass-diamond-model');
+        if(homeViewer?.loaded) paint(homeViewer,cfg);
+        if(homeViewer) {
+          homeViewer.exposure=cfg.exposure;
+          homeViewer.style.filter='brightness(1.08) saturate(1.65) drop-shadow(0 18px 24px rgba(0,0,0,.55)) drop-shadow(0 0 '+(cfg.glow*.55)+'px rgba(235,184,68,'+(cfg.glow/180)+'))';
+        }
+        $('studioStatus').textContent='تنظیمات ذخیره شد و روی الماس صفحه اصلی اعمال شد.';
+      });
+      try {
+        const saved=JSON.parse(localStorage.getItem('mirassDiamondFinish')||'null');
+        if(saved) applyValues({...defaults,...saved});
+        else update();
+      } catch(e) { update(); }
+    })();
+  </script>
   <script>
     // Give the embedded gemstone rotation a slower, more luxurious pace.
     const mirassDiamond = document.querySelector(".mirass-diamond-model");
