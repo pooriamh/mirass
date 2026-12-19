@@ -285,3 +285,192 @@
 #loginError.is-success #loginNoticeIcon {
   color: #4ade80;
 }
+
+/* Phone verification and password recovery refinement */
+
+#phoneAuth {
+  width: 100%;
+}
+
+.phone-auth-card {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(212, 175, 55, .24);
+  background: linear-gradient(
+    145deg,
+    rgba(32, 32, 39, .97),
+    rgba(17, 17, 22, .98)
+  );
+}
+
+.phone-auth-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 18% auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(243, 215, 120, .55),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.phone-auth-icon {
+  box-shadow:
+    0 8px 28px rgba(212, 175, 55, .08),
+    inset 0 0 18px rgba(212, 175, 55, .05);
+}
+
+.auth-stepper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  max-width: 360px;
+  margin: 0 auto 26px;
+  padding: 0;
+  list-style: none;
+}
+
+.auth-stepper li {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: #777783;
+}
+
+.auth-stepper li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 15px;
+  right: calc(50% + 22px);
+  left: calc(-50% + 22px);
+  height: 1px;
+  background: #ffffff1c;
+}
+
+.auth-stepper li span {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border: 1px solid #ffffff2b;
+  border-radius: 50%;
+  background: #17171d;
+  color: #a3a3a3;
+  font-size: 12px;
+  transition: .2s ease;
+}
+
+.auth-stepper li small {
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.auth-stepper li.is-active {
+  color: #f3d778;
+}
+
+.auth-stepper li.is-active span,
+.auth-stepper li.is-complete span {
+  border-color: #d4af37;
+  background: #d4af37;
+  color: #151515;
+  box-shadow: 0 0 16px #d4af3728;
+}
+
+.auth-stepper li.is-complete:not(:last-child)::after {
+  background: #d4af3780;
+}
+
+.phone-auth-card input:focus-visible,
+.phone-auth-card button:focus-visible {
+  outline: 2px solid #f3d778;
+  outline-offset: 3px;
+}
+
+.phone-primary {
+  box-shadow: 0 8px 24px rgba(212, 175, 55, .13);
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease,
+    filter .2s ease;
+}
+
+.phone-primary:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 11px 28px rgba(212, 175, 55, .2);
+  filter: brightness(1.04);
+}
+
+.otp-digits {
+  direction: ltr;
+  justify-content: center;
+}
+
+.otp-digits input {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 0;
+  max-width: 58px;
+  height: 58px;
+  padding: 0;
+  border-radius: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.otp-resend {
+  min-height: 34px;
+  color: #d6c58e;
+  transition: color .2s ease;
+}
+
+.otp-resend:not(:disabled):hover,
+.phone-back:hover {
+  color: #f3d778;
+}
+
+.phone-back {
+  transition: color .2s ease;
+}
+
+.auth-error {
+  border: 1px solid rgba(240, 68, 68, .18);
+  line-height: 1.8;
+  text-align: right;
+}
+
+@media (max-width: 420px) {
+  .auth-stepper {
+    margin-bottom: 22px;
+  }
+
+  .auth-stepper li small {
+    font-size: 9px;
+  }
+
+  .otp-digits {
+    gap: 6px;
+  }
+
+  .otp-digits input {
+    max-width: none;
+    height: 50px;
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-primary,
+  .auth-stepper li span,
+  .phone-back {
+    transition: none;
+  }
+}
+

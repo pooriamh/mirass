@@ -20,14 +20,49 @@ function clearSavedPhoneChallenge() {
 
 function phoneError(message = '') {
   const element = document.getElementById('phoneAuthError');
+  if (!element) return;
+
   element.textContent = message;
   element.classList.toggle('hidden', !message);
 }
 
+function updateAuthProgress(step) {
+  const steps = [...document.querySelectorAll('[data-auth-step]')];
+
+  const order = phonePurpose === 'phone'
+    ? ['request', 'code']
+    : ['request', 'code', 'reset'];
+
+  steps.forEach(element => {
+    const key = element.dataset.authStep;
+    const index = order.indexOf(key);
+    const current = key === step;
+
+    element.hidden = index === -1;
+    element.classList.toggle('is-active', current);
+    element.classList.toggle(
+      'is-complete',
+      index !== -1 && index < order.indexOf(step)
+    );
+
+    if (current) {
+      element.setAttribute('aria-current', 'step');
+    } else {
+      element.removeAttribute('aria-current');
+    }
+  });
+}
+
 function showPhoneStep(step) {
-  for (const [id, value] of [['phoneRequestForm', 'request'], ['phoneCodeForm', 'code'], ['resetPasswordForm', 'reset']]) {
+  for (const [id, value] of [
+    ['phoneRequestForm', 'request'],
+    ['phoneCodeForm', 'code'],
+    ['resetPasswordForm', 'reset']
+  ]) {
     document.getElementById(id).classList.toggle('hidden', value !== step);
   }
+
+  updateAuthProgress(step);
   phoneError();
 }
 
@@ -42,6 +77,10 @@ function openPhoneFlow(purpose) {
   document.getElementById('phoneAuthSubtitle').textContent = purpose === 'phone'
     ? 'شمارهٔ جدید را وارد کنید تا با کد تأیید به حسابتان متصل شود.' : 'شمارهٔ تأییدشدهٔ حساب خود را وارد کنید.';
   document.getElementById('phoneAuthSubtitle').removeAttribute('dir');
+<<<<<<< HEAD
+=======
+  phoneError();
+>>>>>>> 05fd8d7 (Update MIRASS project files)
   document.getElementById('recoveryPhone').value = purpose === 'phone' ? currentProfile?.phone || '' : '';
   showPage('phoneAuth');
   document.getElementById('recoveryPhone').focus();
@@ -60,8 +99,13 @@ function showOtpChallenge(data) {
   phonePurpose = data.purpose;
   savePhoneChallenge('code', data.phone);
   showPhoneStep('code');
-  document.getElementById('phoneAuthTitle').textContent = 'تأیید شماره موبایل';
-  document.getElementById('phoneAuthSubtitle').textContent = data.phone;
+ document.getElementById('phoneAuthTitle').textContent =
+  phonePurpose === 'reset'
+    ? 'کد بازیابی رمز عبور'
+    : 'تأیید شماره موبایل';
+
+document.getElementById('phoneAuthSubtitle').textContent =
+  `کد تأیید ارسال‌شده به ${data.phone}`;
   document.getElementById('phoneAuthSubtitle').dir = 'ltr';
   document.querySelectorAll('[data-otp-digit]').forEach(input => input.value = '');
   resendAt = Date.now() + data.resend_in * 1000;

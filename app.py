@@ -22,8 +22,7 @@ MODEL_FRAUD = joblib.load("ml/model_fraud.pkl")
 
 @app.route("/")
 def index():
-    return send_from_directory("static", "Mirass-2.html")
-
+    return send_from_directory("static", "index.html")
 
 @app.route("/api/products", methods=["GET"])
 def get_products():

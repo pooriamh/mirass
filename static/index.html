@@ -851,7 +851,24 @@
     <!-- ========================================================================= -->
     <section id="phoneAuth" class="page-view">
       <div class="phone-auth-card">
-        <div class="phone-auth-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
+        <div class="phone-auth-icon">
+  <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+</div>
+
+<ol class="auth-stepper" aria-label="مراحل احراز هویت">
+  <li data-auth-step="request" class="is-active">
+    <span>۱</span>
+    <small>شماره موبایل</small>
+  </li>
+  <li data-auth-step="code">
+    <span>۲</span>
+    <small>کد تأیید</small>
+  </li>
+  <li data-auth-step="reset">
+    <span>۳</span>
+    <small>رمز جدید</small>
+  </li>
+</ol>
         <h2 id="phoneAuthTitle">بازیابی رمز عبور</h2>
         <p id="phoneAuthSubtitle">شمارهٔ تأییدشدهٔ حساب خود را وارد کنید.</p>
         <p id="phoneAuthError" class="auth-error hidden" role="alert"></p>
