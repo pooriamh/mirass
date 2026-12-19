@@ -1074,7 +1074,29 @@
     <!-- UX RESEARCH & DESIGN CASE STUDY -->
     <section id="uxResearch" class="page-view ux-page">
       <div class="ux-hero">
-        <div class="ux-hero-orbit" aria-hidden="true"></div>
+        <div class="ux-hero-orbit" aria-hidden="true">
+          <svg class="ux-connection-art" viewBox="0 0 480 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="uxConnectionLine" x1="30" y1="190" x2="450" y2="65" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#8D6728" stop-opacity=".18"/>
+                <stop offset=".48" stop-color="#E4C477"/>
+                <stop offset="1" stop-color="#9C762F" stop-opacity=".28"/>
+              </linearGradient>
+              <filter id="uxNodeGlow" x="-150%" y="-150%" width="400%" height="400%">
+                <feGaussianBlur stdDeviation="7" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <path d="M22 190 C105 205 125 142 218 112 S345 42 458 72" stroke="url(#uxConnectionLine)" stroke-width="2"/>
+            <path d="M22 190 C105 205 125 142 218 112 S345 42 458 72" stroke="#E4C477" stroke-opacity=".16" stroke-width="12"/>
+            <circle class="ux-connection-ring" cx="118" cy="177" r="25"/>
+            <circle class="ux-connection-ring" cx="218" cy="112" r="34"/>
+            <circle class="ux-connection-ring" cx="408" cy="61" r="25"/>
+            <circle cx="118" cy="177" r="8" fill="#9C762F" stroke="#E4C477" stroke-width="2" filter="url(#uxNodeGlow)"/>
+            <circle cx="218" cy="112" r="12" fill="#E4C477" stroke="#FFF0C5" stroke-width="2" filter="url(#uxNodeGlow)"/>
+            <circle cx="408" cy="61" r="8" fill="#9C762F" stroke="#E4C477" stroke-width="2" filter="url(#uxNodeGlow)"/>
+          </svg>
+        </div>
         <span class="ux-kicker"><span></span> MIRASS / EXPERIENCE DESIGN</span>
         <p class="ux-overline">پشت هر تجربه خوب، شناختی عمیق از انسان قرار دارد</p>
         <h1>فرآیند طراحی<br><em>و تجربه کاربری</em></h1>
