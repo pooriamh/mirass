@@ -24,6 +24,7 @@ function phoneError(message = '') {
 
   element.textContent = message;
   element.classList.toggle('hidden', !message);
+  element.classList.remove('auth-success');
 }
 
 function updateAuthProgress(step) {
@@ -155,6 +156,22 @@ async function verifyPhoneCode(event) {
     if (!/^\d{6}$/.test(code)) throw new Error('کد ۶ رقمی را کامل وارد کنید.');
     const data = await accountRequest('otp/verify', 'POST', { challenge_id: phoneChallenge, code });
     clearInterval(phoneTimer);
+    if (data.registration_verified) {
+      phoneChallenge = null;
+      clearSavedPhoneChallenge();
+      phoneError('شماره موبایل با موفقیت تأیید شد.');
+      document.getElementById('phoneAuthError').classList.add('auth-success');
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      setAuthMode(false);
+      document.getElementById('username').value = '';
+      document.getElementById('password').value = '';
+      document.getElementById('registerConfirm').value = '';
+      document.getElementById('registerName').value = '';
+      document.getElementById('registerPhone').value = '';
+      showPage('login');
+      document.getElementById('username').focus();
+      return;
+    }
     if (data.reset_ready) {
       savePhoneChallenge('reset', document.getElementById('phoneAuthSubtitle').textContent);
       showPhoneStep('reset');
