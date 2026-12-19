@@ -572,7 +572,6 @@
               <input id="avatarUpload" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" onchange="uploadProfileAvatar(this)">
               <button id="removeAvatar" class="avatar-remove-trigger hidden" onclick="removeProfileAvatar()" title="حذف عکس پروفایل" aria-label="حذف عکس پروفایل"><i class="fa-solid fa-trash"></i></button>
             </div>
-            <p id="avatarStatus" class="sr-only" role="status" aria-live="polite"></p>
           </div>
 
           <div class="text-center md:text-right space-y-2 flex-1">
@@ -603,6 +602,7 @@
           </div>
           <span class="text-[10px] text-neutral-400 font-mono">ذخیره شد</span>
         </div>
+        <div id="avatarStatus" class="hidden mb-5 rounded-xl border border-gold/25 bg-gold/10 px-4 py-3 text-xs text-neutral-200" role="status" aria-live="polite"></div>
 
         <!-- READ-ONLY INFORMATION CARDS -->
         <div id="profileViewDetails" class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
