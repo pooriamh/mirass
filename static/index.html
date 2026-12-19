@@ -170,112 +170,114 @@
     <!-- VIEW 1: HOME & HERO EXPERIENCE -->
     <!-- ========================================================================= -->
     <section id="home" class="page-view active">
-      
-      <!-- Cinematic MIRASS hero -->
+      <!-- Brand-led cinematic hero: intentionally independent from individual products -->
       <section class="mirass-hero mb-16">
         <div class="mirass-hero-glow mirass-hero-glow-one"></div>
         <div class="mirass-hero-glow mirass-hero-glow-two"></div>
         <div class="mirass-hero-grid">
           <div class="mirass-hero-copy">
-            <span class="mirass-eyebrow"><span class="mirass-live-dot"></span> تجربه‌ای متفاوت از دنیای آثار ارزشمند</span>
-            <h2>ارزش‌هایی که<br><span class="gold-gradient-text">زمان حفظ کرده است</span></h2>
-            <p>در میراث، هر اثر فرصتی برای کشف یک داستان تازه است؛ مجموعه‌ای از آثار منتخب، تجربه‌ای شفاف از مزایده و راهی برای پیوند گذشته با نگاه امروز.</p>
+            <span class="mirass-eyebrow"><span class="mirass-live-dot"></span> عمارت مزایده میراث | تجربه‌ای فراتر از خرید</span>
+            <h2>هر اثر،<br><span class="gold-gradient-text">روایتی برای کشف</span></h2>
+            <p>به دنیای آثار ارزشمند خوش آمدید؛ جایی برای دیدن، شناختن و رقابت بر سر انتخاب‌هایی که هرکدام داستانی برای گفتن دارند. میراث، پلی میان اصالت آثار و نگاه امروز مجموعه‌داران است.</p>
             <div class="mirass-hero-actions">
-              <button onclick="showPage('auctions')" class="mirass-button-primary"><i class="fa-solid fa-gavel"></i><span>ورود به تالار مزایده</span></button>
-              <button onclick="showPage('seller')" class="mirass-button-secondary"><i class="fa-solid fa-magnifying-glass"></i><span>درخواست کارشناسی اثر</span></button>
+              <button onclick="showPage('auctions')" class="mirass-button-primary"><i class="fa-solid fa-gavel"></i><span>کشف آثار و مزایده‌ها</span></button>
+              <button onclick="showPage('seller')" class="mirass-button-secondary"><i class="fa-solid fa-magnifying-glass"></i><span>معرفی اثر برای کارشناسی</span></button>
             </div>
             <div class="mirass-hero-trust">
-              <span><i class="fa-solid fa-shield-halved"></i> فرایند شفاف</span>
-              <span><i class="fa-solid fa-gem"></i> آثار منتخب</span>
-              <span><i class="fa-solid fa-scale-balanced"></i> رقابت منصفانه</span>
+              <span><i class="fa-solid fa-eye"></i> مشاهده و بررسی آثار</span>
+              <span><i class="fa-solid fa-scale-balanced"></i> رقابت شفاف</span>
+              <span><i class="fa-solid fa-gem"></i> انتخاب آگاهانه</span>
             </div>
           </div>
-          <div class="mirass-hero-art" aria-label="اثر منتخب مزایده">
-            <div class="mirass-art-frame">
-              <div class="mirass-art-topline"><span>FEATURED LOT</span><span class="mirass-art-status"><i></i> منتخب میراث</span></div>
-              <img data-home-featured-image src="images/logo.jpg" alt="اثر منتخب در مزایده میراث">
-              <div class="mirass-art-caption">
-                <div><span>پیشنهاد منتخب</span><strong data-home-featured-title>در حال بارگذاری آثار...</strong></div>
-                <span class="mirass-art-arrow"><i class="fa-solid fa-arrow-left"></i></span>
-              </div>
+          <div class="mirass-brand-visual" aria-label="تصویر مفهومی هویت برند میراث" role="img">
+            <div class="brand-visual-kicker"><span>MIRASS</span><span>EST. FOR THE EXTRAORDINARY</span></div>
+            <div class="brand-architecture">
+              <div class="brand-arch-outer"></div>
+              <div class="brand-arch-inner"></div>
+              <div class="brand-plinth"></div>
+              <div class="brand-orb"></div>
+              <div class="brand-orb-ring"></div>
+              <div class="brand-column brand-column-one"></div>
+              <div class="brand-column brand-column-two"></div>
+              <div class="brand-light-beam"></div>
+              <span class="brand-visual-mark">M</span>
             </div>
-            <div class="mirass-art-orbit orbit-one"></div>
-            <div class="mirass-art-orbit orbit-two"></div>
-            <span class="mirass-art-index">M / 01</span>
+            <div class="brand-visual-caption"><span>THE ART OF DISCOVERY</span><span>میراثی برای نگاه دقیق‌تر</span></div>
+            <span class="brand-visual-index">01 — 09</span>
           </div>
         </div>
         <div class="mirass-hero-bottom">
-          <div><strong id="productCountSummary">—</strong><span>اثر در کاتالوگ میراث</span></div>
-          <div><i class="fa-solid fa-eye"></i><span>نگاهی دقیق‌تر به هر اثر</span></div>
-          <div><i class="fa-solid fa-hourglass-half"></i><span>فرصت‌های محدود مزایده</span></div>
+          <div><strong id="productCountSummary">—</strong><span>اثر در کاتالوگ</span></div>
+          <div><strong id="homeBidCount">—</strong><span>پیشنهاد ثبت‌شده</span></div>
+          <div><strong id="homeCategoryCount">—</strong><span>دسته‌بندی آثار</span></div>
         </div>
       </section>
 
-      <!-- Featured lots are rendered from the product catalog API. -->
-      <div class="mb-16">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-          <div>
-            <span class="text-xs font-bold text-gold tracking-widest uppercase block mb-1">شاهکارهای منتخب در حال رقابت</span>
-            <h3 class="text-2xl md:text-3xl font-black text-white">لات‌های طلایی مزایده جاری</h3>
-          </div>
-          <button onclick="showPage('auctions')" class="text-xs text-gold hover:underline flex items-center gap-2 self-start md:self-auto font-bold">
-            مشاهده همه آیتم‌های کاتالوگ <i class="fa-solid fa-arrow-left"></i>
-          </button>
+      <!-- Featured lots -->
+      <section class="home-section mb-20">
+        <div class="home-section-heading">
+          <div><span class="home-kicker">SELECTED LOTS</span><h3>آثار منتخب میراث</h3><p>نگاهی به بخشی از مجموعه؛ برای مشاهده جزئیات و شرکت در رقابت، هر اثر را انتخاب کنید.</p></div>
+          <button onclick="showPage('auctions')" class="home-text-link">مشاهده تمام آثار <i class="fa-solid fa-arrow-left"></i></button>
         </div>
         <div id="featuredProductsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
           <p class="col-span-full text-center text-neutral-400">در حال بارگذاری کاتالوگ...</p>
         </div>
-      </div>
+      </section>
 
-      <!-- Trust Badges, Headquarters, and VIP Concierge Section (Symmetric, Even Layout) -->
-      <div class="bg-neutral-card/60 border border-gold/20 rounded-3xl p-8 md:p-12 mb-8">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center md:text-right">
-          
-          <!-- Column 1: Headquarters -->
-          <div class="space-y-3 flex flex-col items-center md:items-start">
-            <div class="flex items-center gap-3 text-gold">
-              <i class="fa-solid fa-building-columns text-xl"></i>
-              <h4 class="font-bold text-white text-base">دفتر مرکزی عمارت میراث</h4>
-            </div>
-            <p class="text-neutral-400 text-xs leading-relaxed max-w-xs">
-              تهران، الهیه، خیابان فرشته، پلاک ۱۱۰، عمارت اختصاصی میراث<br>
-              خط مستقیم مجموعه‌داران: <span class="text-gold font-mono font-bold">۰۲۱-۸۸۸۸۴۴۴۴</span>
-            </p>
-          </div>
-
-          <!-- Column 2: Trust Certifications (Evenly Centered with Balanced Spacing) -->
-          <div class="space-y-4 text-center border-y md:border-y-0 md:border-x border-neutral-border py-6 md:py-0 md:px-8">
-            <h4 class="font-bold text-white text-sm">نشان‌های اعتماد و اصالت رسمی کشور</h4>
-            <div class="flex justify-center items-center gap-6 pt-1">
-              <div class="bg-black/40 p-2.5 rounded-2xl border border-white/10 hover:border-gold/50 transition duration-300 w-16 h-16 flex items-center justify-center shadow-lg">
-                <img src="images/trust1.png" class="max-h-12 max-w-full object-contain" alt="eNAMAD" data-stitch-original-src="fcf53223ca65c5a3===../../uploads/trust1-f3ba8d.png">
-              </div>
-              <div class="bg-black/40 p-2.5 rounded-2xl border border-white/10 hover:border-gold/50 transition duration-300 w-16 h-16 flex items-center justify-center shadow-lg">
-                <img src="images/trust2.png" class="max-h-12 max-w-full object-contain" alt="Samandehi" data-stitch-original-src="498f0455ac22e8eb===../../uploads/trust2-fc5be9.png">
-              </div>
-              <div class="bg-black/40 p-2.5 rounded-2xl border border-white/10 hover:border-gold/50 transition duration-300 w-16 h-16 flex items-center justify-center shadow-lg">
-                <img src="images/trust3.png" class="max-h-12 max-w-full object-contain" alt="E-Commerce Union" data-stitch-original-src="dfce6291a1c9b743===../../uploads/trust3-53ef59.png">
-              </div>
-            </div>
-            <p class="text-[11px] text-neutral-400">عضو اتحادیه کسب‌وکارهای مجازی و ستاد ساماندهی رسانه‌های دیجیتال</p>
-          </div>
-
-          <!-- Column 3: VIP Concierge (Evenly Aligned) -->
-          <div class="space-y-3 flex flex-col items-center md:items-end md:text-left">
-            <div class="flex items-center gap-3 text-gold">
-              <i class="fa-solid fa-headset text-xl"></i>
-              <h4 class="font-bold text-white text-base">میز مشاوره VIP و حراج محرمانه</h4>
-            </div>
-            <p class="text-neutral-400 text-xs leading-relaxed max-w-xs md:text-left">
-              کارشناسان تراز اول عمارت میراث به صورت ۲۴ ساعته آماده ارزیابی کلکسیون‌ها و ارائه مشاوره‌های فوق‌تخصصی خرید هستند.
-            </p>
-          </div>
-
+      <!-- Dynamic category discovery -->
+      <section class="home-category-section mb-20">
+        <div class="home-section-heading">
+          <div><span class="home-kicker">EXPLORE COLLECTIONS</span><h3>در جهان آثار میراث بگردید</h3><p>از میان دسته‌بندی‌های موجود، مسیر مورد علاقه‌تان را برای کشف آثار انتخاب کنید.</p></div>
+          <button onclick="showPage('auctions')" class="home-text-link">ورود به کاتالوگ <i class="fa-solid fa-arrow-left"></i></button>
         </div>
-      </div>
+        <div id="homeCategoryGrid" class="home-category-grid">
+          <div class="home-category-loading">دسته‌بندی‌ها پس از بارگذاری کاتالوگ نمایش داده می‌شوند.</div>
+        </div>
+      </section>
+
+      <!-- Brand value proposition -->
+      <section class="home-editorial-section mb-20">
+        <div class="home-editorial-copy">
+          <span class="home-kicker">THE MIRASS APPROACH</span>
+          <h3>فراتر از یک معامله؛<br><span class="gold-gradient-text">تجربه‌ای برای شناخت ارزش</span></h3>
+          <p>انتخاب یک اثر ارزشمند، تنها به دیدن تصویر و قیمت آن محدود نمی‌شود. اطلاعات، جزئیات، امکان بررسی و آگاهی از روند رقابت، بخش مهمی از یک تصمیم درست هستند.</p>
+          <p>میراث تلاش می‌کند مسیر کشف و انتخاب آثار را روشن‌تر و دسترسی به اطلاعات هر اثر را ساده‌تر کند.</p>
+          <button onclick="showPage('about')" class="mirass-button-outline"><i class="fa-solid fa-book-open"></i> بیشتر درباره میراث</button>
+        </div>
+        <div class="home-value-list">
+          <article><span class="home-value-icon"><i class="fa-solid fa-magnifying-glass"></i></span><div><h4>شناخت پیش از انتخاب</h4><p>مشاهده مشخصات و جزئیات هر اثر پیش از تصمیم‌گیری.</p></div><b>01</b></article>
+          <article><span class="home-value-icon"><i class="fa-solid fa-scale-balanced"></i></span><div><h4>رقابت روشن و قابل پیگیری</h4><p>دسترسی به پیشنهادها و اطلاعات مرتبط با روند مزایده.</p></div><b>02</b></article>
+          <article><span class="home-value-icon"><i class="fa-solid fa-layer-group"></i></span><div><h4>مجموعه‌ای برای کشف</h4><p>مرور آثار در دسته‌بندی‌های مختلف و یافتن انتخاب‌های تازه.</p></div><b>03</b></article>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="home-process-section mb-20">
+        <div class="home-section-heading centered">
+          <div><span class="home-kicker">HOW IT WORKS</span><h3>مسیر حضور در مزایده</h3><p>از کشف اثر تا ثبت پیشنهاد، مسیر را ساده و مرحله‌به‌مرحله دنبال کنید.</p></div>
+        </div>
+        <div class="home-process-grid">
+          <article><span class="process-number">01</span><i class="fa-regular fa-compass"></i><h4>کشف اثر</h4><p>آثار و دسته‌بندی‌ها را مرور کنید و گزینه مورد علاقه‌تان را بیابید.</p></article>
+          <article><span class="process-number">02</span><i class="fa-regular fa-file-lines"></i><h4>بررسی شناسنامه</h4><p>تصاویر، مشخصات و اطلاعات ثبت‌شده اثر را با دقت مطالعه کنید.</p></article>
+          <article><span class="process-number">03</span><i class="fa-solid fa-gavel"></i><h4>ثبت پیشنهاد</h4><p>پس از ورود به حساب کاربری، پیشنهاد خود را در تالار مزایده ثبت کنید.</p></article>
+          <article><span class="process-number">04</span><i class="fa-solid fa-trophy"></i><h4>پیگیری نتیجه</h4><p>وضعیت رقابت و نتیجه مزایده را از مسیرهای در دسترس سایت دنبال کنید.</p></article>
+        </div>
+      </section>
+
+      <!-- Seller invitation -->
+      <section class="home-seller-cta mb-16">
+        <div class="home-seller-emblem"><i class="fa-solid fa-gem"></i></div>
+        <div><span class="home-kicker">YOUR STORY, OUR AUCTION</span><h3>اثری برای عرضه دارید؟</h3><p>اگر صاحب اثر یا مجموعه‌ای ارزشمند هستید، آن را برای بررسی و طی مراحل ثبت در میراث معرفی کنید.</p></div>
+        <button onclick="showPage('seller')" class="mirass-button-primary">درخواست بررسی و کارشناسی <i class="fa-solid fa-arrow-left"></i></button>
+      </section>
+
+      <!-- Contact and guidance links without unverified claims -->
+      <section class="home-help-strip">
+        <div><i class="fa-regular fa-circle-question"></i><span><strong>پرسشی درباره روند مزایده دارید؟</strong><small>برای راهنمایی و ارتباط با مجموعه، از بخش ارتباطات استفاده کنید.</small></span></div>
+        <button onclick="showPage('feedback')" class="home-text-link">ارتباط با میراث <i class="fa-solid fa-arrow-left"></i></button>
+      </section>
     </section>
 
-    <!-- ========================================================================= -->
     <!-- VIEW 2: FULL AUCTION CATALOG (ALL 7 CURATED ITEMS) -->
     <!-- ========================================================================= -->
     <section id="auctions" class="page-view">
