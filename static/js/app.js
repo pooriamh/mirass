@@ -805,7 +805,6 @@
         document.getElementById(id).textContent = user?.[key] || '—';
       }
       const role = { user: 'کاربر', expert: 'کارشناس', admin: 'مدیر' }[user?.role] || 'مهمان';
-      document.getElementById('profileRole').textContent = role;
       document.getElementById('profileRoleDetail').textContent = 'نوع حساب: ' + role;
       document.getElementById('displayProfCode').textContent = user ? `MIR-${user.id}` : '—';
       const usernameDisplay = document.getElementById('displayProfUsername');
