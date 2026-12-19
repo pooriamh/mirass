@@ -314,6 +314,8 @@ async function uploadProfileAvatar(input) {
     const data = await accountRequest('avatar', 'POST', body);
     applyAccount(data.user);
     showAvatarStatus('عکس پروفایل با موفقیت ذخیره شد.');
+    window.clearTimeout(window.avatarStatusTimer);
+    window.avatarStatusTimer = window.setTimeout(() => status.classList.add('hidden'), 3000);
   } catch (error) {
     applyAccount(currentProfile);
     showAvatarStatus(error.message || 'ذخیره عکس انجام نشد.', true);
@@ -328,6 +330,11 @@ async function uploadProfileAvatar(input) {
 async function removeProfileAvatar() {
   if (avatarBusy) return;
   avatarBusy = true;
+  const avatarBox = document.querySelector('.profile-avatar');
+  const trashButton = document.getElementById('removeAvatar');
+  avatarBox?.classList.add('avatar-deleting');
+  trashButton?.classList.add('is-opening');
+  await new Promise(resolve => window.setTimeout(resolve, 650));
   try {
     const data = await accountRequest('avatar', 'DELETE');
     applyAccount(data.user);
@@ -335,13 +342,19 @@ async function removeProfileAvatar() {
     status.textContent = 'عکس پروفایل حذف شد.';
     status.classList.remove('hidden', 'text-red-300');
     status.classList.add('text-neutral-200');
+    window.clearTimeout(window.avatarStatusTimer);
+    window.avatarStatusTimer = window.setTimeout(() => status.classList.add('hidden'), 3000);
   } catch (error) {
     const status = document.getElementById('avatarStatus');
     status.textContent = error.message;
     status.classList.remove('hidden', 'text-neutral-200');
     status.classList.add('text-red-300');
   }
-  finally { avatarBusy = false; }
+  finally {
+    avatarBusy = false;
+    avatarBox?.classList.remove('avatar-deleting');
+    trashButton?.classList.remove('is-opening');
+  }
 }
 
 const PASSWORD_ALLOWED_PATTERN = /^[A-Za-z0-9!@#$%^&*()_+\-=.?]*$/;
