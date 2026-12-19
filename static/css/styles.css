@@ -254,3 +254,34 @@
       will-change: transform;
     }
   
+
+/* Password reset field spacing and feedback */
+#resetPassword, #resetConfirm {
+  box-sizing: border-box;
+  padding-left: 58px !important;
+  padding-right: 14px !important;
+  text-align: left;
+  direction: ltr;
+}
+#resetPasswordForm [data-password-toggle] {
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+}
+.password-feedback {
+  margin-top: 7px;
+  color: #fca5a5;
+  font-size: 11px;
+  text-align: right;
+}
+#loginError.is-success {
+  color: #86efac;
+  background: rgba(34, 197, 94, .12);
+  border-color: rgba(34, 197, 94, .38);
+}
+#loginError.is-success #loginNoticeIcon {
+  color: #4ade80;
+}
