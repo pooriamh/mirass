@@ -202,7 +202,7 @@
               shadow-intensity="1.1"
               exposure="1.15"
               environment-image="neutral"
-              tone-mapping="aces"
+              tone-mapping="commerce"
               style="--poster-color: transparent;">
             </model-viewer>
             <span class="diamond-model-glint diamond-model-glint-one"></span>
@@ -1124,6 +1124,15 @@
   <script src="/js/app.js"></script>
   <script src="/js/account-flows.js"></script>
   <script src="/js/visual-search.js"></script>
+  <script>
+    // Give the embedded gemstone rotation a slower, more luxurious pace.
+    const mirassDiamond = document.querySelector(".mirass-diamond-model");
+    if (mirassDiamond) {
+      const slowDiamondAnimation = () => { mirassDiamond.timeScale = 0.45; };
+      if (mirassDiamond.loaded) slowDiamondAnimation();
+      else mirassDiamond.addEventListener("load", slowDiamondAnimation, { once: true });
+    }
+  </script>
 
 
 </body></html>
