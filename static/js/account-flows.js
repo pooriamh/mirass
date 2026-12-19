@@ -284,17 +284,45 @@ async function uploadProfileAvatar(input) {
   const file = input.files[0];
   if (!file || avatarBusy) return;
   const status = document.getElementById('avatarStatus');
-  if (file.size > 3 * 1024 * 1024) { status.textContent = 'عکس باید حداکثر ۳ مگابایت باشد.'; input.value = ''; return; }
+  const showAvatarStatus = (message, isError = false) => {
+    status.textContent = message;
+    status.classList.remove('hidden');
+    status.classList.toggle('text-red-300', isError);
+    status.classList.toggle('text-neutral-200', !isError);
+  };
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+    showAvatarStatus('فقط فایل‌های JPEG، PNG یا WebP قابل انتخاب هستند.', true);
+    input.value = '';
+    return;
+  }
+  if (file.size > 3 * 1024 * 1024) {
+    showAvatarStatus('حجم عکس نباید بیشتر از ۳ مگابایت باشد.', true);
+    input.value = '';
+    return;
+  }
   avatarBusy = true;
   input.disabled = true;
-  status.textContent = 'در حال ذخیرهٔ عکس…';
+  const previewUrl = URL.createObjectURL(file);
+  const preview = document.getElementById('profileAvatar');
+  const placeholder = document.getElementById('avatarPlaceholder');
+  preview.src = previewUrl;
+  preview.classList.remove('hidden');
+  placeholder.classList.add('hidden');
+  showAvatarStatus('پیش‌نمایش عکس؛ در حال ذخیره امن…');
   try {
     const body = new FormData(); body.append('image', file);
     const data = await accountRequest('avatar', 'POST', body);
     applyAccount(data.user);
-    status.textContent = 'عکس پروفایل ذخیره شد.';
-  } catch (error) { status.textContent = error.message; }
-  finally { avatarBusy = false; input.disabled = false; input.value = ''; }
+    showAvatarStatus('عکس پروفایل با موفقیت ذخیره شد.');
+  } catch (error) {
+    applyAccount(currentProfile);
+    showAvatarStatus(error.message || 'ذخیره عکس انجام نشد.', true);
+  } finally {
+    URL.revokeObjectURL(previewUrl);
+    avatarBusy = false;
+    input.disabled = false;
+    input.value = '';
+  }
 }
 
 async function removeProfileAvatar() {
@@ -303,8 +331,16 @@ async function removeProfileAvatar() {
   try {
     const data = await accountRequest('avatar', 'DELETE');
     applyAccount(data.user);
-    document.getElementById('avatarStatus').textContent = 'عکس پروفایل حذف شد.';
-  } catch (error) { document.getElementById('avatarStatus').textContent = error.message; }
+    const status = document.getElementById('avatarStatus');
+    status.textContent = 'عکس پروفایل حذف شد.';
+    status.classList.remove('hidden', 'text-red-300');
+    status.classList.add('text-neutral-200');
+  } catch (error) {
+    const status = document.getElementById('avatarStatus');
+    status.textContent = error.message;
+    status.classList.remove('hidden', 'text-neutral-200');
+    status.classList.add('text-red-300');
+  }
   finally { avatarBusy = false; }
 }
 
