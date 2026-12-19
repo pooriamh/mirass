@@ -3,9 +3,8 @@
 Run from the project root:
     python scripts/create_persona_accounts.py
 
-Passwords are prompted locally and are never written to this script or printed.
+Passwords are entered locally. Input is visible in the terminal, so avoid sharing your screen.
 """
-import getpass
 import sqlite3
 from io import BytesIO
 from pathlib import Path
@@ -64,16 +63,16 @@ def prepare_avatar(path):
 
 def ask_password(username):
     while True:
-        password = getpass.getpass(f"رمز عبور برای {username}: ")
-        confirmation = getpass.getpass("تکرار رمز عبور: ")
+        password = input(f"Password for {username}: ")
+        confirmation = input("Confirm password: ")
         if password != confirmation:
-            print("رمزها یکسان نیستند؛ دوباره تلاش کن.")
+            print("Passwords do not match. Try again.")
             continue
         if not 8 <= len(password) <= 128:
-            print("رمز عبور باید بین ۸ تا ۱۲۸ نویسه باشد.")
+            print("Password must be between 8 and 128 characters.")
             continue
         if any(not (char.isascii() and (char.isalnum() or char in "!@#$%^&*()_+-=.?")) for char in password):
-            print("فقط از حروف انگلیسی، اعداد و نمادهای مجاز انگلیسی استفاده کن.")
+            print("Use only English letters, numbers, and allowed symbols.")
             continue
         return generate_password_hash(password)
 
