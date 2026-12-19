@@ -166,7 +166,7 @@ def credentials(data):
     if not isinstance(username, str) or not re.fullmatch(r'[a-zA-Z0-9_]{3,32}', username.strip()):
         raise ValueError('نام کاربری باید ۳ تا ۳۲ حرف انگلیسی، عدد یا زیرخط باشد.')
     if not isinstance(password, str) or not 8 <= len(password) <= 128:
-        raise ValueError('رمز عبور باید بین ۸ تا ۱۲۸ نویسه باشد.')
+        raise ValueError('رمز عبور باید حداقل 8 کاراکتر باشد.')
     return username.strip().lower(), password
 
 
