@@ -808,6 +808,8 @@
       document.getElementById('profileRole').textContent = role;
       document.getElementById('profileRoleDetail').textContent = 'نوع حساب: ' + role;
       document.getElementById('displayProfCode').textContent = user ? `MIR-${user.id}` : '—';
+      const usernameDisplay = document.getElementById('displayProfUsername');
+      if (usernameDisplay) usernameDisplay.textContent = user?.username || '—';
       const avatar = document.getElementById('profileAvatar');
       avatar.classList.toggle('hidden', !user?.avatar_url);
       if (user?.avatar_url) avatar.src = user.avatar_url;
@@ -1236,6 +1238,7 @@
         cancelProfileEdit();
       } else {
         // Populate inputs with current profile data
+        const usernameEl = document.getElementById('editProfUsername');
         const nameEl = document.getElementById('editProfName');
         const titleEl = document.getElementById('editProfTitle');
         const phoneEl = document.getElementById('editProfPhone');
@@ -1243,12 +1246,13 @@
         const addressEl = document.getElementById('editProfAddress');
         const bioEl = document.getElementById('editProfBio');
 
-        if (nameEl) nameEl.value = currentProfile.name;
-        if (titleEl) titleEl.value = currentProfile.title;
-        if (phoneEl) phoneEl.value = currentProfile.phone;
-        if (specialtyEl) specialtyEl.value = currentProfile.specialty;
-        if (addressEl) addressEl.value = currentProfile.address;
-        if (bioEl) bioEl.value = currentProfile.bio;
+        if (usernameEl) usernameEl.value = currentProfile.username || '';
+        if (nameEl) nameEl.value = currentProfile.name || '';
+        if (titleEl) titleEl.value = currentProfile.title || '';
+        if (phoneEl) phoneEl.textContent = currentProfile.phone || '—';
+        if (specialtyEl) specialtyEl.value = currentProfile.specialty || '';
+        if (addressEl) addressEl.value = currentProfile.address || '';
+        if (bioEl) bioEl.value = currentProfile.bio || '';
 
         viewDetails.classList.add('hidden');
         editForm.classList.remove('hidden');
@@ -1267,61 +1271,44 @@
     }
 
     async function saveProfileChanges() {
-      const nameEl = document.getElementById('editProfName');
-      const titleEl = document.getElementById('editProfTitle');
-      const phoneEl = document.getElementById('editProfPhone');
-      const specialtyEl = document.getElementById('editProfSpecialty');
-      const addressEl = document.getElementById('editProfAddress');
-      const bioEl = document.getElementById('editProfBio');
-
-      const nameVal = nameEl ? nameEl.value.trim() : "";
+      const username = document.getElementById('editProfUsername').value.trim();
+      const nameVal = document.getElementById('editProfName').value.trim();
+      if (!/^[A-Za-z0-9_]{3,32}$/.test(username)) {
+        alert('نام کاربری باید ۳ تا ۳۲ نویسه و فقط شامل حروف انگلیسی، اعداد یا زیرخط باشد.');
+        document.getElementById('editProfUsername').focus();
+        return;
+      }
       if (!nameVal) {
-        alert("لطفاً نام و نام خانوادگی را وارد بفرمایید.");
+        alert('لطفاً نام و نام خانوادگی را وارد بفرمایید.');
+        document.getElementById('editProfName').focus();
         return;
       }
 
       const button = document.getElementById('saveProfileButton');
       if (button.disabled) return;
       button.disabled = true;
+      button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> در حال ذخیره…';
       document.getElementById('profileSavedAlert').classList.add('hidden');
       try {
         const data = await accountRequest('profile', 'PATCH', {
-          name: nameVal, title: titleEl.value.trim(), phone: phoneEl.value.trim(),
-          specialty: specialtyEl.value.trim(), address: addressEl.value.trim(), bio: bioEl.value.trim()
+          username,
+          name: nameVal,
+          title: document.getElementById('editProfTitle').value.trim(),
+          specialty: document.getElementById('editProfSpecialty').value.trim(),
+          address: document.getElementById('editProfAddress').value.trim(),
+          bio: document.getElementById('editProfBio').value.trim()
         });
         applyAccount(data.user);
-      } catch (failure) {
-        alert(failure.message);
-        return;
-      } finally { button.disabled = false; }
-
-      // Update UI displays
-      const dName = document.getElementById('displayProfName');
-      const dTitle = document.getElementById('displayProfTitle');
-      const dBio = document.getElementById('displayProfBio');
-      const dPhone = document.getElementById('displayProfPhone');
-      const dAddress = document.getElementById('displayProfAddress');
-      const dSpecialty = document.getElementById('displayProfSpecialty');
-      const statusEl = document.getElementById('userStatusText');
-
-      if (dName) dName.innerText = currentProfile.name;
-      if (dTitle) dTitle.innerText = currentProfile.title;
-      if (dBio) dBio.innerText = currentProfile.bio;
-      if (dPhone) dPhone.innerText = currentProfile.phone;
-      if (dAddress) dAddress.innerText = currentProfile.address;
-      if (dSpecialty) dSpecialty.innerText = currentProfile.specialty;
-      if (statusEl) statusEl.innerText = "پروفایل " + currentProfile.name;
-
-      // Close edit mode
-      cancelProfileEdit();
-
-      // Show success alert
-      const alertEl = document.getElementById('profileSavedAlert');
-      if (alertEl) {
+        cancelProfileEdit();
+        const alertEl = document.getElementById('profileSavedAlert');
         alertEl.classList.remove('hidden');
-        setTimeout(() => {
-          alertEl.classList.add('hidden');
-        }, 3600);
+        alertEl.querySelector('span').textContent = 'تغییرات پروفایل با موفقیت ذخیره شد.';
+        window.setTimeout(() => alertEl.classList.add('hidden'), 3600);
+      } catch (failure) {
+        alert(failure.message || 'ذخیره تغییرات انجام نشد.');
+      } finally {
+        button.disabled = false;
+        button.innerHTML = '<i class="fa-solid fa-check"></i> ذخیره تغییرات مشخصات';
       }
     }
 
