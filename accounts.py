@@ -207,6 +207,20 @@ def logout():
     return jsonify(user=None, csrf_token=csrf_token())
 
 
+@bp.get('/username-availability')
+def username_availability():
+    user = current_user()
+    if not user:
+        return jsonify(error='ابتدا وارد حساب شوید.'), 401
+    username = request.args.get('username', '').strip().lower()
+    if not re.fullmatch(r'[a-zA-Z0-9_]{3,32}', username):
+        return jsonify(error='نام کاربری باید ۳ تا ۳۲ حرف انگلیسی، عدد یا زیرخط باشد.'), 400
+    if username == user['username'].lower():
+        return jsonify(available=True)
+    exists = db().execute('SELECT 1 FROM users WHERE username=? LIMIT 1', (username,)).fetchone()
+    return jsonify(available=exists is None)
+
+
 @bp.patch('/profile')
 def update_profile():
     user = current_user()
