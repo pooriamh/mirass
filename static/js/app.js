@@ -837,6 +837,9 @@
       document.getElementById('registerTab').setAttribute('aria-pressed', String(registering));
       document.getElementById('password').autocomplete = registering ? 'new-password' : 'current-password';
       document.getElementById('loginError').classList.add('hidden');
+      document.getElementById('loginError').classList.remove('is-success');
+      document.getElementById('loginNoticeIcon').className = 'fa-solid fa-triangle-exclamation';
+      if (typeof updateRegistrationPasswordFeedback === 'function') updateRegistrationPasswordFeedback();
     }
 
     async function handleLogin() {
@@ -846,9 +849,19 @@
       const error = document.getElementById('loginError');
       button.disabled = true;
       error.classList.add('hidden');
+      error.classList.remove('is-success');
+      document.getElementById('loginNoticeIcon').className = 'fa-solid fa-triangle-exclamation';
       try {
         await authReady;
         if (!csrfToken) await refreshAccount();
+        if (registering && typeof updateRegistrationPasswordFeedback === 'function') {
+          updateRegistrationPasswordFeedback();
+          const allowed = /^[A-Za-z0-9!@#$%^&*()_+\-=.?]*$/;
+          if (!allowed.test(document.getElementById('password').value) ||
+              !allowed.test(document.getElementById('registerConfirm').value)) {
+            throw new Error('رمز عبور فقط می‌تواند شامل حروف انگلیسی، اعداد و نمادهای انگلیسی باشد.');
+          }
+        }
         if (registering && document.getElementById('password').value !== document.getElementById('registerConfirm').value) {
           throw new Error('رمز عبور و تکرار آن یکسان نیستند.');
         }
@@ -871,6 +884,8 @@
         showPage('profile');
       } catch (failure) {
         error.textContent = failure.message;
+        error.classList.remove('is-success');
+        document.getElementById('loginNoticeIcon').className = 'fa-solid fa-triangle-exclamation';
         error.classList.remove('hidden');
       } finally {
         authBusy = false;
