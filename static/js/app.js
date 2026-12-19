@@ -267,27 +267,53 @@
       const container = document.getElementById('featuredProductsGrid');
       if (!container) return;
 
+      const heroProduct = PRODUCTS[FEATURED_PRODUCT_KEYS[0]];
+      if (heroProduct) {
+        const heroImage = document.querySelector('[data-home-featured-image]');
+        const heroTitle = document.querySelector('[data-home-featured-title]');
+        const heroArt = document.querySelector('.mirass-hero-art');
+        if (heroImage && heroProduct.primaryImg) {
+          heroImage.src = heroProduct.primaryImg;
+          heroImage.alt = escapeHtml(heroProduct.title || 'اثر منتخب میراث');
+        }
+        if (heroTitle) heroTitle.textContent = heroProduct.title || 'اثر منتخب مزایده';
+        if (heroArt) {
+          heroArt.setAttribute('role', 'button');
+          heroArt.setAttribute('tabindex', '0');
+          heroArt.setAttribute('aria-label', 'مشاهده اثر منتخب');
+          heroArt.addEventListener('click', () => showProduct(FEATURED_PRODUCT_KEYS[0]));
+          heroArt.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              showProduct(FEATURED_PRODUCT_KEYS[0]);
+            }
+          });
+        }
+      }
+
       const featuredProducts = FEATURED_PRODUCT_KEYS
         .map((key) => [key, PRODUCTS[key]])
         .filter(([, product]) => product && product.listing?.featured);
 
       container.innerHTML = featuredProducts.map(([key, product]) => {
         const featured = product.listing.featured;
+        const currentPrice = Number(product.currentBid) || Number(product.basePrice) || 0;
+        const hasBids = Array.isArray(product.bids) && product.bids.length > 0;
         return `
-          <article data-featured-product="${escapeHtml(key)}" class="bg-neutral-card border border-gold/25 rounded-2xl overflow-hidden hover:border-gold/80 transition-all duration-300 group cursor-pointer shadow-xl">
-            <div class="relative h-64 overflow-hidden bg-black/60">
-              <img src="${escapeHtml(product.primaryImg)}" alt="${escapeHtml(product.title)}" class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700">
-              <span class="absolute top-4 right-4 bg-black/80 backdrop-blur-md border border-gold/40 text-gold text-xs px-3 py-1 rounded-full font-bold">${escapeHtml(featured.tag)}</span>
-              <div class="absolute bottom-3 left-3 bg-neutral-900/90 backdrop-blur-md px-3 py-1 rounded-lg border border-white/10 text-xs text-emerald font-mono font-bold">
-                آخرین پیشنهاد: ${formatProductPrice(product.currentBid)} تومان
-              </div>
+          <article data-featured-product="${escapeHtml(key)}" class="featured-auction-card group cursor-pointer">
+            <div class="featured-auction-image">
+              <img src="${escapeHtml(product.primaryImg)}" alt="${escapeHtml(product.title)}" loading="lazy">
+              <span class="featured-auction-tag">${escapeHtml(featured.tag)}</span>
+              <span class="featured-auction-price">${hasBids ? 'آخرین پیشنهاد' : 'قیمت پایه'} <strong>${formatProductPrice(currentPrice)} تومان</strong></span>
+              <span class="featured-auction-view"><i class="fa-solid fa-arrow-left"></i></span>
             </div>
-            <div class="p-6">
-              <h4 class="text-lg font-bold text-white group-hover:text-gold transition-colors mb-2">${escapeHtml(product.title)}</h4>
-              <p class="text-xs text-neutral-400 mb-4 line-clamp-2">${escapeHtml(featured.summary)}</p>
-              <div class="flex items-center justify-between pt-4 border-t border-neutral-border text-xs">
-                <span class="text-neutral-500">${escapeHtml(featured.footer)}</span>
-                <span class="text-gold font-semibold group-hover:translate-x-[-4px] transition-transform">ورود به پیشنهاد <i class="fa-solid fa-chevron-left text-[10px]"></i></span>
+            <div class="featured-auction-body">
+              <div class="featured-auction-kicker"><span>LOT ${escapeHtml(product.lotNumber || '')}</span><span>${hasBids ? 'دارای پیشنهاد' : 'آماده رقابت'}</span></div>
+              <h4>${escapeHtml(product.title)}</h4>
+              <p>${escapeHtml(featured.summary)}</p>
+              <div class="featured-auction-footer">
+                <span>${escapeHtml(featured.footer)}</span>
+                <span>مشاهده اثر <i class="fa-solid fa-chevron-left"></i></span>
               </div>
             </div>
           </article>`;
@@ -308,25 +334,28 @@
         const categories = Array.isArray(listing.categories)
           ? listing.categories.map((category) => `category-${category}`).join(' ')
           : '';
+        const currentPrice = Number(product.currentBid) || Number(product.basePrice) || 0;
+        const hasBids = Array.isArray(product.bids) && product.bids.length > 0;
         return `
-          <article class="catalog-item tilt-card ${categories} bg-neutral-card border border-gold/25 rounded-2xl overflow-hidden hover:border-gold/80 transition duration-300 group shadow-xl relative">
-            <div data-product-details="${escapeHtml(key)}" class="relative h-64 overflow-hidden cursor-pointer" title="مشاهده شناسنامه و تصاویر کالا">
+          <article class="catalog-item mirass-auction-card tilt-card ${categories} group relative" data-catalog-card="${escapeHtml(key)}">
+            <div data-product-details="${escapeHtml(key)}" class="mirass-auction-image cursor-pointer" title="مشاهده شناسنامه و تصاویر کالا">
               <div class="laser-scan-beam"></div>
-              <img src="${escapeHtml(product.primaryImg)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="${escapeHtml(product.title)}">
-              ${product.imagePlaceholder ? '<span class="absolute bottom-3 right-3 bg-black/80 px-2.5 py-1 rounded-lg text-[10px] text-gold">جایگاه عکس نمونه</span>' : ''}
-              <div class="absolute top-3 right-3 bg-black/80 px-3 py-1 rounded-full text-[11px] text-gold font-bold border border-gold/30">${escapeHtml(listing.tag || product.lotNumber)}</div>
-               <div data-auction-countdown="${escapeHtml(key)}" class="absolute bottom-3 left-3 bg-black/80 px-2.5 py-1 rounded-lg text-xs text-neutral-300 font-mono">${escapeHtml(listing.remainingTime || '')}</div>
+              <img src="${escapeHtml(product.primaryImg)}" loading="lazy" alt="${escapeHtml(product.title)}">
+              ${product.imagePlaceholder ? '<span class="auction-placeholder-badge">جایگاه عکس نمونه</span>' : ''}
+              <span class="auction-lot-badge">${escapeHtml(listing.tag || product.lotNumber)}</span>
+              <span data-auction-countdown="${escapeHtml(key)}" class="auction-countdown-badge"><i class="fa-regular fa-clock"></i> ${escapeHtml(listing.remainingTime || 'در انتظار زمان‌بندی')}</span>
             </div>
-            <div class="p-6">
-              <h3 data-product-details="${escapeHtml(key)}" class="text-xl font-bold text-white group-hover:text-gold transition-colors mb-2 cursor-pointer">${escapeHtml(product.title)}</h3>
-              <p class="text-xs text-neutral-400 mb-4">${escapeHtml(listing.summary || product.expertNote || '')}</p>
-              <div class="bg-black/40 p-3 rounded-xl border border-white/5 mb-5 flex justify-between items-center">
-                <span class="text-xs text-neutral-400">${product.imagePlaceholder ? 'وضعیت:' : product.bids?.length ? 'آخرین پیشنهاد:' : 'قیمت پایه:'}</span>
-                <span class="text-emerald font-bold font-mono text-base">${formatProductPrice(product.basePrice)} تومان</span>
+            <div class="mirass-auction-body">
+              <div class="mirass-auction-meta"><span>شناسه لات</span><strong>${escapeHtml(product.lotNumber || '—')}</strong></div>
+              <h3 data-product-details="${escapeHtml(key)}" class="mirass-auction-title cursor-pointer">${escapeHtml(product.title)}</h3>
+              <p class="mirass-auction-summary">${escapeHtml(listing.summary || product.expertNote || '')}</p>
+              <div class="mirass-auction-price">
+                <span>${hasBids ? 'آخرین پیشنهاد ثبت‌شده' : 'قیمت پایه'}</span>
+                <strong>${formatProductPrice(currentPrice)} <small>تومان</small></strong>
               </div>
-              <div class="flex gap-2">
-                <button data-product-details="${escapeHtml(key)}" class="flex-1 bg-neutral-surface hover:bg-neutral-800 border border-gold/40 text-gold py-2.5 rounded-xl text-xs font-bold transition">شناسنامه کالا</button>
-                <button data-product-bid="${escapeHtml(key)}" class="flex-1 bg-gold hover:bg-gold-light text-black py-2.5 rounded-xl text-xs font-extrabold transition">ثبت پیشنهاد</button>
+              <div class="mirass-auction-actions">
+                <button data-product-details="${escapeHtml(key)}" class="mirass-button-outline">شناسنامه اثر</button>
+                <button data-product-bid="${escapeHtml(key)}" class="mirass-button-primary"><i class="fa-solid fa-gavel"></i> پیشنهاد قیمت</button>
               </div>
             </div>
           </article>`;
@@ -336,7 +365,7 @@
       if (allFilter) allFilter.textContent = `همه آثار (${products.length.toLocaleString('fa-IR')})`;
       filterCatalog(document.getElementById('catalogCategorySelect')?.value || 'all');
       const productCountSummary = document.getElementById('productCountSummary');
-      if (productCountSummary) productCountSummary.textContent = `${products.length.toLocaleString('fa-IR')} لات`;
+      if (productCountSummary) productCountSummary.textContent = `${products.length.toLocaleString('fa-IR')}`;
 
       container.querySelectorAll('[data-product-details]').forEach((element) => {
         element.addEventListener('click', (event) => {
