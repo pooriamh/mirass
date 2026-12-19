@@ -1259,3 +1259,91 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (prefers-reduced-motion:reduce) {
   .diamond-model-glint { animation:none; }
 }
+
+
+/* ==========================================================================
+   MIRASS UX RESEARCH & DESIGN PAGE
+   ========================================================================== */
+.ux-page { color:#e8e4da; padding-bottom:3rem; }
+.ux-hero { position:relative; isolation:isolate; overflow:hidden; min-height:490px; padding:clamp(2rem,6vw,5.5rem); border:1px solid #9c762f55; border-radius:30px; background:radial-gradient(ellipse at 18% 20%,#9c762f22,transparent 42%),linear-gradient(135deg,#15130f 0%,#090909 58%,#17130c 100%); box-shadow:0 28px 80px #0008; }
+.ux-hero:after { content:""; position:absolute; inset:0; z-index:-1; opacity:.14; background-image:linear-gradient(#9c762f22 1px,transparent 1px),linear-gradient(90deg,#9c762f22 1px,transparent 1px); background-size:48px 48px; mask-image:linear-gradient(90deg,black,transparent 85%); }
+.ux-hero-orbit { position:absolute; z-index:-1; width:390px; height:390px; border:1px solid #9c762f38; border-radius:50%; left:-90px; top:40px; box-shadow:0 0 0 35px #9c762f0a,0 0 0 75px #9c762f08,0 0 100px #9c762f16; }
+.ux-kicker,.ux-index { display:inline-flex; align-items:center; gap:10px; color:#c6a45c; font:600 10px/1.5 'Cinzel',serif; letter-spacing:.2em; }
+.ux-kicker span { width:7px; height:7px; border-radius:50%; background:#c5a052; box-shadow:0 0 12px #c5a052; }
+.ux-overline { margin-top:48px; color:#c5a052; font-size:13px; }
+.ux-hero h1 { margin-top:12px; color:#f7f2e7; font-size:clamp(2.6rem,6vw,5rem); font-weight:800; line-height:1.28; letter-spacing:-.04em; }
+.ux-hero h1 em,.ux-section-heading h2 em,.ux-closing h2 em { color:#c09a4b; font-style:normal; }
+.ux-hero-description { max-width:650px; margin-top:18px; color:#b6b0a4; font-size:14px; line-height:2.2; }
+.ux-hero-stats { display:flex; flex-wrap:wrap; gap:36px; margin-top:34px; }
+.ux-hero-stats div { display:flex; flex-direction:column; gap:3px; }
+.ux-hero-stats strong { color:#e4c477; font:700 28px 'Cinzel',serif; }
+.ux-hero-stats span { color:#898276; font-size:11px; }
+.ux-scroll-link { display:inline-flex; align-items:center; gap:12px; margin-top:36px; color:#d5b66e; font-size:12px; }
+.ux-scroll-link i { animation:uxNudge 1.8s infinite; }
+@keyframes uxNudge { 0%,100%{transform:translateY(0)}50%{transform:translateY(5px)} }
+.ux-section-heading { max-width:760px; margin:92px auto 34px; text-align:center; scroll-margin-top:110px; }
+.ux-section-heading h2 { margin-top:14px; color:#f2eee5; font-size:clamp(1.7rem,3.8vw,2.7rem); font-weight:800; }
+.ux-section-heading>p { margin:13px auto 0; color:#99948a; font-size:13px; line-height:2.1; }
+.ux-persona-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:stretch; }
+.ux-persona-card { overflow:hidden; border:1px solid #9c762f38; border-radius:22px; background:linear-gradient(160deg,#171613,#0d0d0d 62%); box-shadow:0 16px 42px #0005; transition:transform .3s,border-color .3s; }
+.ux-persona-card:hover { transform:translateY(-5px); border-color:#b08b45a0; }
+.ux-persona-top { display:flex; justify-content:space-between; gap:8px; padding:17px 18px 13px; color:#c4a15b; font:600 9px 'Cinzel',serif; letter-spacing:.1em; }
+.ux-persona-type { color:#82775e; text-align:left; }
+.ux-persona-photo { display:block; width:100%; height:230px; object-fit:cover; object-position:center 35%; filter:saturate(.72); }
+.ux-persona-body { padding:21px; }
+.ux-persona-body h3 { color:#f1e8d5; font-size:23px; font-weight:800; }
+.ux-persona-role { margin-top:3px; color:#c2a15d; font-size:12px; }
+.ux-persona-about { min-height:54px; margin-top:12px; color:#aaa397; font-size:11px; line-height:1.9; }
+.ux-tech { margin:17px 0 23px; color:#aaa397; font-size:10px; }
+.ux-tech strong { float:left; color:#d6b66f; }
+.ux-tech>div { clear:both; height:4px; margin-top:10px; overflow:hidden; border-radius:10px; background:#ffffff12; }
+.ux-tech>div i { display:block; height:100%; border-radius:10px; background:linear-gradient(90deg,#80602a,#d5b36b); }
+.ux-persona-block { margin-top:19px; }
+.ux-persona-block h4 { display:flex; align-items:center; gap:8px; color:#d7b86f; font-size:12px; font-weight:700; }
+.ux-persona-block h4:before { content:""; width:15px; height:1px; background:#9c762f; }
+.ux-persona-block ul { margin-top:9px; padding-right:17px; color:#aaa59a; font-size:11px; line-height:2; list-style:disc; }
+.ux-persona-block p { margin-top:8px; color:#aaa59a; font-size:11px; line-height:2; }
+.ux-persona-body blockquote { margin-top:22px; padding:13px 15px; border-right:2px solid #a7833d; border-radius:0 10px 10px 0; background:#9c762f12; color:#e0d1ad; font-size:12px; line-height:2; }
+.ux-scenario { margin-top:18px; padding:14px; border:1px solid #ffffff12; border-radius:13px; background:#ffffff06; }
+.ux-scenario b { color:#d2ae63; font-size:11px; }
+.ux-scenario b i { margin-left:6px; }
+.ux-scenario p { margin-top:7px; color:#aaa59a; font-size:11px; line-height:2; }
+.ux-research-note { display:flex; align-items:flex-start; gap:13px; margin-top:22px; padding:17px 20px; border:1px solid #9c762f45; border-radius:15px; background:#9c762f0c; }
+.ux-research-note i { margin-top:3px; color:#c5a052; }
+.ux-research-note p { color:#aaa397; font-size:11px; line-height:2; }
+.ux-research-note strong { color:#e0c47e; }
+.ux-journey-heading { margin-top:100px; }
+.ux-journey-tabs { display:flex; justify-content:center; flex-wrap:wrap; gap:9px; margin-bottom:18px; }
+.ux-journey-tabs button { padding:11px 17px; border:1px solid #ffffff1a; border-radius:999px; color:#aaa397; background:#111; font-size:11px; transition:.2s; }
+.ux-journey-tabs button:hover,.ux-journey-tabs button.is-active { border-color:#a7833d; color:#f0d18a; background:#9c762f20; }
+.ux-journey-panel { padding:22px; border:1px solid #9c762f38; border-radius:22px; background:linear-gradient(145deg,#15130f,#0c0c0c); }
+.ux-journey-panel[hidden] { display:none!important; }
+.ux-journey-intro { margin-bottom:20px; }
+.ux-journey-intro>span { color:#c4a15b; font:600 9px 'Cinzel',serif; letter-spacing:.16em; }
+.ux-journey-intro h3 { margin-top:8px; color:#f0e9da; font-size:19px; font-weight:700; }
+.ux-journey-intro p { margin-top:5px; color:#938d81; font-size:11px; }
+.ux-journey-scroll { overflow-x:auto; padding-bottom:8px; }
+.ux-journey-grid { display:grid; grid-template-columns:repeat(5,minmax(205px,1fr)); gap:10px; min-width:1065px; }
+.ux-journey-stage { position:relative; padding:17px 14px; border:1px solid #ffffff14; border-radius:14px; background:#ffffff05; }
+.ux-stage-no { display:inline-grid; width:29px; height:29px; place-items:center; border-radius:9px; color:#d9b96f; background:#9c762f22; font-size:11px; }
+.ux-journey-stage h4 { margin-top:12px; color:#eee5d3; font-size:14px; font-weight:700; }
+.ux-journey-stage>small { display:block; min-height:32px; margin-top:3px; color:#827b70; font-size:10px; }
+.ux-journey-stage>b { display:block; margin-top:13px; color:#c4a15b; font-size:10px; }
+.ux-journey-stage>p { margin-top:4px; color:#aaa397; font-size:10px; line-height:1.9; }
+.ux-journey-stage .ux-feeling { display:block; margin-top:5px; color:#e0c17a; font-size:10px; letter-spacing:.04em; }
+.ux-decisions-heading { margin-top:100px; }
+.ux-decision-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.ux-decision-grid article { position:relative; min-height:230px; padding:23px 20px; border:1px solid #9c762f38; border-radius:18px; background:linear-gradient(145deg,#171613,#0d0d0d); }
+.ux-decision-grid article>span { position:absolute; left:17px; top:16px; color:#806b43; font:600 10px 'Cinzel',serif; }
+.ux-decision-grid article>i { display:grid; width:43px; height:43px; place-items:center; border:1px solid #9c762f55; border-radius:13px; color:#d2ae63; background:#9c762f15; font-size:17px; }
+.ux-decision-grid h3 { margin-top:18px; color:#eee5d3; font-size:14px; font-weight:700; }
+.ux-decision-grid p { margin-top:8px; color:#aaa397; font-size:11px; line-height:2; }
+.ux-decision-grid small { display:block; margin-top:13px; color:#c4a15b; font-size:9px; }
+.ux-closing { position:relative; overflow:hidden; margin-top:90px; padding:clamp(30px,6vw,65px); border:1px solid #9c762f55; border-radius:25px; text-align:center; background:radial-gradient(ellipse at 50% 120%,#9c762f25,transparent 60%),#10100e; }
+.ux-closing h2 { margin-top:18px; color:#f1e9d8; font-size:clamp(1.8rem,4vw,3.2rem); font-weight:800; line-height:1.5; }
+.ux-closing p { max-width:650px; margin:13px auto 0; color:#aaa397; font-size:12px; line-height:2.2; }
+.ux-closing button { margin-top:25px; padding:12px 20px; border:1px solid #a7833d; border-radius:999px; color:#e5c77e; background:#9c762f18; font-size:11px; transition:.2s; }
+.ux-closing button:hover { color:#090909; background:#c5a052; }
+@media(max-width:1050px) { .ux-persona-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .ux-persona-card:last-child { grid-column:1/-1; max-width:calc(50% - 9px); justify-self:center; } .ux-decision-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:640px) { .ux-hero { min-height:0; padding:28px 22px; border-radius:22px; } .ux-overline { margin-top:32px; } .ux-hero-stats { gap:22px; } .ux-hero-stats strong { font-size:23px; } .ux-section-heading { margin-top:65px; } .ux-persona-grid { grid-template-columns:1fr; } .ux-persona-card:last-child { grid-column:auto; max-width:none; } .ux-persona-photo { height:250px; } .ux-journey-panel { padding:15px; } .ux-journey-tabs { justify-content:stretch; } .ux-journey-tabs button { flex:1 1 100%; } .ux-decision-grid { grid-template-columns:1fr; } .ux-closing { margin-top:60px; } }
+@media(prefers-reduced-motion:reduce) { .ux-scroll-link i { animation:none; } .ux-persona-card { transition:none; } }
