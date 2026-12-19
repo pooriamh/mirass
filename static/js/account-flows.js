@@ -5,6 +5,18 @@ let phoneBusy = false;
 let phoneTimer = null;
 let phoneExpiry = 0;
 let resendAt = 0;
+const PHONE_CHALLENGE_STORAGE_KEY = 'mirass.phoneChallenge';
+
+function savePhoneChallenge(stage = 'code', phone = '') {
+  if (!phoneChallenge) return;
+  sessionStorage.setItem(PHONE_CHALLENGE_STORAGE_KEY, JSON.stringify({
+    challengeId: phoneChallenge, purpose: phonePurpose, phone, stage
+  }));
+}
+
+function clearSavedPhoneChallenge() {
+  sessionStorage.removeItem(PHONE_CHALLENGE_STORAGE_KEY);
+}
 
 function phoneError(message = '') {
   const element = document.getElementById('phoneAuthError');
@@ -23,13 +35,13 @@ function openPhoneFlow(purpose) {
   if (phoneBusy) return;
   phonePurpose = purpose;
   phoneChallenge = null;
+  clearSavedPhoneChallenge();
   clearInterval(phoneTimer);
   showPhoneStep('request');
   document.getElementById('phoneAuthTitle').textContent = purpose === 'phone' ? 'تأیید شماره موبایل' : 'بازیابی رمز عبور';
   document.getElementById('phoneAuthSubtitle').textContent = purpose === 'phone'
     ? 'شمارهٔ جدید را وارد کنید تا با کد تأیید به حسابتان متصل شود.' : 'شمارهٔ تأییدشدهٔ حساب خود را وارد کنید.';
   document.getElementById('phoneAuthSubtitle').removeAttribute('dir');
-  document.getElementById('phoneAuthNotice').classList.add('hidden');
   document.getElementById('recoveryPhone').value = purpose === 'phone' ? currentProfile?.phone || '' : '';
   showPage('phoneAuth');
   document.getElementById('recoveryPhone').focus();
@@ -46,6 +58,7 @@ function updateOtpTimer() {
 function showOtpChallenge(data) {
   phoneChallenge = data.challenge_id;
   phonePurpose = data.purpose;
+  savePhoneChallenge('code', data.phone);
   showPhoneStep('code');
   document.getElementById('phoneAuthTitle').textContent = 'تأیید شماره موبایل';
   document.getElementById('phoneAuthSubtitle').textContent = data.phone;
@@ -102,6 +115,7 @@ async function verifyPhoneCode(event) {
     const data = await accountRequest('otp/verify', 'POST', { challenge_id: phoneChallenge, code });
     clearInterval(phoneTimer);
     if (data.reset_ready) {
+      savePhoneChallenge('reset', document.getElementById('phoneAuthSubtitle').textContent);
       showPhoneStep('reset');
       document.getElementById('phoneAuthTitle').textContent = 'رمز عبور جدید';
       document.getElementById('resetPassword').value = '';
@@ -109,6 +123,7 @@ async function verifyPhoneCode(event) {
       document.getElementById('resetPassword').focus();
     } else {
       phoneChallenge = null;
+      clearSavedPhoneChallenge();
       applyAccount(data.user);
       cancelProfileEdit();
       showPage('profile');
@@ -118,20 +133,30 @@ async function verifyPhoneCode(event) {
 
 async function submitPasswordReset(event) {
   event?.preventDefault();
+  const password = document.getElementById('resetPassword').value;
+  const confirmation = document.getElementById('resetConfirm').value;
+  if (/[^\x21-\x7E]/.test(password) || /[^\x21-\x7E]/.test(confirmation)) {
+    updatePasswordFeedback();
+    return;
+  }
   await withPhoneBusy('resetPasswordButton', async () => {
     const data = await accountRequest('password/reset', 'POST', {
       challenge_id: phoneChallenge,
-      password: document.getElementById('resetPassword').value,
-      confirmation: document.getElementById('resetConfirm').value
+      password,
+      confirmation
     });
     phoneChallenge = null;
+    clearSavedPhoneChallenge();
     applyAccount(null);
     setAuthMode(false);
     document.getElementById('password').value = '';
     document.getElementById('resetPasswordForm').reset();
+    updatePasswordFeedback();
     showPage('login');
     const notice = document.getElementById('loginError');
-    notice.textContent = data.message;
+    document.getElementById('loginErrorMessage').textContent = data.message;
+    document.getElementById('loginNoticeIcon').className = 'fa-solid fa-circle-check';
+    notice.classList.add('is-success');
     notice.classList.remove('hidden');
   });
 }
@@ -140,6 +165,7 @@ function leavePhoneFlow() {
   if (phoneBusy) return;
   clearInterval(phoneTimer);
   phoneChallenge = null;
+  clearSavedPhoneChallenge();
   document.querySelectorAll('[data-otp-digit]').forEach(input => input.value = '');
   document.getElementById('resetPasswordForm').reset();
   showPage(currentProfile ? 'profile' : 'login');
@@ -222,4 +248,57 @@ async function removeProfileAvatar() {
     document.getElementById('avatarStatus').textContent = 'عکس پروفایل حذف شد.';
   } catch (error) { document.getElementById('avatarStatus').textContent = error.message; }
   finally { avatarBusy = false; }
+}
+
+function updatePasswordFeedback() {
+  for (const [inputId, feedbackId] of [
+    ['resetPassword', 'resetPasswordFeedback'],
+    ['resetConfirm', 'resetConfirmFeedback']
+  ]) {
+    const input = document.getElementById(inputId);
+    const feedback = document.getElementById(feedbackId);
+    if (!input || !feedback) continue;
+    const invalid = /[^\\x21-\\x7E]/.test(input.value);
+    feedback.classList.toggle('hidden', !invalid);
+    input.setAttribute('aria-invalid', String(invalid));
+  }
+}
+
+document.addEventListener('input', event => {
+  if (event.target.matches('#resetPassword, #resetConfirm')) updatePasswordFeedback();
+});
+
+function restorePhoneChallengeAfterReload() {
+  let saved;
+  try { saved = JSON.parse(sessionStorage.getItem(PHONE_CHALLENGE_STORAGE_KEY) || 'null'); }
+  catch { clearSavedPhoneChallenge(); return; }
+  if (!saved?.challengeId || !['code', 'reset'].includes(saved.stage)) return;
+
+  phoneChallenge = saved.challengeId;
+  phonePurpose = saved.purpose || 'reset';
+  if (saved.stage === 'reset') {
+    showPhoneStep('reset');
+    document.getElementById('phoneAuthTitle').textContent = 'رمز عبور جدید';
+    document.getElementById('phoneAuthSubtitle').textContent = saved.phone || '';
+    showPage('phoneAuth');
+    return;
+  }
+
+  showPhoneStep('code');
+  document.getElementById('phoneAuthTitle').textContent = 'تأیید شماره موبایل';
+  document.getElementById('phoneAuthSubtitle').textContent = saved.phone || '';
+  document.getElementById('phoneAuthSubtitle').dir = 'ltr';
+  document.querySelectorAll('[data-otp-digit]').forEach(input => input.value = '');
+  // A page refresh restarts the visible two-minute resend countdown.
+  resendAt = Date.now() + 120000;
+  clearInterval(phoneTimer);
+  updateOtpTimer();
+  phoneTimer = setInterval(updateOtpTimer, 1000);
+  showPage('phoneAuth');
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', restorePhoneChallengeAfterReload, { once: true });
+} else {
+  restorePhoneChallengeAfterReload();
 }
