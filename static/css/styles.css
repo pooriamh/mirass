@@ -1227,10 +1227,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   height:560px;
   background:transparent;
   --poster-color: transparent;
-  filter:saturate(1.65) contrast(1.12)
+  filter:brightness(1.12) saturate(2.2) contrast(1.2)
           drop-shadow(0 22px 24px rgba(0,0,0,.58))
-          drop-shadow(0 0 34px rgba(225,174,61,.38))
-          drop-shadow(0 0 84px rgba(212,175,55,.22));
+          drop-shadow(0 0 38px rgba(255,190,55,.58))
+          drop-shadow(0 0 96px rgba(212,160,35,.38));
 }
 .diamond-model-glint {
   position:absolute;
