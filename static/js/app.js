@@ -267,30 +267,6 @@
       const container = document.getElementById('featuredProductsGrid');
       if (!container) return;
 
-      const heroProduct = PRODUCTS[FEATURED_PRODUCT_KEYS[0]];
-      if (heroProduct) {
-        const heroImage = document.querySelector('[data-home-featured-image]');
-        const heroTitle = document.querySelector('[data-home-featured-title]');
-        const heroArt = document.querySelector('.mirass-hero-art');
-        if (heroImage && heroProduct.primaryImg) {
-          heroImage.src = heroProduct.primaryImg;
-          heroImage.alt = escapeHtml(heroProduct.title || 'اثر منتخب میراث');
-        }
-        if (heroTitle) heroTitle.textContent = heroProduct.title || 'اثر منتخب مزایده';
-        if (heroArt) {
-          heroArt.setAttribute('role', 'button');
-          heroArt.setAttribute('tabindex', '0');
-          heroArt.setAttribute('aria-label', 'مشاهده اثر منتخب');
-          heroArt.addEventListener('click', () => showProduct(FEATURED_PRODUCT_KEYS[0]));
-          heroArt.addEventListener('keydown', (event) => {
-            if (event.key === 'Enter' || event.key === ' ') {
-              event.preventDefault();
-              showProduct(FEATURED_PRODUCT_KEYS[0]);
-            }
-          });
-        }
-      }
-
       const featuredProducts = FEATURED_PRODUCT_KEYS
         .map((key) => [key, PRODUCTS[key]])
         .filter(([, product]) => product && product.listing?.featured);
@@ -322,6 +298,44 @@
       container.querySelectorAll('[data-featured-product]').forEach((card) => {
         card.addEventListener('click', () => showProduct(card.dataset.featuredProduct));
       });
+    }
+
+    function renderHomeCategories(categories) {
+      const container = document.getElementById('homeCategoryGrid');
+      if (!container) return;
+      const categoryIcons = ['fa-palette', 'fa-clock', 'fa-coins', 'fa-landmark', 'fa-gem', 'fa-compass', 'fa-cube', 'fa-book-open'];
+      const safeCategories = Array.isArray(categories) ? categories : [];
+      container.innerHTML = safeCategories.map((category, index) => {
+        const id = String(category.id ?? '');
+        const label = String(category.label ?? '');
+        return `
+          <button type="button" class="home-category-card" data-home-category="${escapeHtml(id)}">
+            <span class="home-category-icon"><i class="fa-solid ${categoryIcons[index % categoryIcons.length]}"></i></span>
+            <span class="home-category-label">${escapeHtml(label)}</span>
+            <span class="home-category-action">مشاهده آثار <i class="fa-solid fa-arrow-left"></i></span>
+            <span class="home-category-index">${String(index + 1).padStart(2, '0')}</span>
+          </button>`;
+      }).join('') || '<p class="home-category-loading">در حال حاضر دسته‌بندی‌ای برای نمایش وجود ندارد.</p>';
+
+      container.querySelectorAll('[data-home-category]').forEach((button) => {
+        button.addEventListener('click', () => {
+          showPage('auctions');
+          filterCatalog(button.dataset.homeCategory);
+        });
+      });
+    }
+
+    function renderHomeStats(categories) {
+      const products = Object.values(PRODUCTS);
+      const productCount = products.length;
+      const bidCount = products.reduce((total, product) => total + (Array.isArray(product.bids) ? product.bids.length : 0), 0);
+      const categoryCount = Array.isArray(categories) ? categories.length : 0;
+      const productCountNode = document.getElementById('productCountSummary');
+      const bidCountNode = document.getElementById('homeBidCount');
+      const categoryCountNode = document.getElementById('homeCategoryCount');
+      if (productCountNode) productCountNode.textContent = productCount.toLocaleString('fa-IR');
+      if (bidCountNode) bidCountNode.textContent = bidCount.toLocaleString('fa-IR');
+      if (categoryCountNode) categoryCountNode.textContent = categoryCount.toLocaleString('fa-IR');
     }
 
     function renderCatalogProducts() {
@@ -394,6 +408,8 @@
         PRODUCTS = payload.products;
         initializeAuctionCountdowns();
         renderCategoryFilters(valuationSchema.categories);
+        renderHomeCategories(valuationSchema.categories);
+        renderHomeStats(valuationSchema.categories);
         renderValuationAdvancedFields(valuationSchema);
         renderFeaturedProducts();
         renderCatalogProducts();
