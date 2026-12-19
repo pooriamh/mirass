@@ -226,25 +226,49 @@
                 viewer?.addEventListener('load', applyGoldFinish);
                 if (viewer?.loaded) applyGoldFinish();
 
-                // Keep the camera fixed and rotate the model around its X axis.
+                // Read the latest setup saved from the diamond lab; fall back to defaults.
                 if (viewer) {
-                  const baseX = 2;
-                  const baseY = -1;
-                  const baseZ = -1;
-                  const degreesPerSecond = 3;
+                  const defaults = {
+                    modelRotationDegrees: { x: 2, y: -1, z: -1 },
+                    spin: { axis: 'x', speedDegreesPerSecond: 3, direction: 'positive' },
+                    camera: { position: { x: 0, y: 0.65, z: 4.7 }, target: { x: 0, y: 0, z: 0 } }
+                  };
+                  let setup = defaults;
+                  try {
+                    setup = { ...defaults, ...(JSON.parse(localStorage.getItem('mirassDiamondSetup') || 'null') || {}) };
+                    setup.modelRotationDegrees = { ...defaults.modelRotationDegrees, ...(setup.modelRotationDegrees || {}) };
+                    setup.spin = { ...defaults.spin, ...(setup.spin || {}) };
+                    setup.camera = { ...defaults.camera, ...(setup.camera || {}) };
+                    setup.camera.position = { ...defaults.camera.position, ...(setup.camera.position || {}) };
+                    setup.camera.target = { ...defaults.camera.target, ...(setup.camera.target || {}) };
+                  } catch (e) { setup = defaults; }
+
+                  const { x, y, z } = setup.modelRotationDegrees;
+                  const axis = ['x', 'y', 'z'].includes(setup.spin.axis) ? setup.spin.axis : 'x';
+                  const speed = Math.max(0, Number(setup.spin.speedDegreesPerSecond) || 0);
+                  const direction = setup.spin.direction === 'negative' ? -1 : 1;
+                  const camera = setup.camera.position;
+                  const radius = Math.hypot(camera.x, camera.y, camera.z) || 4.7;
+                  const theta = Math.atan2(camera.x, camera.z) * 180 / Math.PI;
+                  const phi = Math.acos(Math.max(-1, Math.min(1, camera.y / radius))) * 180 / Math.PI;
+                  viewer.cameraTarget = `${setup.camera.target.x}m ${setup.camera.target.y}m ${setup.camera.target.z}m`;
+                  viewer.cameraOrbit = `${theta}deg ${phi}deg ${radius}m`;
+
+                  const base = { x, y, z };
                   let previousTime = 0;
-                  let currentX = baseX;
+                  let angle = base[axis];
 
                   const spinDiamond = (time) => {
                     if (!previousTime) previousTime = time;
                     const deltaSeconds = Math.min((time - previousTime) / 1000, 0.05);
                     previousTime = time;
-                    currentX = (currentX + degreesPerSecond * deltaSeconds) % 360;
-                    viewer.orientation = `${currentX}deg ${baseY}deg ${baseZ}deg`;
+                    angle = (angle + speed * direction * deltaSeconds) % 360;
+                    const current = { ...base, [axis]: angle };
+                    viewer.orientation = `${current.x}deg ${current.y}deg ${current.z}deg`;
                     requestAnimationFrame(spinDiamond);
                   };
 
-                  viewer.orientation = `${baseX}deg ${baseY}deg ${baseZ}deg`;
+                  viewer.orientation = `${x}deg ${y}deg ${z}deg`;
                   requestAnimationFrame(spinDiamond);
                 }
               })();
