@@ -322,7 +322,7 @@ async function uploadProfileAvatar(input) {
   } finally {
     URL.revokeObjectURL(previewUrl);
     avatarBusy = false;
-    input.disabled = false;
+    input.disabled = !document.querySelector('.profile-avatar')?.classList.contains('is-editing');
     input.value = '';
   }
 }
