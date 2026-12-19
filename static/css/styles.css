@@ -1220,7 +1220,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 .mirass-diamond-model {
   display:block;
-  width:100%;
+  width:min(620px, 70vw) !important;
   max-width:620px;
   min-width:0;
   justify-self:stretch;
