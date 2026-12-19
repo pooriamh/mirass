@@ -258,7 +258,7 @@ def reset_password():
         return jsonify(error='اطلاعات معتبر نیست.'), 400
     password, confirmation = data.get('password'), data.get('confirmation')
     if not isinstance(password, str) or not 8 <= len(password) <= 128:
-        return jsonify(error='رمز عبور باید بین ۸ تا ۱۲۸ نویسه باشد.'), 400
+        return jsonify(error='رمز عبور باید حداقل 8 کاراکتر باشد.'), 400
     if password != confirmation:
         return jsonify(error='تکرار رمز عبور یکسان نیست.'), 400
     password_hash = generate_password_hash(password)
