@@ -200,7 +200,7 @@
               disable-zoom
               interaction-prompt="none"
               shadow-intensity="1.6"
-              exposure="2.15"
+              exposure="2.05"
               environment-image="neutral"
               tone-mapping="commerce"
               style="--poster-color: transparent;">
@@ -214,8 +214,8 @@
                   material.setAlphaMode('OPAQUE');
                   const pbr = material.pbrMetallicRoughness;
                   pbr.setBaseColorFactor("#9C762F");
-                  pbr.setMetallicFactor(0.96);
-                  pbr.setRoughnessFactor(0.12);
+                  pbr.setMetallicFactor(0.91);
+                  pbr.setRoughnessFactor(0.16);
                 };
                 viewer?.addEventListener('load', applyGoldFinish);
                 if (viewer?.loaded) applyGoldFinish();
