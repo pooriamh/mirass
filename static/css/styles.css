@@ -902,3 +902,66 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (prefers-reduced-motion: reduce) {
   .home-category-card,.home-text-link { transition:none !important; }
 }
+
+
+/* MIRASS hero: a single floating animated golden sphere */
+.mirass-brand-visual {
+  position:relative; isolation:isolate; display:grid; place-items:center;
+  width:100%; max-width:500px; min-height:440px; justify-self:center;
+  overflow:visible; padding:0; border:0; border-radius:0;
+  background:transparent; box-shadow:none;
+}
+.mirass-brand-visual::before,.mirass-brand-visual::after { display:none; }
+.brand-architecture {
+  position:relative; display:grid; place-items:center; width:100%; min-height:440px;
+  overflow:visible; perspective:1000px;
+}
+.brand-orb {
+  position:relative; z-index:2; top:auto; width:clamp(190px,27vw,280px); aspect-ratio:1;
+  border-radius:50%; transform-style:preserve-3d; overflow:hidden;
+  background:
+    radial-gradient(ellipse at 29% 21%,rgba(255,255,235,.98) 0%,rgba(255,239,181,.86) 3%,transparent 17%),
+    radial-gradient(ellipse at 34% 29%,#f8df91 0%,#d7ad4d 17%,#9d7024 38%,#51380f 58%,#17110a 77%,#050506 100%);
+  box-shadow:
+    inset -28px -24px 48px rgba(0,0,0,.82),
+    inset 12px 10px 24px rgba(255,241,190,.34),
+    0 0 24px rgba(235,194,82,.35),
+    0 0 75px rgba(212,175,55,.24),
+    0 0 150px rgba(212,175,55,.12);
+  animation:mirass-orb-float 6s ease-in-out infinite,mirass-orb-turn 18s linear infinite;
+  will-change:transform,filter;
+}
+.brand-orb::before {
+  content:""; position:absolute; inset:-18%; border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 22%,rgba(255,244,197,.05) 30%,rgba(255,236,163,.72) 39%,rgba(255,255,235,.12) 44%,transparent 53% 74%,rgba(212,175,55,.22) 82%,transparent 91%);
+  mix-blend-mode:screen; filter:blur(8px);
+  animation:mirass-orb-sheen 9s linear infinite;
+}
+.brand-orb::after {
+  content:""; position:absolute; inset:3%; border-radius:50%;
+  background:linear-gradient(112deg,transparent 27%,rgba(255,249,218,.04) 39%,rgba(255,239,179,.62) 47%,rgba(255,255,240,.12) 51%,transparent 61%);
+  filter:blur(5px); transform:translateX(-130%) rotate(12deg);
+  animation:mirass-orb-glint 5.5s ease-in-out infinite;
+}
+@keyframes mirass-orb-float {
+  0%,100% { transform:translate3d(0,8px,0) rotate(-5deg) scale(1); }
+  50% { transform:translate3d(0,-16px,0) rotate(5deg) scale(1.035); }
+}
+@keyframes mirass-orb-turn {
+  0% { filter:hue-rotate(0deg) brightness(1); }
+  50% { filter:hue-rotate(-8deg) brightness(1.13); }
+  100% { filter:hue-rotate(0deg) brightness(1); }
+}
+@keyframes mirass-orb-sheen { to { transform:rotate(360deg); } }
+@keyframes mirass-orb-glint {
+  0%,12% { transform:translateX(-130%) rotate(12deg); opacity:0; }
+  25% { opacity:.9; }
+  48%,100% { transform:translateX(130%) rotate(12deg); opacity:0; }
+}
+@media (max-width:700px) {
+  .mirass-brand-visual,.brand-architecture { min-height:340px; }
+  .brand-orb { width:clamp(175px,55vw,235px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .brand-orb,.brand-orb::before,.brand-orb::after { animation:none !important; }
+}
