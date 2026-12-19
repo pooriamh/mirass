@@ -371,7 +371,7 @@ function updateUsernameFeedback() {
 document.addEventListener('beforeinput', event => {
   const input = event.target;
   if (!input.matches(`${AUTH_TEXT_INPUTS}, ${AUTH_PASSWORD_INPUTS}`) || !event.data) return;
-  const allowed = input.matches(AUTH_TEXT_INPUTS) ? /^[A-Za-z0-9_]+$/ : /^[A-Za-z0-9!@#$%^&*()_+\\-=.?]+$/;
+  const allowed = input.matches(AUTH_TEXT_INPUTS) ? /^[A-Za-z0-9_]+$/ : /^[A-Za-z0-9!@#$%^&*()_+=.?-]+$/;
   if (!allowed.test(event.data)) {
     event.preventDefault();
     showAuthInputFeedback(input);
@@ -382,7 +382,7 @@ document.addEventListener('paste', event => {
   const input = event.target;
   if (!input.matches(`${AUTH_TEXT_INPUTS}, ${AUTH_PASSWORD_INPUTS}`)) return;
   const pasted = event.clipboardData.getData('text');
-  const allowed = input.matches(AUTH_TEXT_INPUTS) ? /^[A-Za-z0-9_]*$/ : /^[A-Za-z0-9!@#$%^&*()_+\\-=.?]*$/;
+  const allowed = input.matches(AUTH_TEXT_INPUTS) ? /^[A-Za-z0-9_]*$/ : /^[A-Za-z0-9!@#$%^&*()_+=.?-]*$/;
   if (!allowed.test(pasted)) {
     event.preventDefault();
     showAuthInputFeedback(input);
@@ -395,11 +395,15 @@ document.addEventListener('input', event => {
     input.value = input.value.replace(/[^A-Za-z0-9_]/g, '');
     updateUsernameFeedback();
   }
+  let blockedPasswordCharacter = false;
   if (input.matches(AUTH_PASSWORD_INPUTS)) {
-    input.value = input.value.replace(/[^A-Za-z0-9!@#$%^&*()_+\\-=.?]/g, '');
+    const cleaned = input.value.replace(/[^A-Za-z0-9!@#$%^&*()_+=.?-]/g, '');
+    blockedPasswordCharacter = cleaned !== input.value;
+    input.value = cleaned;
   }
   if (input.matches('#resetPassword, #resetConfirm')) updatePasswordFeedback();
   if (input.matches('#password, #registerConfirm')) updateRegistrationPasswordFeedback();
+  if (blockedPasswordCharacter) showAuthInputFeedback(input);
 });
 
 function restorePhoneChallengeAfterReload() {
