@@ -245,9 +245,9 @@ def verify_otp():
     if row['purpose'] == 'reset':
         session['reset_challenge'] = row['id']
         return jsonify(reset_ready=True)
-    if row['purpose'] == 'register':
-        begin_session(user_id)
     session.pop('phone_challenge', None)
+    if row['purpose'] == 'register':
+        return jsonify(registration_verified=True)
     return jsonify(user=public_user(current_user()), csrf_token=csrf_token())
 
 
