@@ -106,7 +106,7 @@ document.getElementById('phoneAuthSubtitle').textContent =
   `کد تأیید ارسال‌شده به ${data.phone}`;
   document.getElementById('phoneAuthSubtitle').dir = 'ltr';
   document.querySelectorAll('[data-otp-digit]').forEach(input => input.value = '');
-  resendAt = Date.now() + data.resend_in * 1000;
+  resendAt = Date.now() + 120000; // Display a fixed two-minute demo countdown.
   clearInterval(phoneTimer);
   updateOtpTimer();
   phoneTimer = setInterval(updateOtpTimer, 1000);
@@ -339,9 +339,57 @@ function updateRegistrationPasswordFeedback() {
   }
 }
 
+const USERNAME_ALLOWED_PATTERN = /^[A-Za-z0-9_]*$/;
+const AUTH_TEXT_INPUTS = '#username';
+const AUTH_PASSWORD_INPUTS = '#password, #registerConfirm, #resetPassword, #resetConfirm';
+
+function updateUsernameFeedback() {
+  const input = document.getElementById('username');
+  const feedback = document.getElementById('usernameFeedback');
+  if (!input || !feedback) return;
+  const invalid = !USERNAME_ALLOWED_PATTERN.test(input.value);
+  feedback.classList.toggle('hidden', !invalid);
+  input.setAttribute('aria-invalid', String(invalid));
+}
+
+// Block disallowed characters before insertion (typing, IME and drop), and
+// sanitize as a fallback for browsers/input methods that bypass beforeinput.
+document.addEventListener('beforeinput', event => {
+  const input = event.target;
+  if (!input.matches(`${AUTH_TEXT_INPUTS}, ${AUTH_PASSWORD_INPUTS}`) || !event.data) return;
+  const allowed = input.matches(AUTH_TEXT_INPUTS) ? /^[A-Za-z0-9_]+$/ : /^[A-Za-z0-9!@#$%^&*()_+\\-=.?]+$/;
+  if (!allowed.test(event.data)) {
+    event.preventDefault();
+    if (input.matches(AUTH_TEXT_INPUTS)) updateUsernameFeedback();
+    else if (input.id.startsWith('reset')) updatePasswordFeedback();
+    else updateRegistrationPasswordFeedback();
+  }
+});
+
+document.addEventListener('paste', event => {
+  const input = event.target;
+  if (!input.matches(`${AUTH_TEXT_INPUTS}, ${AUTH_PASSWORD_INPUTS}`)) return;
+  const pasted = event.clipboardData.getData('text');
+  const allowed = input.matches(AUTH_TEXT_INPUTS) ? /^[A-Za-z0-9_]*$/ : /^[A-Za-z0-9!@#$%^&*()_+\\-=.?]*$/;
+  if (!allowed.test(pasted)) {
+    event.preventDefault();
+    if (input.matches(AUTH_TEXT_INPUTS)) updateUsernameFeedback();
+    else if (input.id.startsWith('reset')) updatePasswordFeedback();
+    else updateRegistrationPasswordFeedback();
+  }
+});
+
 document.addEventListener('input', event => {
-  if (event.target.matches('#resetPassword, #resetConfirm')) updatePasswordFeedback();
-  if (event.target.matches('#password, #registerConfirm')) updateRegistrationPasswordFeedback();
+  const input = event.target;
+  if (input.matches(AUTH_TEXT_INPUTS)) {
+    input.value = input.value.replace(/[^A-Za-z0-9_]/g, '');
+    updateUsernameFeedback();
+  }
+  if (input.matches(AUTH_PASSWORD_INPUTS)) {
+    input.value = input.value.replace(/[^A-Za-z0-9!@#$%^&*()_+\\-=.?]/g, '');
+  }
+  if (input.matches('#resetPassword, #resetConfirm')) updatePasswordFeedback();
+  if (input.matches('#password, #registerConfirm')) updateRegistrationPasswordFeedback();
 });
 
 function restorePhoneChallengeAfterReload() {
