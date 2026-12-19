@@ -218,11 +218,15 @@
                 const applyGoldFinish = () => {
                   const material = viewer?.model?.materials?.[0];
                   if (!material) return;
+                  let finish = { color: "#9C762F", metal: 91, rough: 16, exposure: 2.05, glow: 67 };
+                  try { finish = { ...finish, ...(JSON.parse(localStorage.getItem('mirassDiamondFinish') || 'null') || {}) }; } catch (e) {}
                   material.setAlphaMode('OPAQUE');
                   const pbr = material.pbrMetallicRoughness;
-                  pbr.setBaseColorFactor("#9C762F");
-                  pbr.setMetallicFactor(0.91);
-                  pbr.setRoughnessFactor(0.16);
+                  pbr.setBaseColorFactor(finish.color);
+                  pbr.setMetallicFactor(Number(finish.metal) / 100);
+                  pbr.setRoughnessFactor(Math.max(.02, Number(finish.rough) / 100));
+                  viewer.exposure = Number(finish.exposure);
+                  viewer.style.filter = 'brightness(1.08) saturate(1.65) drop-shadow(0 18px 24px rgba(0,0,0,.55)) drop-shadow(0 0 ' + (Number(finish.glow) * .55) + 'px rgba(235,184,68,' + (Number(finish.glow) / 180) + '))';
                 };
                 viewer?.addEventListener('load', applyGoldFinish);
                 if (viewer?.loaded) applyGoldFinish();
