@@ -566,7 +566,8 @@
             <div class="profile-avatar relative w-36 h-36 md:w-44 md:h-44 rounded-2xl border-2 border-gold bg-gold/10 flex items-center justify-center text-gold text-5xl">
               <i id="avatarPlaceholder" class="fa-solid fa-user" aria-hidden="true"></i>
               <img id="profileAvatar" class="hidden w-full h-full object-cover rounded-2xl" alt="عکس پروفایل شما">
-              <input id="avatarUpload" type="file" accept="image/jpeg,image/png,image/webp" class="avatar-upload-overlay" aria-label="انتخاب عکس پروفایل" onchange="uploadProfileAvatar(this)">
+              <span class="avatar-edit-icon" aria-hidden="true"><i class="fa-solid fa-pen"></i></span>
+              <input id="avatarUpload" type="file" accept="image/jpeg,image/png,image/webp" class="avatar-upload-overlay" aria-label="انتخاب عکس پروفایل" onchange="uploadProfileAvatar(this)" disabled>
               <button id="removeAvatar" class="avatar-remove-trigger hidden" onclick="removeProfileAvatar()" title="حذف عکس پروفایل" aria-label="حذف عکس پروفایل"><i class="fa-solid fa-trash"></i></button>
             </div>
           </div>
