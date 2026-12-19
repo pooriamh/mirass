@@ -199,12 +199,28 @@
               camera-controls
               disable-zoom
               interaction-prompt="none"
-              shadow-intensity="1.4"
-              exposure="1.8"
+              shadow-intensity="1.6"
+              exposure="2.15"
               environment-image="neutral"
               tone-mapping="commerce"
               style="--poster-color: transparent;">
             </model-viewer>
+            <script>
+              (() => {
+                const viewer = document.querySelector('.mirass-diamond-model');
+                const applyGoldFinish = () => {
+                  const material = viewer?.model?.materials?.[0];
+                  if (!material) return;
+                  material.setAlphaMode('OPAQUE');
+                  const pbr = material.pbrMetallicRoughness;
+                  pbr.setBaseColorFactor([0.86, 0.57, 0.12, 1]);
+                  pbr.setMetallicFactor(0.96);
+                  pbr.setRoughnessFactor(0.12);
+                };
+                viewer?.addEventListener('load', applyGoldFinish);
+                if (viewer?.loaded) applyGoldFinish();
+              })();
+            </script>
             <span class="diamond-model-glint diamond-model-glint-one"></span>
             <span class="diamond-model-glint diamond-model-glint-two"></span>
           </div>
