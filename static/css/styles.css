@@ -1272,7 +1272,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .ux-connection-ring { stroke:#c6a15b; stroke-opacity:.3; stroke-width:1; transform-box:fill-box; transform-origin:center; animation:uxNodePulse 3.8s ease-in-out infinite; }
 .ux-connection-ring:nth-of-type(2) { animation-delay:.7s; }
 .ux-connection-ring:nth-of-type(3) { animation-delay:1.4s; }
+.ux-connection-node { transform-box:fill-box; transform-origin:center; animation:uxNodeBlink 2.4s ease-in-out infinite; }
+.ux-connection-node--one { animation-delay:0s; }
+.ux-connection-node--two { animation-delay:.8s; }
+.ux-connection-node--three { animation-delay:1.6s; }
 @keyframes uxNodePulse { 0%,100% { opacity:.35; transform:scale(.92); } 50% { opacity:.9; transform:scale(1.08); } }
+@keyframes uxNodeBlink { 0%,100% { opacity:.62; transform:scale(.88); } 35%,55% { opacity:1; transform:scale(1.2); } }
 .ux-kicker,.ux-index { display:inline-flex; align-items:center; gap:10px; color:#c6a45c; font:600 10px/1.5 'Cinzel',serif; letter-spacing:.2em; }
 .ux-kicker span { width:7px; height:7px; border-radius:50%; background:#c5a052; box-shadow:0 0 12px #c5a052; }
 .ux-overline { margin-top:48px; color:#c5a052; font-size:13px; }
@@ -1351,4 +1356,4 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .ux-closing button:hover { color:#090909; background:#c5a052; }
 @media(max-width:1050px) { .ux-persona-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .ux-persona-card:last-child { grid-column:1/-1; max-width:calc(50% - 9px); justify-self:center; } .ux-decision-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:640px) { .ux-hero-orbit { width:92%; height:180px; left:-8%; right:auto; top:20px; opacity:.42; } .ux-hero { min-height:0; padding:28px 22px; border-radius:22px; } .ux-overline { margin-top:32px; } .ux-hero-stats { gap:22px; } .ux-hero-stats strong { font-size:23px; } .ux-section-heading { margin-top:65px; } .ux-persona-grid { grid-template-columns:1fr; } .ux-persona-card:last-child { grid-column:auto; max-width:none; } .ux-persona-photo { height:250px; } .ux-journey-panel { padding:15px; } .ux-journey-tabs { justify-content:stretch; } .ux-journey-tabs button { flex:1 1 100%; } .ux-decision-grid { grid-template-columns:1fr; } .ux-closing { margin-top:60px; } }
-@media(prefers-reduced-motion:reduce) { .ux-scroll-link i { animation:none; } .ux-persona-card { transition:none; } }
+@media(prefers-reduced-motion:reduce) { .ux-scroll-link i,.ux-connection-ring,.ux-connection-node { animation:none; } .ux-persona-card { transition:none; } }
