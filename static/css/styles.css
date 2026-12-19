@@ -1200,3 +1200,58 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (prefers-reduced-motion:reduce) {
   .brand-diamond-float,.diamond-crystal,.diamond-spark { animation:none !important; }
 }
+
+
+/* MIRASS animated champagne-gold GLB hero */
+.mirass-brand-visual {
+  position:relative;
+  width:100%;
+  max-width:700px;
+  min-height:560px;
+  justify-self:center;
+  display:grid;
+  place-items:center;
+  overflow:visible;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.mirass-diamond-model {
+  display:block;
+  width:min(100%, 620px);
+  height:560px;
+  background:transparent;
+  --poster-color: transparent;
+  filter:drop-shadow(0 22px 24px rgba(0,0,0,.58))
+         drop-shadow(0 0 30px rgba(225,174,61,.28))
+         drop-shadow(0 0 76px rgba(212,175,55,.16));
+}
+.diamond-model-glint {
+  position:absolute;
+  pointer-events:none;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#fff8df;
+  box-shadow:0 0 9px 4px rgba(255,244,204,.9),0 0 28px 10px rgba(212,175,55,.55);
+  animation:mirass-model-glint 3.4s ease-in-out infinite;
+}
+.diamond-model-glint-one { top:22%; left:24%; }
+.diamond-model-glint-two { top:36%; right:17%; width:5px;height:5px;animation-delay:1.6s; }
+@keyframes mirass-model-glint {
+  0%,100% { opacity:.15; transform:scale(.6); }
+  45% { opacity:1; transform:scale(1.35); }
+}
+@media (max-width:700px) {
+  .mirass-brand-visual { min-height:430px; }
+  .mirass-diamond-model { height:430px; }
+}
+@media (max-width:480px) {
+  .mirass-brand-visual { min-height:360px; }
+  .mirass-diamond-model { height:360px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .diamond-model-glint { animation:none; }
+}
