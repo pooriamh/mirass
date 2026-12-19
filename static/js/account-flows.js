@@ -77,10 +77,7 @@ function openPhoneFlow(purpose) {
   document.getElementById('phoneAuthSubtitle').textContent = purpose === 'phone'
     ? 'شمارهٔ جدید را وارد کنید تا با کد تأیید به حسابتان متصل شود.' : 'شمارهٔ تأییدشدهٔ حساب خود را وارد کنید.';
   document.getElementById('phoneAuthSubtitle').removeAttribute('dir');
-<<<<<<< HEAD
-=======
-  phoneError();
->>>>>>> 05fd8d7 (Update MIRASS project files)
+    phoneError();
   document.getElementById('recoveryPhone').value = purpose === 'phone' ? currentProfile?.phone || '' : '';
   showPage('phoneAuth');
   document.getElementById('recoveryPhone').focus();
