@@ -291,6 +291,8 @@ async function removeProfileAvatar() {
   finally { avatarBusy = false; }
 }
 
+const PASSWORD_ALLOWED_PATTERN = /^[A-Za-z0-9!@#$%^&*()_+\-=.?]*$/;
+
 function updatePasswordFeedback() {
   for (const [inputId, feedbackId] of [
     ['resetPassword', 'resetPasswordFeedback'],
@@ -299,7 +301,22 @@ function updatePasswordFeedback() {
     const input = document.getElementById(inputId);
     const feedback = document.getElementById(feedbackId);
     if (!input || !feedback) continue;
-    const invalid = /[^A-Za-z0-9!@#$%^&*()_+\-=.?]/.test(input.value);
+    const invalid = !PASSWORD_ALLOWED_PATTERN.test(input.value);
+    feedback.classList.toggle('hidden', !invalid);
+    input.setAttribute('aria-invalid', String(invalid));
+  }
+}
+
+function updateRegistrationPasswordFeedback() {
+  const registrationVisible = !document.getElementById('registerConfirmField')?.classList.contains('hidden');
+  for (const [inputId, feedbackId] of [
+    ['password', 'registerPasswordFeedback'],
+    ['registerConfirm', 'registerConfirmFeedback']
+  ]) {
+    const input = document.getElementById(inputId);
+    const feedback = document.getElementById(feedbackId);
+    if (!input || !feedback) continue;
+    const invalid = registrationVisible && !PASSWORD_ALLOWED_PATTERN.test(input.value);
     feedback.classList.toggle('hidden', !invalid);
     input.setAttribute('aria-invalid', String(invalid));
   }
@@ -307,6 +324,7 @@ function updatePasswordFeedback() {
 
 document.addEventListener('input', event => {
   if (event.target.matches('#resetPassword, #resetConfirm')) updatePasswordFeedback();
+  if (event.target.matches('#password, #registerConfirm')) updateRegistrationPasswordFeedback();
 });
 
 function restorePhoneChallengeAfterReload() {
