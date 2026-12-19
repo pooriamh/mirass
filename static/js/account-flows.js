@@ -392,8 +392,11 @@ document.addEventListener('paste', event => {
 document.addEventListener('input', event => {
   const input = event.target;
   if (input.matches(AUTH_TEXT_INPUTS)) {
-    input.value = input.value.replace(/[^A-Za-z0-9_]/g, '');
+    const cleaned = input.value.replace(/[^A-Za-z0-9_]/g, '');
+    const blockedUsernameCharacter = cleaned !== input.value;
+    input.value = cleaned;
     updateUsernameFeedback();
+    if (blockedUsernameCharacter) showAuthInputFeedback(input);
   }
   let blockedPasswordCharacter = false;
   if (input.matches(AUTH_PASSWORD_INPUTS)) {
