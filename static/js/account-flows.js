@@ -334,7 +334,7 @@ async function removeProfileAvatar() {
   const trashButton = document.getElementById('removeAvatar');
   avatarBox?.classList.add('avatar-deleting');
   trashButton?.classList.add('is-opening');
-  await new Promise(resolve => window.setTimeout(resolve, 650));
+  await new Promise(resolve => window.setTimeout(resolve, 1450));
   try {
     const data = await accountRequest('avatar', 'DELETE');
     applyAccount(data.user);
