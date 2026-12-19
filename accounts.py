@@ -213,18 +213,27 @@ def update_profile():
     if not user:
         return jsonify(error='ابتدا وارد حساب شوید.'), 401
     data = request.get_json(silent=True)
-    if not isinstance(data, dict) or not data or set(data) - PROFILE_LIMITS.keys():
+    allowed_fields = PROFILE_LIMITS.keys() | {'username'}
+    if not isinstance(data, dict) or not data or set(data) - allowed_fields:
         return jsonify(error='فیلدهای پروفایل معتبر نیستند.'), 400
     values = {}
     for key, value in data.items():
-        if not isinstance(value, str) or len(value.strip()) > PROFILE_LIMITS[key]:
+        limit = 32 if key == 'username' else PROFILE_LIMITS[key]
+        if not isinstance(value, str) or len(value.strip()) > limit:
             return jsonify(error='طول یا نوع اطلاعات پروفایل معتبر نیست.'), 400
         values[key] = value.strip()
     if 'name' in values and not values['name']:
         return jsonify(error='نام نمی‌تواند خالی باشد.'), 400
+    if 'username' in values:
+        values['username'] = values['username'].lower()
+        if not re.fullmatch(r'[a-zA-Z0-9_]{3,32}', values['username']):
+            return jsonify(error='نام کاربری باید ۳ تا ۳۲ حرف انگلیسی، عدد یا زیرخط باشد.'), 400
     if 'phone' in values and values['phone'] != user['phone']:
-        return jsonify(error='برای تغییر شماره، از گزینهٔ تأیید شماره استفاده کنید.'), 400
-    columns = ', '.join(f'{key}=?' for key in values)  # Keys are allowlisted above.
-    with db() as connection:
-        connection.execute(f'UPDATE users SET {columns} WHERE id=?', (*values.values(), user['id']))
+        return jsonify(error='برای تغییر شماره، از فرایند تأیید شماره استفاده کنید.'), 400
+    columns = ', '.join(f'{key}=?' for key in values)
+    try:
+        with db() as connection:
+            connection.execute(f'UPDATE users SET {columns} WHERE id=?', (*values.values(), user['id']))
+    except sqlite3.IntegrityError:
+        return jsonify(error='این نام کاربری قبلاً انتخاب شده است.'), 409
     return jsonify(user=public_user(current_user()))
