@@ -20,6 +20,13 @@
     .auth-link:hover::after { width: 100%; }
     .phone-back { color: #adb5c3; margin-top: 30px; font-size: 13px; padding: 6px; }
     .auth-error { background: #f0444420; color: #ffc1c1; border-radius: 12px; font-size: 12px; padding: 12px; margin-bottom: 16px; }
+
+.auth-error.auth-success {
+  background: rgba(34, 197, 94, .12);
+  color: #86efac;
+  border-color: rgba(34, 197, 94, .38);
+}
+
     .phone-number-input::placeholder { text-align: left; }
     #login .phone-number-input::placeholder { text-align: left; }
     .avatar-actions { display: flex; gap: 12px; justify-content: center; padding-top: 24px; }
