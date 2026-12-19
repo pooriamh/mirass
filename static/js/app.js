@@ -1438,11 +1438,21 @@
 
     // Smooth Opening & Replayable Splash Transition
     let splashAutoTimer = null;
+    let splashPostIntroStarted = false;
+
+    function startPostIntroWork() {
+      if (splashPostIntroStarted) return;
+      splashPostIntroStarted = true;
+      initGoldDustParticles();
+      window.dispatchEvent(new Event('mirass:intro-finished'));
+    }
 
     function dismissSplash() {
       const splash = document.getElementById('splashIntro');
       if (splash && !splash.classList.contains('splash-fade-out')) {
         splash.classList.add('splash-fade-out');
+        // Wait for the overlay fade to finish before starting expensive visuals.
+        window.setTimeout(startPostIntroWork, 900);
       }
     }
 
@@ -1639,6 +1649,12 @@
       }
 
       function animateParticles() {
+        const splash = document.getElementById('splashIntro');
+        if (splash && !splash.classList.contains('splash-fade-out')) {
+          ctx.clearRect(0, 0, width, height);
+          requestAnimationFrame(animateParticles);
+          return;
+        }
         ctx.clearRect(0, 0, width, height);
 
         for (let i = 0; i < particles.length; i++) {
@@ -1702,7 +1718,6 @@
       setupEnterKeyListeners();
       setupPasswordToggles();
       init3DTiltCards();
-      initGoldDustParticles();
 
       // Initialize with existing route or home
       const currentHash = window.location.hash.replace('#', '');
