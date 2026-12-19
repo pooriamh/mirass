@@ -810,6 +810,8 @@
       const usernameDisplay = document.getElementById('displayProfUsername');
       if (usernameDisplay) usernameDisplay.textContent = user?.username || '—';
       const avatar = document.getElementById('profileAvatar');
+      const avatarBox = document.querySelector('.profile-avatar');
+      avatarBox?.classList.toggle('has-avatar', !!user?.avatar_url);
       avatar.classList.toggle('hidden', !user?.avatar_url);
       if (user?.avatar_url) avatar.src = user.avatar_url;
       else avatar.removeAttribute('src');
@@ -1245,7 +1247,13 @@
         const addressEl = document.getElementById('editProfAddress');
         const bioEl = document.getElementById('editProfBio');
 
-        if (usernameEl) usernameEl.value = currentProfile.username || '';
+        if (usernameEl) {
+          usernameEl.value = currentProfile.username || '';
+          usernameEl.dataset.originalUsername = currentProfile.username || '';
+          const usernameFeedback = document.getElementById('profileUsernameFeedback');
+          if (usernameFeedback) { usernameFeedback.textContent = ''; usernameFeedback.className = 'text-[11px] mt-1.5 min-h-4'; }
+          usernameEl.classList.remove('border-red-500', 'border-gold');
+        }
         if (nameEl) nameEl.value = currentProfile.name || '';
         if (titleEl) titleEl.value = currentProfile.title || '';
         if (phoneEl) phoneEl.textContent = currentProfile.phone || '—';
@@ -1255,6 +1263,10 @@
 
         viewDetails.classList.add('hidden');
         editForm.classList.remove('hidden');
+        document.querySelector('.profile-avatar')?.classList.add('is-editing');
+        const avatarUpload = document.getElementById('avatarUpload');
+        if (avatarUpload) avatarUpload.disabled = false;
+        document.getElementById('removeAvatar')?.classList.toggle('hidden', !currentProfile?.avatar_url);
         if (editBtnLabel) editBtnLabel.innerText = "بستن ویرایش";
       }
     }
@@ -1266,6 +1278,13 @@
 
       if (viewDetails) viewDetails.classList.remove('hidden');
       if (editForm) editForm.classList.add('hidden');
+      document.querySelector('.profile-avatar')?.classList.remove('is-editing');
+      const avatarUpload = document.getElementById('avatarUpload');
+      if (avatarUpload) avatarUpload.disabled = true;
+      document.getElementById('removeAvatar')?.classList.add('hidden');
+      const usernameFeedback = document.getElementById('profileUsernameFeedback');
+      if (usernameFeedback) { usernameFeedback.textContent = ''; usernameFeedback.className = 'text-[11px] mt-1.5 min-h-4'; }
+      document.getElementById('editProfUsername')?.classList.remove('border-red-500', 'border-gold');
       if (editBtnLabel) editBtnLabel.innerText = "ویرایش مشخصات";
     }
 
@@ -1274,12 +1293,14 @@
     async function checkProfileUsernameAvailability(input) {
       const feedback = document.getElementById('profileUsernameFeedback');
       const value = input.value.trim();
+      const originalValue = input.dataset.originalUsername || currentProfile?.username || '';
       const sequence = ++profileUsernameCheckSequence;
       window.clearTimeout(profileUsernameCheckTimer);
       input.classList.remove('border-red-500', 'border-gold');
       feedback.textContent = '';
       feedback.className = 'text-[11px] mt-1.5 min-h-4';
 
+      if (value.toLowerCase() === originalValue.toLowerCase()) return true;
       if (!value) {
         feedback.textContent = 'نام کاربری را وارد کنید.';
         feedback.classList.add('text-red-400');
@@ -1330,7 +1351,8 @@
       const username = document.getElementById('editProfUsername').value.trim();
       const nameVal = document.getElementById('editProfName').value.trim();
       const usernameInput = document.getElementById('editProfUsername');
-      const usernameIsAvailable = await checkProfileUsernameAvailability(usernameInput);
+      const usernameChanged = username.toLowerCase() !== (usernameInput.dataset.originalUsername || currentProfile?.username || '').toLowerCase();
+      const usernameIsAvailable = usernameChanged ? await checkProfileUsernameAvailability(usernameInput) : true;
       if (!usernameIsAvailable) {
         usernameInput.focus();
         return;
@@ -1360,7 +1382,7 @@
         const alertEl = document.getElementById('profileSavedAlert');
         alertEl.classList.remove('hidden');
         alertEl.querySelector('span').textContent = 'تغییرات پروفایل با موفقیت ذخیره شد.';
-        window.setTimeout(() => alertEl.classList.add('hidden'), 3600);
+        window.setTimeout(() => alertEl.classList.add('hidden'), 3000);
       } catch (failure) {
         alert(failure.message || 'ذخیره تغییرات انجام نشد.');
       } finally {
