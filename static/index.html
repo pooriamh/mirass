@@ -196,7 +196,6 @@
               class="mirass-diamond-model"
               src="/models/MIRASS_Champagne_Gold.glb"
               alt="الماس کریستالی طلایی MIRASS"
-              autoplay
               orientation="2deg -1deg -1deg"
               camera-orbit="-9.9deg 166.6deg 4.703m"
               camera-target="0m 0m 0m"
@@ -1172,16 +1171,6 @@
   <script src="/js/app.js"></script>
   <script src="/js/account-flows.js"></script>
   <script src="/js/visual-search.js"></script>
-
-  <script>
-    // Give the embedded gemstone rotation a slower, more luxurious pace.
-    const mirassDiamond = document.querySelector(".mirass-diamond-model");
-    if (mirassDiamond) {
-      const slowDiamondAnimation = () => { mirassDiamond.timeScale = 0.45; };
-      if (mirassDiamond.loaded) slowDiamondAnimation();
-      else mirassDiamond.addEventListener("load", slowDiamondAnimation, { once: true });
-    }
-  </script>
 
 
 </body></html>
