@@ -993,13 +993,39 @@
         hasError = true;
       }
 
-      // 3. Email validation: valid email pattern
+      // 3. Email validation: English-only address with a basic valid structure
       const emailVal = emailInput ? emailInput.value.trim() : '';
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const emailRegex = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$/;
       if (!emailVal || !emailRegex.test(emailVal)) {
-        if (emailErr) emailErr.classList.remove('hidden');
+        if (emailErr) {
+          emailErr.innerHTML = '<i class="fa-solid fa-circle-exclamation text-[10px]"></i> ' +
+            (/[^ -]/.test(emailVal)
+              ? 'ایمیل باید فقط با حروف و اعداد انگلیسی وارد شود؛ حروف فارسی مجاز نیست.'
+              : 'فرمت ایمیل صحیح نیست؛ نمونه: name@example.com');
+          emailErr.classList.remove('hidden');
+        }
         if (emailInput) emailInput.classList.add('border-ruby');
         hasError = true;
+      }
+
+      // Live email feedback: ASCII characters only and valid email structure
+      if (emailInput && !emailInput.dataset.feedbackBound) {
+        emailInput.dataset.feedbackBound = 'true';
+        emailInput.addEventListener('input', () => {
+          const value = emailInput.value.trim();
+          const hasNonEnglishChars = /[^\u0000-\u007F]/.test(value);
+          const validFormat = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$/.test(value);
+          if (emailErr) {
+            emailErr.innerHTML = '<i class="fa-solid fa-circle-exclamation text-[10px]"></i> ' +
+              (hasNonEnglishChars
+                ? 'فقط حروف و اعداد انگلیسی مجاز است.'
+                : (!validFormat && value.length
+                  ? 'فرمت ایمیل کامل نیست؛ نمونه: name@example.com'
+                  : ''));
+            emailErr.classList.toggle('hidden', !value || validFormat);
+          }
+          emailInput.classList.toggle('border-ruby', !!value && !validFormat);
+        });
       }
 
       // 4. Message content validation
