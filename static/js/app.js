@@ -1067,7 +1067,9 @@
       // 2. Phone Input: digits only, maximum 11 digits, Iranian mobile prefix 09
       if (phoneInput) {
         phoneInput.addEventListener('input', () => {
-          const normalized = phoneInput.value
+          const rawValue = phoneInput.value;
+          const containsInvalidCharacters = /[^\d۰-۹٠-٩]/.test(rawValue);
+          const normalized = rawValue
             .replace(/[۰-۹]/g, digit => String(digit.charCodeAt(0) - 1776))
             .replace(/[٠-٩]/g, digit => String(digit.charCodeAt(0) - 1632))
             .replace(/\D/g, '')
@@ -1077,10 +1079,13 @@
           const invalidPrefix = normalized.length > 0 && normalized[0] !== '0'
             || normalized.length >= 2 && !normalized.startsWith('09');
           if (phoneErr) {
-            phoneErr.innerHTML = '<i class="fa-solid fa-circle-exclamation text-[10px]"></i> شماره موبایل باید ۱۱ رقم و با 09 شروع شود.';
-            phoneErr.classList.toggle('hidden', !invalidPrefix);
+            const feedback = containsInvalidCharacters
+              ? 'فقط وارد کردن اعداد مجاز است؛ حروف و کاراکترهای دیگر پذیرفته نمی‌شوند.'
+              : 'شماره موبایل باید با 09 شروع شود و دقیقاً ۱۱ رقم باشد.';
+            phoneErr.innerHTML = '<i class="fa-solid fa-circle-exclamation text-[10px]"></i> ' + feedback;
+            phoneErr.classList.toggle('hidden', !(containsInvalidCharacters || invalidPrefix));
           }
-          phoneInput.classList.toggle('border-ruby', invalidPrefix);
+          phoneInput.classList.toggle('border-ruby', containsInvalidCharacters || invalidPrefix);
         });
       }
     }
