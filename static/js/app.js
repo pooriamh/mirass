@@ -898,6 +898,7 @@
         credentials: 'same-origin'
       });
       const result = await response.json().catch(() => ({}));
+      if (input.value.trim() !== username) return { valid: false, available: false };
       if (!response.ok || !result.valid) {
         usernameAvailability = null;
         renderUsernameAvailability(result.message || 'بررسی نام کاربری انجام نشد؛ دوباره تلاش کنید.', 'error');
