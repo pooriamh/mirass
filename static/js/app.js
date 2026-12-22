@@ -999,7 +999,7 @@
       if (!emailVal || !emailRegex.test(emailVal)) {
         if (emailErr) {
           emailErr.innerHTML = '<i class="fa-solid fa-circle-exclamation text-[10px]"></i> ' +
-            (/[^ -]/.test(emailVal)
+            (/[^\u0000-\u007F]/.test(emailVal)
               ? 'ایمیل باید فقط با حروف و اعداد انگلیسی وارد شود؛ حروف فارسی مجاز نیست.'
               : 'فرمت ایمیل صحیح نیست؛ نمونه: name@example.com');
           emailErr.classList.remove('hidden');
