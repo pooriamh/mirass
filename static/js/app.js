@@ -872,9 +872,72 @@
       }
     }
 
+    let usernameCheckTimer = null;
+    let usernameCheckSequence = 0;
+    let usernameAvailability = null;
+
+    function renderUsernameAvailability(message, status) {
+      const feedback = document.getElementById('usernameAvailabilityFeedback');
+      if (!feedback) return;
+      feedback.textContent = message || '';
+      feedback.className = 'text-[11px] mt-1.5' +
+        (status === 'available' ? ' text-emerald-400' :
+         status === 'taken' || status === 'error' ? ' text-red-400' : ' text-neutral-400') +
+        (message ? '' : ' hidden');
+      if (status === 'taken') document.getElementById('username')?.setAttribute('aria-invalid', 'true');
+    }
+
+    async function checkUsernameAvailability() {
+      const input = document.getElementById('username');
+      const username = input?.value.trim() || '';
+      if (!/^[A-Za-z0-9_]{3,32}$/.test(username)) {
+        usernameAvailability = null;
+        return { valid: false, available: false };
+      }
+      const response = await fetch('/api/auth/username/check?username=' + encodeURIComponent(username), {
+        credentials: 'same-origin'
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.valid) {
+        usernameAvailability = null;
+        renderUsernameAvailability(result.message || 'بررسی نام کاربری انجام نشد؛ دوباره تلاش کنید.', 'error');
+        return { valid: false, available: false };
+      }
+      usernameAvailability = result.available;
+      renderUsernameAvailability(
+        result.available ? 'این نام کاربری قابل استفاده است.' : 'این نام کاربری قبلاً ثبت شده است؛ نام دیگری انتخاب کنید.',
+        result.available ? 'available' : 'taken'
+      );
+      return result;
+    }
+
+    document.getElementById('username')?.addEventListener('input', () => {
+      clearTimeout(usernameCheckTimer);
+      const sequence = ++usernameCheckSequence;
+      usernameAvailability = null;
+      const feedback = document.getElementById('usernameAvailabilityFeedback');
+      if (feedback) { feedback.textContent = ''; feedback.className = 'hidden text-[11px] mt-1.5'; }
+      if (!registering) return;
+      const username = document.getElementById('username').value.trim();
+      if (!/^[A-Za-z0-9_]{3,32}$/.test(username)) return;
+      renderUsernameAvailability('در حال بررسی نام کاربری...', 'pending');
+      usernameCheckTimer = setTimeout(async () => {
+        try {
+          const result = await checkUsernameAvailability();
+          if (sequence !== usernameCheckSequence) return;
+        } catch (_) {
+          if (sequence === usernameCheckSequence) renderUsernameAvailability('ارتباط با سرور برقرار نشد؛ دوباره تلاش کنید.', 'error');
+        }
+      }, 400);
+    });
+
     function setAuthMode(register) {
       if (authBusy) return;
       registering = register;
+      clearTimeout(usernameCheckTimer);
+      usernameCheckSequence++;
+      usernameAvailability = null;
+      renderUsernameAvailability('', '');
       document.getElementById('registerNameField').classList.toggle('hidden', !registering);
       document.getElementById('registerConfirmField').classList.toggle('hidden', !registering);
       document.getElementById('forgotPassword').classList.toggle('hidden', registering);
@@ -909,6 +972,11 @@
               !allowed.test(document.getElementById('registerConfirm').value)) {
             throw new Error('رمز عبور فقط می‌تواند شامل حروف انگلیسی، اعداد و نمادهای انگلیسی باشد.');
           }
+        }
+        if (registering) {
+          const availability = await checkUsernameAvailability();
+          if (!availability.valid) throw new Error('نام کاربری باید ۳ تا ۳۲ حرف انگلیسی، عدد یا زیرخط باشد.');
+          if (!availability.available) throw new Error('این نام کاربری قبلاً ثبت شده است؛ نام دیگری انتخاب کنید.');
         }
         if (registering && document.getElementById('password').value !== document.getElementById('registerConfirm').value) {
           throw new Error('رمز عبور و تکرار آن یکسان نیستند.');
