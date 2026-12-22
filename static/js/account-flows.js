@@ -231,6 +231,12 @@ function leavePhoneFlow() {
 
 // Normalize Persian/Arabic digits and reject text in phone and OTP fields.
 document.addEventListener('beforeinput', event => {
+  if (event.target.id === 'registerName' && /[0-9۰-۹٠-٩]/.test(event.data || '')) {
+    event.preventDefault();
+    document.getElementById('registerNameFeedback')?.classList.remove('hidden');
+    event.target.setAttribute('aria-invalid', 'true');
+    return;
+  }
   if (!event.target.matches('[data-digits-only], [data-otp-digit]') || !event.data) return;
   if (/\D/.test(normalizePriceDigits(event.data))) {
     event.preventDefault();
@@ -241,7 +247,11 @@ document.addEventListener('beforeinput', event => {
 document.addEventListener('input', event => {
   const input = event.target;
   if (input.id === 'registerName') {
+    const hadDigits = /[0-9۰-۹٠-٩]/.test(input.value);
     input.value = input.value.replace(/[0-9۰-۹٠-٩]/g, '');
+    const feedback = document.getElementById('registerNameFeedback');
+    feedback?.classList.toggle('hidden', !hadDigits);
+    input.setAttribute('aria-invalid', String(hadDigits));
   }
   if (!input.matches('[data-digits-only], [data-otp-digit]')) return;
   input.setCustomValidity('');
@@ -261,6 +271,15 @@ document.addEventListener('input', event => {
   }
 });
 document.addEventListener('paste', event => {
+  if (event.target.id === 'registerName') {
+    const pasted = event.clipboardData.getData('text');
+    if (/[0-9۰-۹٠-٩]/.test(pasted)) {
+      event.preventDefault();
+      document.getElementById('registerNameFeedback')?.classList.remove('hidden');
+      event.target.setAttribute('aria-invalid', 'true');
+    }
+    return;
+  }
   if (!event.target.matches('[data-otp-digit]')) return;
   event.preventDefault();
   const digits = normalizePriceDigits(event.clipboardData.getData('text')).replace(/\D/g, '').slice(0, 6);
