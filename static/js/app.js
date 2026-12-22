@@ -985,11 +985,9 @@
         hasError = true;
       }
 
-      // 2. Phone validation: Persian and Latin digits only (minimum 7 digits if provided)
+      // 2. Phone validation: exactly 11 digits, starting with 09
       const phoneVal = phoneInput ? phoneInput.value.trim() : '';
-      // Persian and English digits: 0-9 and \u06F0-\u06F9 and \u0660-\u0669
-      const phoneRegex = /^[\d\u06F0-\u06F9\u0660-\u0669\s\+\-]+$/;
-      if (!phoneVal || !phoneRegex.test(phoneVal) || phoneVal.length < 8) {
+      if (!/^09\d{9}$/.test(phoneVal)) {
         if (phoneErr) phoneErr.classList.remove('hidden');
         if (phoneInput) phoneInput.classList.add('border-ruby');
         hasError = true;
@@ -1066,33 +1064,24 @@
         }, 3200);
       }
 
-      // 2. Phone Input: Strictly forbid letters and special symbols (only digits, +, spaces)
+      // 2. Phone Input: digits only, maximum 11 digits, Iranian mobile prefix 09
       if (phoneInput) {
-        phoneInput.addEventListener('beforeinput', (e) => {
-          if (e.data && !/[\d\u06F0-\u06F9\u0660-\u0669\+\-\s]/.test(e.data)) {
-            e.preventDefault();
-            triggerPhoneError();
-          }
-        });
-
         phoneInput.addEventListener('input', () => {
-          if (/[^\d\u06F0-\u06F9\u0660-\u0669\+\-\s]/.test(phoneInput.value)) {
-            phoneInput.value = phoneInput.value.replace(/[^\d\u06F0-\u06F9\u0660-\u0669\+\-\s]/g, '');
-            triggerPhoneError();
-          }
-        });
-      }
+          const normalized = phoneInput.value
+            .replace(/[۰-۹]/g, digit => String(digit.charCodeAt(0) - 1776))
+            .replace(/[٠-٩]/g, digit => String(digit.charCodeAt(0) - 1632))
+            .replace(/\D/g, '')
+            .slice(0, 11);
+          if (phoneInput.value !== normalized) phoneInput.value = normalized;
 
-      function triggerPhoneError() {
-        if (!phoneErr || !phoneInput) return;
-        phoneErr.innerHTML = '<i class="fa-solid fa-circle-exclamation text-[10px]"></i> فقط ورود اعداد و ارقام مجاز است؛ کاراکترهای متنی و حروف پذیرفته نمی‌شوند.';
-        phoneErr.classList.remove('hidden');
-        phoneInput.classList.add('border-ruby', 'shake-anim');
-        clearTimeout(phoneTimer);
-        phoneTimer = setTimeout(() => {
-          phoneErr.classList.add('hidden');
-          phoneInput.classList.remove('border-ruby', 'shake-anim');
-        }, 3200);
+          const invalidPrefix = normalized.length > 0 && normalized[0] !== '0'
+            || normalized.length >= 2 && !normalized.startsWith('09');
+          if (phoneErr) {
+            phoneErr.innerHTML = '<i class="fa-solid fa-circle-exclamation text-[10px]"></i> شماره موبایل باید ۱۱ رقم و با 09 شروع شود.';
+            phoneErr.classList.toggle('hidden', !invalidPrefix);
+          }
+          phoneInput.classList.toggle('border-ruby', invalidPrefix);
+        });
       }
     }
 
