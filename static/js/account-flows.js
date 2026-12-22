@@ -240,6 +240,9 @@ document.addEventListener('beforeinput', event => {
 });
 document.addEventListener('input', event => {
   const input = event.target;
+  if (input.id === 'registerName') {
+    input.value = input.value.replace(/[0-9۰-۹٠-٩]/g, '');
+  }
   if (!input.matches('[data-digits-only], [data-otp-digit]')) return;
   input.setCustomValidity('');
   const digits = normalizePriceDigits(input.value).replace(/\D/g, '');
@@ -419,6 +422,10 @@ function updateUsernameFeedback() {
 // sanitize as a fallback for browsers/input methods that bypass beforeinput.
 document.addEventListener('beforeinput', event => {
   const input = event.target;
+  if (input.id === 'registerName' && /[0-9۰-۹٠-٩]/.test(event.data || '')) {
+    event.preventDefault();
+    return;
+  }
   if (!input.matches(`${AUTH_TEXT_INPUTS}, ${AUTH_PASSWORD_INPUTS}`) || !event.data) return;
   const allowed = input.matches(AUTH_TEXT_INPUTS) ? /^[A-Za-z0-9_]+$/ : /^[A-Za-z0-9!@#$%^&*()_+=.?-]+$/;
   if (!allowed.test(event.data)) {
@@ -429,6 +436,11 @@ document.addEventListener('beforeinput', event => {
 
 document.addEventListener('paste', event => {
   const input = event.target;
+  if (input.id === 'registerName') {
+    const pasted = event.clipboardData.getData('text');
+    if (/[0-9۰-۹٠-٩]/.test(pasted)) event.preventDefault();
+    return;
+  }
   if (!input.matches(`${AUTH_TEXT_INPUTS}, ${AUTH_PASSWORD_INPUTS}`)) return;
   const pasted = event.clipboardData.getData('text');
   const allowed = input.matches(AUTH_TEXT_INPUTS) ? /^[A-Za-z0-9_]*$/ : /^[A-Za-z0-9!@#$%^&*()_+=.?-]*$/;
