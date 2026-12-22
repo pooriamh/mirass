@@ -1388,3 +1388,30 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .magazine-bottom p{color:#e1c783;font-size:13px}.magazine-bottom button{color:#c5a052;font-size:11px;font-weight:700}
 @media(max-width:900px){.mag-home-grid,.magazine-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.mag-home-grid,.magazine-grid{grid-template-columns:1fr}.mag-card>img,.magazine-article>img{height:220px}.mag-faq-more{flex-direction:column;gap:10px}.magazine-article h3{min-height:0}.magazine-bottom{justify-content:center;text-align:center}}
+
+
+/* MIRASS MAGAZINE — INDEPENDENT ARTICLE PAGES */
+.mag-read-button{display:inline-flex;align-items:center;gap:9px;margin-top:17px;padding:10px 0;color:#d9b96f;font-size:11px;font-weight:700;transition:color .2s,gap .2s}
+.mag-read-button:hover{color:#f4d98e;gap:14px}
+.article-detail-page{max-width:1100px;margin:0 auto;padding:24px 0 55px}
+.article-detail-topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:22px}
+.article-detail-topbar button{display:inline-flex;align-items:center;gap:9px;color:#d7b86e;font-size:12px;font-weight:700}
+.article-detail-shell{overflow:hidden;border:1px solid #9c762f45;border-radius:25px;background:linear-gradient(145deg,#15130f,#090909);box-shadow:0 22px 65px #0005}
+.article-detail-cover{position:relative;min-height:340px;display:flex;align-items:flex-end;overflow:hidden;background:#15130f}
+.article-detail-cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.78);opacity:.78}
+.article-detail-cover-shade{position:absolute;inset:0;background:linear-gradient(0deg,#080807 0%,#080807e8 13%,#08080750 68%,#08080720 100%)}
+.article-detail-cover-caption{position:relative;z-index:1;width:100%;padding:clamp(25px,5vw,54px)}
+.article-detail-cover-caption>span{color:#d4b36b;font-size:12px;font-weight:700}
+.article-detail-cover-caption h1{max-width:850px;margin-top:13px;color:#f5eddd;font-size:clamp(25px,4vw,43px);font-weight:800;line-height:1.8}
+.article-detail-cover-caption small{display:inline-flex;align-items:center;gap:8px;margin-top:13px;color:#c4bba9;font-size:11px}
+.article-detail-content{max-width:850px;margin:0 auto;padding:clamp(24px,5vw,58px)}
+.article-detail-lead{padding:0 0 27px;border-bottom:1px solid #9c762f35;color:#e5d9c4;font-size:15px;line-height:2.5}
+.article-detail-section{padding:27px 0 8px}
+.article-detail-section h2{display:flex;align-items:center;gap:12px;color:#e7c779;font-size:18px;font-weight:800;line-height:1.9}
+.article-detail-section h2:before{content:"";width:22px;height:1px;flex:0 0 22px;background:#9c762f}
+.article-detail-section p{margin-top:12px;color:#b9b1a5;font-size:13px;line-height:2.55;text-align:justify}
+.article-detail-conclusion{margin-top:30px;padding:24px;border:1px solid #9c762f45;border-radius:17px;background:radial-gradient(ellipse at 100% 0%,#9c762f18,transparent 65%),#ffffff04}
+.article-detail-conclusion p{margin-top:12px;color:#e2d5bc;font-size:13px;line-height:2.5}
+.article-detail-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:30px;padding-top:22px;border-top:1px solid #ffffff18}
+.article-detail-footer button{display:inline-flex;align-items:center;gap:9px;color:#d4b36b;font-size:12px;font-weight:700}
+@media(max-width:650px){.article-detail-page{padding:15px 0 35px}.article-detail-topbar{align-items:flex-start;flex-direction:column}.article-detail-cover{min-height:290px}.article-detail-cover-caption h1{font-size:24px}.article-detail-content{padding:24px 20px}.article-detail-lead{font-size:13px}.article-detail-section h2{font-size:16px}.article-detail-section p{font-size:12px;line-height:2.4}.article-detail-footer{flex-direction:column;align-items:flex-start}}
