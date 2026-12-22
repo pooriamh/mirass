@@ -1050,8 +1050,8 @@
             </div>
             <div>
               <label for="fbPhone" class="text-xs text-neutral-400 block mb-1.5">شماره تماس (فقط ارقام مجاز است)</label>
-              <input id="fbPhone" type="text" placeholder="۰۹۱۲۳۴۵۶۷۸۹" class="w-full bg-neutral-surface border border-neutral-border focus:border-gold rounded-xl p-3.5 text-sm text-white outline-none transition font-mono">
-              <span id="fbPhoneErr" class="text-ruby text-[11px] mt-1 hidden block flex items-center gap-1"><i class="fa-solid fa-circle-exclamation text-[10px]"></i> شماره تماس فقط باید شامل اعداد و ارقام انگلیسی یا فارسی باشد.</span>
+              <input id="fbPhone" type="tel" inputmode="numeric" maxlength="11" dir="ltr" placeholder="۰۹۱۲۳۴۵۶۷۸۹" class="w-full bg-neutral-surface border border-neutral-border focus:border-gold rounded-xl p-3.5 text-sm text-white outline-none transition font-mono">
+              <span id="fbPhoneErr" class="text-ruby text-[11px] mt-1 hidden block flex items-center gap-1" role="alert"><i class="fa-solid fa-circle-exclamation text-[10px]"></i> شماره موبایل باید ۱۱ رقم و با 09 شروع شود.</span>
             </div>
           </div>
 
