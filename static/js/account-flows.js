@@ -258,6 +258,12 @@ document.addEventListener('input', event => {
   const digits = normalizePriceDigits(input.value).replace(/\D/g, '');
   if (input.matches('[data-digits-only]')) {
     input.value = digits.slice(0, 11);
+    if (input.id === 'registerPhone') {
+      const invalidPrefix = input.value.length > 0 && input.value[0] !== '0'
+        || input.value.length >= 2 && !input.value.startsWith('09');
+      document.getElementById('registerPhoneFeedback')?.classList.toggle('hidden', !invalidPrefix);
+      input.setAttribute('aria-invalid', String(invalidPrefix));
+    }
     return;
   }
   const inputs = [...document.querySelectorAll('[data-otp-digit]')];
