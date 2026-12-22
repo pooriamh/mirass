@@ -170,6 +170,17 @@ def credentials(data):
     return username.strip().lower(), password
 
 
+@bp.get('/username/check')
+def check_username_availability():
+    username = request.args.get('username', '').strip()
+    if not re.fullmatch(r'[A-Za-z0-9_]{3,32}', username):
+        return jsonify(valid=False, available=False,
+                       message='نام کاربری باید ۳ تا ۳۲ حرف انگلیسی، عدد یا زیرخط باشد.'), 400
+    exists = db().execute('SELECT 1 FROM users WHERE lower(username)=?',
+                          (username.lower(),)).fetchone()
+    return jsonify(valid=True, available=not bool(exists))
+
+
 @bp.post('/register')
 def register():
     from phone_auth import start_registration
