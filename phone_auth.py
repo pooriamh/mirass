@@ -153,8 +153,10 @@ def start_registration(data):
             raise ValueError('نام و نام خانوادگی را تا ۱۰۰ نویسه وارد کنید.')
     except ValueError as error:
         return jsonify(error=str(error)), 400
-    if db().execute('SELECT id FROM users WHERE username=? OR verified_phone=?', (username, phone)).fetchone():
-        return jsonify(error='نام کاربری یا شماره قبلاً ثبت شده است؛ وارد شوید یا رمز را بازیابی کنید.'), 409
+    if db().execute('SELECT id FROM users WHERE lower(username)=?', (username,)).fetchone():
+        return jsonify(error='این نام کاربری قبلاً ثبت شده است؛ نام دیگری انتخاب کنید.'), 409
+    if db().execute('SELECT id FROM users WHERE verified_phone=?', (phone,)).fetchone():
+        return jsonify(error='این شماره موبایل قبلاً ثبت شده است؛ وارد شوید یا شماره دیگری وارد کنید.'), 409
     return issue_challenge(phone, 'register', {'username': username, 'password_hash': generate_password_hash(password), 'name': name.strip()})
 
 
