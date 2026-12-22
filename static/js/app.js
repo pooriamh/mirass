@@ -1008,26 +1008,6 @@
         hasError = true;
       }
 
-      // Live email feedback: ASCII characters only and valid email structure
-      if (emailInput && !emailInput.dataset.feedbackBound) {
-        emailInput.dataset.feedbackBound = 'true';
-        emailInput.addEventListener('input', () => {
-          const value = emailInput.value.trim();
-          const hasNonEnglishChars = /[^\u0000-\u007F]/.test(value);
-          const validFormat = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$/.test(value);
-          if (emailErr) {
-            emailErr.innerHTML = '<i class="fa-solid fa-circle-exclamation text-[10px]"></i> ' +
-              (hasNonEnglishChars
-                ? 'فقط حروف و اعداد انگلیسی مجاز است.'
-                : (!validFormat && value.length
-                  ? 'فرمت ایمیل کامل نیست؛ نمونه: name@example.com'
-                  : ''));
-            emailErr.classList.toggle('hidden', !value || validFormat);
-          }
-          emailInput.classList.toggle('border-ruby', !!value && !validFormat);
-        });
-      }
-
       // 4. Message content validation
       const msgVal = msgInput ? msgInput.value.trim() : '';
       if (!msgVal) {
@@ -1055,8 +1035,10 @@
     function setupStrictInputValidation() {
       const nameInput = document.getElementById('fbName');
       const phoneInput = document.getElementById('fbPhone');
+      const emailInput = document.getElementById('fbEmail');
       const nameErr = document.getElementById('fbNameErr');
       const phoneErr = document.getElementById('fbPhoneErr');
+      const emailErr = document.getElementById('fbEmailErr');
 
       let nameTimer = null;
       let phoneTimer = null;
@@ -1088,6 +1070,30 @@
           nameErr.classList.add('hidden');
           nameInput.classList.remove('border-ruby', 'shake-anim');
         }, 3200);
+      }
+
+      // 3. Email Input: allow ASCII email characters only and show live format feedback
+      if (emailInput && !emailInput.dataset.feedbackBound) {
+        emailInput.dataset.feedbackBound = 'true';
+        emailInput.addEventListener('input', () => {
+          const rawValue = emailInput.value;
+          const containsNonEnglish = /[^\x00-\x7F]/.test(rawValue);
+          const sanitized = rawValue.replace(/[^\x00-\x7F]/g, '').slice(0, 254);
+          if (emailInput.value !== sanitized) emailInput.value = sanitized;
+
+          const value = sanitized.trim();
+          const validFormat = /^[A-Za-z0-9.!#$%&'*+/=?^`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$/.test(value);
+          const showError = containsNonEnglish || (!!value && !validFormat);
+          if (emailErr) {
+            const feedback = containsNonEnglish
+              ? 'فقط حروف انگلیسی، اعداد و نمادهای مجاز ایمیل قابل استفاده‌اند؛ حروف فارسی حذف می‌شوند.'
+              : 'فرمت ایمیل کامل یا صحیح نیست؛ نمونه: name@example.com';
+            emailErr.innerHTML = '<i class="fa-solid fa-circle-exclamation text-[10px]"></i> ' + feedback;
+            emailErr.classList.toggle('hidden', !showError);
+          }
+          emailInput.classList.toggle('border-ruby', showError);
+          emailInput.setAttribute('aria-invalid', String(showError));
+        });
       }
 
       // 2. Phone Input: digits only, maximum 11 digits, Iranian mobile prefix 09
